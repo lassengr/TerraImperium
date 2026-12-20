@@ -221,3 +221,27 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Terra Imperium
+node_modules/
+Windows*/
+**/Testprofil/
+desktop/sdk/
+desktop/webview2.zip
+desktop/terra.game
+*.exe
+*.dll
+*.zip
+*.html
+!src/index.html
+*.game
+Automatisch.json
+Spielstand-*.json
+data/*
+!data/packed.js
+!data/routes.js
+!data/towns.json
+!data/cloud.js
+!data/package/
+data/package/*
+!data/package/LICENSE

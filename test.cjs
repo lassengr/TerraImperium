@@ -1,0 +1,96 @@
+const {chromium}=require('playwright'),assert=require('node:assert')
+const url='https://terra.invalid/'
+;(async()=>{
+let browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true,args:['--enable-unsafe-swiftshader','--no-first-run','--disable-background-networking']})
+try{
+let p=await browser.newPage({viewport:{width:1440,height:900}}),errors=[]
+p.on('pageerror',e=>{errors.push(e.message);console.log(e.stack)})
+p.on('console',m=>{if(m.type()=='error')console.log(m.text())})
+await p.context().setOffline(true)
+await p.route(url,r=>r.fulfill({path:'desktop/terra.game',contentType:'text/html; charset=utf-8'}))
+await p.goto(url)
+await p.waitForFunction(()=>typeof ready!='undefined'&&ready,null,{timeout:8000})
+await p.keyboard.press('Space')
+assert(await p.evaluate(()=>paused))
+console.log(await p.evaluate(()=>[!!gl,ids.length,technologies.length,document.body.innerText.slice(0,200)]))
+await p.screenshot({path:'data/preview.png'})
+await p.setViewportSize({width:1280,height:720})
+await p.screenshot({path:'data/small.png'})
+let center=await p.evaluate(()=>pt('FRA'))
+await p.mouse.click(center[0],center[1])
+assert.equal(await p.evaluate(()=>selected),'FRA')
+await p.locator('[data-go="focus"]').click()
+await p.waitForTimeout(720)
+await p.mouse.move(600,365)
+await p.mouse.wheel(0,-1230)
+await p.waitForTimeout(350)
+await p.screenshot({path:'data/cities.png'})
+await p.mouse.down();await p.mouse.move(510,410,{steps:5});await p.mouse.up()
+assert(await p.evaluate(()=>zoom>4&&lon>C.DEU.x+1))
+await p.evaluate(()=>{resetUI();toggleTime()})
+if(process.argv.includes('quick'))return
+for(let k of ['government','society','economy','infra','market','tech','diplo','army','fleet','spy','un','missions','log','countries','start','menu','save','help','layers']){
+ await p.evaluate(k=>go(k),k)
+ let tabs=await p.locator('.content .tabs').first().count()
+ if(tabs&&['government','market','tech','diplo','army'].includes(k)){
+ let count=await p.locator('.content .tabs').first().locator('button').count()
+ for(let i=0;i<count;i++)await p.locator('.content .tabs').first().locator('button').nth(i).click()
+ }
+ await p.keyboard.press('Escape')
+}
+await p.evaluate(()=>show('tech'));await p.waitForTimeout(330);await p.screenshot({path:'data/tech.png'})
+await p.locator('.content .row button').first().click()
+await p.keyboard.press('Escape')
+await p.locator('nav [data-go="infra"]').click()
+await p.locator('.content .row button').first().click()
+await p.keyboard.press('Escape')
+assert.equal(await p.evaluate(()=>s.tasks.length),2)
+await p.locator('[data-go="speed8"]').click()
+await p.waitForFunction(()=>s.tasks.length===0)
+await p.keyboard.press('Space')
+await p.locator('#missions .assignment').first().click()
+await p.getByText('Belohnung abholen').first().click()
+await p.keyboard.press('Escape')
+await p.keyboard.press('4')
+await p.waitForFunction(()=>s.turn===2)
+assert(await p.evaluate(()=>{paused=true;storeGame();return !page&&!s.event}))
+await p.reload()
+await p.waitForFunction(()=>ready)
+await p.evaluate(()=>toggleTime())
+assert.deepEqual(await p.evaluate(()=>[s.tech.length,s.done.length,s.turn,s.tally.built]),[1,1,2,1])
+console.log('Smoke ok',errors);assert(!errors.length)
+await p.evaluate(()=>{start('SAU');layer=4;mode='oil';render()})
+await p.waitForTimeout(300)
+await p.screenshot({path:'data/oil.png'})
+let result=await p.evaluate(()=>{
+ let check=(x,t)=>{if(!x)throw Error(t)}
+ function click(t){
+  let b=[...document.querySelectorAll('.content button')].find(x=>x.textContent.includes(t))
+  check(b,'Missing button '+t);b.click()
+ }
+ check(production('oil')===6&&production('lithium')===0,'SAU')
+ for(let i of ids){s=extend(fresh(i));check(Number.isFinite(yields().gold)&&own().length===1,i)}
+ start('DEU')
+ check(production('oil')===1,'Germany')
+ selectCountry('SAU',false);show('diplo');click('Anbieten');click('Verhandeln');click('Verträge aushandeln');click('Abschließen');click('Verbünden')
+ check(s.w.SAU.trade&&s.w.SAU.ally&&production('oil')===2,'Trade and alliance')
+ for(let d=0;d<31;d++)dayTick();check(s.stock.oil>=17&&s.event===null,'Supply')
+ s.event=null;for(let d=0;d<28;d++)dayTick();check(s.request,'Timed mission')
+ let q=s.request;s.stock[q.k]=10;show('missions');click('Auftrag erfüllen');check(!s.request&&s.w[q.id].trade,'Contract')
+ s.influence=100;s.w.SAU.rel=100;target='SAU';show('diplo');click('Verträge aushandeln');click('Vereinen');check(own().length===2&&production('oil')>=7,'Federation')
+ start('DEU');selectCountry('LUX',false);show('army');click('Kriegsführung');click('Erklären');check(s.w.LUX.war,'War');click('Vorrücken');for(let j=0;j<35&&!s.w.LUX.owned;j++)dayTick();check(s.w.LUX.owned&&s.tally.win===1,'Invasion')
+ show('fleet');click('Bauen');for(let j=0;j<10;j++)dayTick();render();click('Einsatzgruppe');check(fuel()===1&&fleetBonus(2)===24,'Fleet')
+ start('FRA');show('market');let money=s.gold;click('Kaufen');check(s.stock.oil===20&&s.gold<money,'Purchase');click('Verkaufen');check(s.stock.oil===15,'Sale')
+ s.tech.push('signals');show('spy');click('Einsetzen');check(s.tally.spies===1,'Spy')
+ show('un');click('Abstimmen');check(s.council===3,'UN')
+ s.gold=5000;s.influence=500
+ start('DEU')
+ for(let i=0;i<600;i++){dayTick();check(s.event===null,'no popups');if(s.result)break}
+ check(Number.isFinite(s.gold)&&s.turn>1,'Long campaign')
+ start('BRA');s.mood=0;checkEnd();check(s.result==='Regierungssturz','Lose')
+ start('AFG');other().forEach(i=>annex(i,true));checkEnd();check(s.result==='Sieg','Win')
+ return 'Systems verified'
+})
+console.log(result);assert(!errors.length)
+}finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

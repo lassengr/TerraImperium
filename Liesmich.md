@@ -1,0 +1,81 @@
+# Terra Imperium · Windows
+
+## Start
+
+Starte **Terra Imperium.exe** aus dem entpackten Spielordner. Belasse die DLL-Dateien neben der EXE. Die Windows-x64-App ist offline spielbar. Die eingebettete Oberfläche nutzt die installierte Microsoft-WebView2-Laufzeit. Du brauchst keinen Browser-Tab und keinen lokalen Server.
+
+Die App speichert automatisch und bietet drei manuelle Spielstände über das Diskettensymbol. Die Dateien liegen in `%LOCALAPPDATA%\TerraImperium`. Sie sind vom Spielstand der früheren HTML-Version getrennt. Es erfolgt keine automatische Übernahme aus dem Browser.
+
+## Echtzeit
+
+Ein Spieltag dauert bei normalem Tempo eine Sekunde. Einnahmen, Forschung und Einfluss fließen tagweise. Rohstofflieferungen, Marktpreise, Stimmung und laufende Effekte werden am Monatswechsel abgerechnet. Die Zeit läuft auch in den Ministerien weiter. Spielmenü, Ländersuche, Startlandwahl, Hilfe, Speicherverwaltung und Minimieren halten die Zeit an.
+
+1. Deutschland ist vorausgewählt. Über **Startland wechseln** wählst du Land und Schwierigkeitsgrad vor dem ersten Auftrag.
+2. Plane einen Industriepark und erforsche die Vorfertigung. In **Projekte** siehst du die verbleibenden Tage. Vier Plätze sind anfangs frei. Weitere erhältst du durch Expansion und digitale Verwaltung. Die Kosten fallen bei Auftragserteilung an.
+3. Über **Missionen** löst du Belohnungen ein und nimmst befristete Aufträge an. Unter **Weltlage** stehen die Angebote anderer Staaten.
+4. Über einen Klick auf ein Land erreichst du die Diplomatie. Staatsbesuche und Entwicklungshilfe verbessern die Beziehungen. Ab 40 Vertrauen ist ein Handelsvertrag möglich. Ein Bündnis braucht 65, ein Beitritt zunächst 90 Vertrauen und ein Bündnis.
+5. Gewinne alle 197 Gebiete für dein Reich. Bei null Zufriedenheit oder Verlust der Hauptstadt endet die Kampagne.
+
+## Bedienung
+
+| Steuerung | Funktion |
+| --- | --- |
+| Leertaste | Pause oder weiter |
+| 1 / 2 / 3 / 4 | Tempo 1× / 2× / 4× / 8× |
+| P | Parallele Projekte und Abbruch |
+| W | Weltlage, Posteingang, Rangliste, Kriege, Bündnisse, Handel und Reaktionen |
+| B | Verbände auf dem Globus befehligen |
+| A | Arsenal und Bestand |
+| F11 | Vollbild umschalten |
+| Globus ziehen | Erde drehen |
+| Mausrad oder Plus und Minus | Zoomen |
+| Lupe | Land oder Hauptstadt suchen |
+| Kartenmodus neben der Lupe | Politische Karte, Vertrauen, Militär und Rohstoffe |
+| Fadenkreuz | Startland zentrieren |
+| M / F / H | Missionen, Forschung, Hilfe |
+| Esc | Fenster oder Befehlsansicht schließen, sonst Menü öffnen |
+| Diskette | Speichern und laden |
+
+## Rivalen und Militär
+
+Jede Regierung hat einen von fünf Schwerpunkten. Sie investiert in Industrie, Forschung, Truppen und Waffen und handelt mit anderen Regierungen. Rohstoffe ergänzen sich auf Handelsrouten. Bündnisse verstärken die Verteidigung und können militärischen Beistand auslösen. In der Diplomatie findest du unter **Profil** die Gebiete, Partner und Konflikte eines Landes. Spionage deckt unter anderem das Arsenal und die Staatskasse auf.
+
+Unter **Arsenal** stehen 72 abstrahierte Waffensysteme in zwölf Kategorien. Neue Verbände werden nach Fertigstellung automatisch aktiv. Jeder Verband kostet Unterhalt. Gegen eine passende gegnerische Gattung erhöht sich sein Beitrag zu Angriff und Schutz um 35 Prozent. Strategische Abschreckung senkt die Angriffsbereitschaft anderer Regierungen. Die stärksten Systeme steigern zugleich die Spannung. Im Bestand kannst du Verbände ausmustern.
+
+Unter **Militär → Kriegsführung** kannst du ein Ziel auswählen. Fremde Reiche verlieren zuerst ihre Provinzen und zuletzt das Kernland. Einheiten bewegen sich täglich. An der Grenze beginnt ein Gefecht. Bei 100 Prozent Vormarsch fällt das Gebiet. Über die Weltlage findest du auch die Fronten anderer Staaten.
+
+## Befehle auf dem Globus
+
+Drücke **B** oder klicke auf das Militärsymbol neben dem Kartenmodus. Wähle eine Armee oder Flotte in der Liste, um sie zu zentrieren. Die kleinen Kästchen zeigen die Stärke. Die dünne Linie verbindet das Symbol mit seiner Position. Ziehe ein Symbol auf das Ziel oder klicke zuerst den Verband und dann sein Ziel an. Mit **Esc** kehrst du zur Länderauswahl zurück.
+
+- Gold markiert deine zwei Armeen. Eigene und verbündete Gebiete sind für den Durchmarsch frei. Ein Angriff nach einer Kriegserklärung kostet je Armee 35 Gold. „Vorrücken“ entsendet alle freien Armeen. Überseetransporte erfordern Globale Logistik oder Luftüberlegenheit und weitere 45 Gold pro Armee.
+- Im Gefecht bewegen sich die Fronten mit der Kampfstärke. Moral und Truppenstärke sinken im Einsatz. Ziehe schlecht versorgte Armeen zurück oder führe Verstärkung heran. Einheiten im eigenen Land schützen vor Gegenangriffen. Rot zeigt gegnerische Kräfte.
+- Blau markiert deine Flotten. Setze einen Kurs auf dem Meer. Schiffe folgen befahrbaren Gewässern und kämpfen in Reichweite feindlicher Patrouillen. Im Heimatschutz nahe der Heimat reparieren sie Schäden. Binnenländer beginnen mit einem Zugang am nächstgelegenen Meer.
+- Die Front wird auf einem Raster mit acht Zellen je Grad berechnet. Staaten bilden zusammenhängende Kriegsziele. Einzelne Inseln, Engstellen und Küsten sind vereinfacht. Pro Gebiet gibt es eine gemeinsame Front mit einem Fortschrittswert. Friedensschlüsse beenden laufende Gefechte. Diplomatische Angebote und Nebenaufträge bleiben im Posteingang und unter Missionen.
+
+## Strategie
+
+- Die Vorräte zu Beginn sind ein einmaliges Startlager. Förderung gibt es ausschließlich in den hinterlegten Förderländern. Unter **Weltmarkt → Förderung** baust du die Förderung im eigenen Gebiet aus. **Lieferländer** zeigt den Grundertrag. Handelsabkommen liefern je Rohstoff eine Einheit pro Monat, nach Frachtlogistik zwei. Während eines Embargos ruhen Handel und Lieferungen.
+- Öl versorgt eingesetzte Schiffe. Eisenerz, Kupfer, Lithium und Kobalt werden je nach Schiffstyp für den Bau gebraucht. Gold kannst du handeln oder für Lieferaufträge einsetzen. Der Weltmarkt nutzt simulierte Preise.
+- Heimatschutz hilft gegen Gegenangriffe. Geleit generiert Geld. Die Einsatzgruppe unterstützt Offensiven. Bei Treibstoffmangel wechseln die Flotten zum Heimatschutz. Ihre Bewegung stoppt dann.
+- Vor Angriffen kannst du mit Agenten die Verteidigung aufklären und schwächen. Der nächste eigene Stützpunkt, Forschung und Schienen bestimmen, wie viel Stärke am Ziel ankommt. Spannung, Ultimaten und gescheiterte Spionage können Gegenreaktionen auslösen. Ab 60 Spannung droht ein Embargo.
+- Für eine friedliche Expansion lohnt sich der Forschungszweig Diplomatie. Mit der Weltföderation kannst du verbündete Regierungen als Ausgangspunkt für regionale Beitritte nutzen.
+
+## Spielwelt und Daten
+
+Die Einzelspielerkampagne beginnt im Januar 2026 in einer fiktiven politischen Lage. Staatsgrenzen sind vereinfacht, einzelne Außengebiete werden zusammengefasst. Die 197 Spielgebiete sind eine Auswahl für die Kampagne. Wirtschaftsleistung, Streitkräfte, Beziehungen und Förderstufen sind Spielwerte. Die Gegenseite folgt Regeln für Aufrüstung, Beziehungen, Gegenangriffe und diplomatische Reaktionen. Es gibt keine gesonderten historischen Szenarien.
+
+- [Natural Earth](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/) liefert Grenzen, Ländernamen und Schätzungen zu Bevölkerung und Wirtschaftsleistung, überwiegend von 2019. [Ortsdaten](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/) und Grenzdaten sind gemeinfrei.
+- Die Erdoberfläche nutzt [NASA Earth Observatory, Blue Marble Next Generation, Juli 2004](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/). Die Wolkendecke ist prozedural erzeugt.
+- Die Auswahl von Förderländern beruht bei Metallen auf den Tabellen zur Bergwerksproduktion der [USGS Mineral Commodity Summaries 2025](https://pubs.usgs.gov/periodicals/mcs2025/mcs2025.pdf), bei Erdöl auf [Our World in Data / Energy Institute](https://ourworldindata.org/grapher/fossil-fuels?fuel=oil&metric=production&per_capita=total&tab=table) und [BVEG](https://www.bveg.de/jahresbericht/jahresbericht-2025/erdoelfoerderung/). Grundförderung von 1, 3 oder 6 dient der Balance. Nicht alle Förderländer oder einzelne Lagerstätten sind erfasst.
+- [Flag Icons](https://github.com/lipis/flag-icons) von Panayiotis Lipiridis, MIT. Lizenz in der HTML-Datei und unter data/package/LICENSE.
+- Die Szenenbilder wurden mit dem integrierten OpenAI Imagegen für das Spiel erstellt. Die vorbereiteten Grafiken liegen in data/packed.js.
+
+## Projekt
+
+Der Quellcode liegt in src und desktop. Der Windows-Host steuert Echtzeit, Fenster, Vollbild und die Sicherung der Spielstände. Der Spielkern, die Grafiken und die Karten werden in die EXE eingebettet.
+
+Aus dem Projektordner baut `./desktop/build.ps1` die App mit Node.js und dem .NET-Framework-Compiler. Die vorbereiteten Daten liegen im Projekt. Das Buildskript lädt das WebView2-SDK bei Bedarf von NuGet. Die jeweilige Lizenz steht in Windows/LICENSE.txt und Windows/NOTICE.txt. Mit `node terrain.cjs` lassen sich die Navigationsdaten aus den enthaltenen Landesgrenzen neu berechnen.
+
+`node simulation.cjs` simuliert lange Kampagnen. `node test.cjs` und `node campaign-test.cjs` prüfen die eingebettete Oberfläche mit Playwright in einem isolierten Edge-Profil. Der Parameter `--selftest` der Windows-App prüft Start, Zeitsteuerung und Speichern mit einem separaten Profil.
+

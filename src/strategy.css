@@ -1,0 +1,41 @@
+nav button{height:clamp(24px,4.14vh,53px)}
+nav .ping{margin-left:auto;background:#efc575;color:#172131;font-weight:700;font-size:.81rem;padding:0 .4rem;border-radius:4px}
+#dialog.wide{width:min(994px,96vw)}
+#dialog.wide .hero{height:clamp(86px,14vh,160px)}
+#dialog.wide .ribbon{margin:.46rem 0;padding:.57rem}
+#dialog.wide .content{padding:1rem 1.5rem 1.4rem}
+#dialog.wide h3{margin:.25rem 0 .45rem}
+.armOpen{margin-bottom:1rem}
+.armLayout{display:flex;align-items:flex-start;gap:1rem;margin-top:1rem}
+.classes{display:grid;min-width:12rem;border-left:1px solid #ae92577a}
+.classes button{justify-content:flex-start;gap:.8rem;padding:.54rem .9rem;background-color:#233a4b3b;font-size:.96rem}
+.classes svg{color:var(--gold)}
+.classes button.chosen,.classes button:hover{color:var(--pale);background:linear-gradient(90deg,#c994424a,#c9944212);box-shadow:inset 3px 0 var(--gold)}
+.armDesc{padding:.1rem 0 .8rem;color:var(--gold)}
+.armGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.68rem}
+.armCard{display:flex;flex-direction:column;gap:.53rem;background:linear-gradient(135deg,#20395085,#0f1b29);border:1px solid #51657588;padding:.85rem 1rem;border-radius:3px}
+.armCard.issued{border-color:#d6b96999;background:linear-gradient(140deg,#6850254d,#102033)}
+.armCard .btn{width:100%;margin-top:auto;flex-wrap:wrap;font-size:.92rem;padding:.5rem;gap:.75rem}
+.armCard .btn .flex{gap:.15rem}
+.armCard .specs{display:flex;gap:.7rem;align-items:center;font-size:.88rem;flex-wrap:wrap}
+.armCard .specs .flex{gap:.32rem}
+.armCard .techLink{color:#8accf7;border-color:#76aac255;background:#28415447}
+.armCard .techLink:hover{background:#43678188}
+.worldStats{display:grid;grid-template-columns:repeat(4,1fr);gap:.66rem}
+.worldStats button{background:linear-gradient(115deg,#273e5791,#10223422);padding:.8rem;border:1px solid #6390b547;gap:.96rem;justify-content:flex-start}
+.worldStats svg{color:var(--gold)}
+.worldStats button:nth-child(2) svg{color:var(--red)}
+.worldStats button:nth-child(3) svg{color:var(--green)}
+.worldStats button:nth-child(4) svg{color:var(--blue)}
+.worldStats strong{font:1.55rem Georgia,serif}
+.worldStats button:hover,.worldStats .lit{background:#ab85332b;border-color:var(--gold)}
+.rank{width:2.1rem;text-align:center;color:var(--gold)}
+.countryLink{color:#f3ddb5;font-size:1rem;gap:.52rem;padding:.35rem 0}
+.countryLink .flag{width:1.88rem;height:1.23rem}
+.diplomatic{border:1px solid #b19152aa;background:linear-gradient(90deg,#c798403a,#1e3e5266);margin:.55rem 0}
+@media(min-height:985px){nav button{height:min(4.44vh,64px)}}
+@media(max-height:700px){nav button{height:4.15vh}nav hr{margin:.13rem 0}#reports .report:nth-child(3){display:none}}
+@media(max-width:960px){nav .ping{position:absolute;right:2px;top:0}}
+@media(max-width:790px){.armLayout{display:block}.classes{display:flex;flex-wrap:wrap;margin-bottom:1rem}.classes button{padding:.35rem .62rem}.worldStats button{gap:.4rem;padding:.4rem}.worldStats svg{display:none}.armCard{padding:.55rem}.armGrid{gap:.42rem}}
+@media(max-width:590px){.armGrid,.worldStats{grid-template-columns:1fr 1fr}.armGrid{grid-template-columns:1fr}#dialog.wide .content{padding:.67rem}.classes svg{display:none}.armCard .btn{width:auto}.classes button{font-size:.87rem}.countryLink{font-size:.88rem}}
+
