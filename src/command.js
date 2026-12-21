@@ -81,6 +81,7 @@ function fieldDetail(u,network){
  return status+stock+path+controls+send+organize
 }
 function commandHud(){
+ if(editPlan)return
  if(unitIndex>=0&&(!ownUnit()||!strengthOf(ownUnit())))unitIndex=-1
  let network=supplyGraph(),u=ownUnit()
  let lines=[...Object.values(s.fronts),...Object.values(s.defenses).filter(f=>f.progress>0)]
@@ -90,7 +91,8 @@ function commandHud(){
  let low=s.armies.filter(a=>a.men&&a.supply<40).length
  let summary='<div class="hqSummary">'+detail('tank','Landstärke',s.force)+detail('ship','Flottenstärke',s.fleets.reduce((n,f)=>n+fleetStrength(f),0))+detail('rail','Versorgungsengpässe',low)+detail('shield','Stützpunkte',bases().length)+'</div>'
  let stop=u&&(u.route||u.fight)?button(icon('close',15)+(u.fight?'Zurückziehen':'Anhalten'),'stop-unit','btn full abort','',u.route?.air):''
- let content=u?fieldDetail(u,network)+stop:summary
+ let assigned=u&&!u.navy&&assignment(u)
+ let content=u?fieldDetail(u,network)+stop+(assigned?button(planTitle(assigned),'plan:pick:'+assigned.id,'btn full'):''):summary
  let info=u?(u.navy?'Ziel auf See anklicken.':u.fight?'Schicke Verstärkung oder ziehe dich zurück.':'Ziel an Land anklicken. Angriff ab 35 Gold.'):'Wähle links eine Armee oder Flotte. Ziehe ihr Symbol auf der Karte zum Ziel.'
  let sidebar=$('nav'),box=$('#dossier')
  sidebar.innerHTML=formationPanel(network)

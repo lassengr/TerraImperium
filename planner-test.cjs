@@ -1,0 +1,61 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+const url='https://terra.invalid/'
+;(async()=>{
+let browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true,args:['--enable-unsafe-swiftshader','--no-first-run','--disable-background-networking']})
+try{
+ let p=await browser.newPage({viewport:{width:1280,height:720}}),errors=[]
+ p.on('pageerror',e=>{errors.push(e.message);console.log(e.stack)})
+ await p.context().setOffline(true)
+ await p.route(url,r=>r.fulfill({path:'desktop/terra.game',contentType:'text/html; charset=utf-8'}))
+ await p.goto(url);await p.waitForFunction(()=>ready)
+ const shot=async n=>{await p.waitForTimeout(300);await p.screenshot({path:'data/'+n+'.png'})}
+ const click=key=>p.locator('[data-go="'+key+'"]').first().click({timeout:3000})
+ await p.evaluate(()=>{paused=true})
+ await p.setViewportSize({width:1440,height:900})
+ await shot('world30')
+ await click('plan:open')
+ await p.waitForTimeout(760)
+ const stroke=async coords=>{
+  const xy=await p.evaluate(points=>points.map(([x,y])=>project(x,y).slice(0,2)),coords)
+  await p.mouse.move(...xy[0]);await p.mouse.down()
+  for(let pt of xy.slice(1))await p.mouse.move(...pt,{steps:10})
+  await p.mouse.up()
+ }
+ await stroke([[13.2,53.8],[13.84,52.95],[14.25,52.1],[14.12,51.25],[14.35,50.98]])
+ assert(await p.evaluate(()=>currentPlan().line.length>8&&pen==='arrow'),'Front')
+ await stroke([[14.22,52.2],[15.8,52.4],[17.6,52.18],[19.1,51.62],[21,52.2]])
+ assert(await p.evaluate(()=>currentPlan().arrow.length>12&&!pen),'Arrow')
+ await p.keyboard.press('Control+z')
+ assert(await p.evaluate(()=>currentPlan().line.length&&!currentPlan().arrow.length))
+ await stroke([[14.22,52.2],[15.8,52.4],[17.6,52.18],[19.1,51.62],[21,52.2]])
+ await p.mouse.move(620,520);await p.mouse.down({button:'right'});await p.mouse.move(520,510,{steps:5});await p.mouse.up({button:'right'})
+ await p.mouse.wheel(0,-195)
+ await shot('draw30')
+ await click('plan:run')
+ await p.evaluate(()=>{for(let i=0;i<20;i++)advanceForces();render()})
+ let state=await p.evaluate(()=>[currentPlan().status,currentPlan().blockedBy,s.w.POL.war,s.armies.map(a=>[a.pos,regionAt(a.pos)])])
+ console.log('At border',state)
+ assert.deepEqual(state.slice(0,3),['wait','POL',false])
+ assert.notEqual(state[3][0][0],state[3][1][0])
+ await click('plan:war')
+ await p.locator('#dialog button').filter({hasText:'Erklären'}).first().click({timeout:3000})
+ await p.keyboard.press('Escape')
+ await p.evaluate(()=>{s.w.POL.force=31;for(let i=0;i<14&&!s.fronts.POL;i++)dayTick();dayTick();storeGame();render()})
+ await shot('operation30')
+ assert(await p.evaluate(()=>s.fronts.POL?.axis.length>0&&s.plans[0].active))
+ await p.reload();await p.waitForFunction(()=>ready)
+ await p.evaluate(()=>{paused=true})
+ assert(await p.evaluate(()=>s.plans[0].active&&s.plans[0].arrow.length>15))
+ await p.evaluate(()=>{for(let j=0;j<90&&s.plans[0].active;j++)dayTick();render()})
+ console.log(await p.evaluate(()=>[s.plans[0].status,s.plans[0].note,s.w.POL.owned]))
+ assert(await p.evaluate(()=>s.w.POL.owned&&s.plans[0].status==='done'&&s.armies.every(a=>a.pos===s.plans[0].arrow.at(-1))))
+ await p.keyboard.press('g')
+ await p.setViewportSize({width:900,height:600})
+ await shot('mini30')
+ assert.deepEqual(errors,[])
+ console.log('Freehand drawing, undo, globe rotation, staging, neutral stop, attack, reload and independent advance passed.')
+}finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
+
+
+

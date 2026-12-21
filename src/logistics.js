@@ -5,6 +5,7 @@ const postures=[
  {name:'Halten',icon:'shield',info:'+25 % Schutz. Schnellerer Stellungsbau, −20 % Angriff und Marschtempo.',attack:.8,guard:1.25,speed:.8,drain:-1}
 ]
 function initCommand(g){
+ initPlans(g)
  g.records??=[]
  g.serial??=g.armies.length
  g.programs??=[]
@@ -91,13 +92,13 @@ function unitFactor(a,attack){
  return strength*skill*(attack?p.attack:p.guard*(1+a.dig/100))
 }
 function canOrganize(a){
- return a&&!a.navy&&!a.fight&&!a.route&&s.w[regionAt(a.pos)]?.owned
+ return a&&!a.navy&&!assignment(a)&&!a.fight&&!a.route&&s.w[regionAt(a.pos)]?.owned
 }
 function divideArmy(a){
  if(!canOrganize(a)||a.men<20||s.armies.length>=8)return false
  let men=Math.floor(a.men/2)
  a.men-=men
- s.armies.push({...a,name:(++s.serial)+'. Armee',men})
+ s.armies.push({...a,name:(++s.serial)+'. Armee',uid:s.serial,men})
  s.played=true
  return true
 }

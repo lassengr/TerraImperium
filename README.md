@@ -1,10 +1,23 @@
-# Terra Imperium 2.2
+# Terra Imperium 3.0
 
 Ein deutschsprachiges Echtzeit-Strategiespiel für Windows x64. Wähle dein Startland, entwickle dein Reich und bewege Armeen und Flotten über einen drehbaren Globus mit 197 Gebieten. Die Kampagne läuft offline.
 
 ## Spielen
 
-Lade das [Windows-Paket](downloads/Terra-Imperium-2.2-Windows-x64.zip) herunter, entpacke es vollständig und starte **Terra Imperium.exe**. Du brauchst die Microsoft Edge WebView2 Runtime. Mit **B** öffnest du die Verbände. Ziehe einen Verband auf sein Ziel oder klicke erst seine Markierung und dann das Ziel an. Die Leertaste pausiert die Simulation. Unter **Weltlage** stehen Angebote und Berichte. Die [Spielanleitung](Liesmich.md) enthält Steuerung, Regeln und Quellen.
+Lade das [Windows-Paket](downloads/Terra-Imperium-3.0-Windows-x64.zip) herunter, entpacke es vollständig und starte **Terra Imperium.exe**. Du brauchst die Microsoft Edge WebView2 Runtime. Mit **B** öffnest du die Verbände. Ziehe einen Verband auf sein Ziel oder klicke erst seine Markierung und dann das Ziel an. Die Leertaste pausiert die Simulation. Unter **Weltlage** stehen Angebote und Berichte. Die [Spielanleitung](Liesmich.md) enthält Steuerung, Regeln und Quellen.
+
+![Weltkarte und Strategiezentrale](docs/weltkarte.png)
+
+## Schlachtplan auf dem Globus
+
+1. **G** öffnet die Planansicht. Wähle die beteiligten Armeen links aus.
+2. **Q** aktiviert die Frontlinie. Ziehe sie bei gedrückter linker Maustaste über eigenes oder verbündetes Gelände.
+3. **E** aktiviert den Angriffspfeil. Ziehe ihn von der Front zum Ziel. Ohne Pfeil besetzen die Armeen ihre Abschnitte und halten die Stellung.
+4. **Eingabe** startet den Plan. Bei Bedarf setzt die **Leertaste** die Simulationszeit fort. Die Armeen marschieren und kämpfen selbstständig. Ein neutraler Staat stoppt den Angriff, bis du selbst Krieg erklärst oder ein Bündnis schließt.
+
+Die rechte Maustaste dreht den Globus während der Planung. Mit **Strg+Z** nimmst du den letzten Strich zurück. Ein Klick auf **Anhalten** unterbricht einen Plan und zieht seine Armeen aus dem Gefecht zurück.
+
+![Angriffspfeil und laufendes Gefecht](docs/schlachtplan.png)
 
 ## Nachschub und Staatsziele
 
@@ -21,14 +34,16 @@ Das Repository enthält alle vorbereiteten Karten, Ortsdaten und Grafiken. Mit N
 ```sh
 node build.cjs
 node front-test.cjs
+node plans-simulation.cjs
 node simulation.cjs
 ```
 
 - `src/navigation.js` berechnet Routen und Frontgeometrie auf dem Raster aus `data/routes.js`. Mit `node terrain.cjs` lässt es sich bei geänderten Grenzen neu erstellen.
+- `src/plans.js` koordiniert Armeen und Marschziele, `src/planner.js` verbindet die Zeichnungen mit dem Globus. `src/interface.js` und `src/interface.css` gestalten die Strategiezentrale.
 - `src/operations.js` verwaltet Verbände, Gefechte und Rückzug. `src/tactical.js` zeichnet die Fronten und verarbeitet Befehle auf dem Globus.
 - `src/logistics.js` berechnet die Versorgung, `src/programs.js` verwaltet Staatsziele und `src/command.js` enthält die Befehlsansicht.
 - `src/time.js` steuert die Echtzeitsimulation. `src/world.js` enthält die KI für andere Reiche. Die Dateien in `src` werden von `build.cjs` in definierter Reihenfolge eingebunden.
-- `node test.cjs`, `node campaign-test.cjs`, `node command-test.cjs` und `node orders-test.cjs` sind optionale Oberflächentests mit Playwright und Edge unter Windows.
+- `node test.cjs`, `node campaign-test.cjs`, `node command-test.cjs`, `node planner-test.cjs` und `node orders-test.cjs` sind optionale Oberflächentests mit Playwright und Edge unter Windows.
 
 ## Windows-App bauen
 

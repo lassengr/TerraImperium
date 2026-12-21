@@ -1,0 +1,203 @@
+/* Strategiezentrale */
+:root{--head:clamp(62px,8.2vh,82px);--edge:clamp(12px,1.22vw,24px);--side:clamp(289px,22.4vw,370px);--nav:60px;--teal:#6feddf;--gold:#ffcc87;--pale:#ffe3b5;--line:#64849757;--red:#ff917d;--green:#73e5b6;--muted:#9bb2bf;--glass:linear-gradient(115deg,#112130f7,#08121efb);--mono:'Cascadia Mono',Consolas,monospace;font:clamp(14px,1.03vw,17px)/1.4 'Segoe UI Variable','Segoe UI',sans-serif}
+body{background:#050b14;color:#e8f2f7}
+body:before{content:'';position:fixed;inset:0;pointer-events:none}
+#space{filter:saturate(.62) brightness(.77)}
+h1,h2,h3,.serif,.worldStats strong{font-family:inherit;font-weight:600;letter-spacing:-.03em}
+.panel,#round,#briefing button,footer{background:var(--glass);border:1px solid #6e91a354;border-radius:10px;box-shadow:0 10px 24px #01081759,0 1px 3px #010916a3,inset 0 1px #bdefff0d}
+.panel:before{background:linear-gradient(90deg,transparent,#a1f2ff46,transparent)}
+button{border-radius:5px}
+button:focus-visible{outline:2px solid #63f4e3}
+button:hover,.square:hover,.options button:hover{color:#fbffff;background-color:#7fd5e41a}
+header{background:linear-gradient(105deg,#0b1925,#091521 66%,#0b1724);border:0;border-bottom:1px solid #5d8a9b5c;box-shadow:0 6px 26px #0005;padding:0 1.36vw;gap:1.04vw}
+.brand{font-family:inherit;font-weight:700;letter-spacing:.08em;text-align:left;color:#f6fafb;gap:.55rem;min-width:0}
+.brand div{font-size:1.14rem;letter-spacing:.115em}
+.brand span{margin:.25rem 0 0;letter-spacing:.24em;font-size:.7rem;color:var(--teal)}
+.brand svg{filter:drop-shadow(0 0 7px #3cf9fc29);width:3.05rem}
+.stat{border:0;border-left:1px solid #9dbdd423;gap:.66rem;text-align:left;justify-content:center;flex:1;padding:.12rem .58vw;border-radius:0}
+.stat small,.caps,.liveState,.fieldTitle small,.countryMeta,.planTop .caps{font:600 .71rem/1.35 'Segoe UI',sans-serif;letter-spacing:.105em;text-transform:uppercase;color:#a6bbc9}
+.stat small{margin-bottom:.14rem;white-space:nowrap}
+.stat strong{font-size:1.18rem;line-height:1.13}
+.stat>span{display:grid;place-items:center}
+.stat svg{width:1.64rem;filter:none}
+.stat em{color:var(--green);font:500 .84rem var(--mono);letter-spacing:-.03em}
+.options{gap:.15rem}.square,.options button{color:#bfd1db;border-radius:6px}
+.options svg{width:18px}
+body:not(.commanding) nav{left:var(--edge);top:calc(var(--head) + var(--edge));height:calc(100vh - var(--head) - var(--edge)*2);display:flex;flex-direction:column;justify-content:space-evenly;padding:.38rem;width:var(--nav);z-index:3;gap:1px}
+body:not(.commanding) nav .dockItem{color:#bbceda;font-size:.9rem;position:relative;letter-spacing:0;border:none;box-shadow:none;background:none;display:flex;align-items:center;justify-content:center;padding:0;flex:1;max-height:4rem;min-height:0}
+body:not(.commanding) nav .dockItem svg{width:1.47rem;height:1.47rem;color:inherit}
+body:not(.commanding) nav .dockItem.current{background:linear-gradient(95deg,#23777a70,#164c5a73);color:var(--teal)}
+body:not(.commanding) nav .dockItem.current:before{content:'';position:absolute;left:-.38rem;width:3px;height:60%;background:var(--teal);box-shadow:0 0 12px #63ffffaa}
+body:not(.commanding) nav .dockItem:hover{color:var(--teal);background:#8ac8ce1e}
+nav hr{width:70%;margin:.26rem auto;flex-shrink:0;background:#738fa742}
+.dockText{position:absolute;left:calc(100% + .83rem);top:50%;transform:translateY(-50%);white-space:nowrap;background:#102231;border:1px solid #63889869;box-shadow:0 6px 14px #0009;padding:.6rem 1rem;border-radius:6px;opacity:0;pointer-events:none;color:white;transition:opacity .12s}
+.dockItem:hover .dockText,.dockItem:focus-visible .dockText{opacity:1}
+.dockItem i{position:absolute;right:2px;top:2px;font:700 11px var(--mono);color:#171a1f;background:#ffbf7e;border-radius:4px;padding:1px 3px}
+#inspector{position:fixed;top:calc(var(--head) + var(--edge));right:var(--edge);bottom:calc(116px + var(--edge)*1.6);width:var(--side);display:flex;flex-direction:column;gap:var(--edge);pointer-events:none}
+#inspector>*{position:relative;inset:auto;width:100%;pointer-events:auto}
+#inspector #dossier{flex:none;overflow:hidden}
+.countryArt{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;height:clamp(108px,16.3vh,195px);background-position:50% 46%;background-size:cover;padding:.83rem 1.1rem .96rem}
+.countryArt:before{content:'';inset:0;position:absolute;z-index:-1;background:linear-gradient(#04111f44,#02101d05 25%,#091420ed 99%)}
+.countryMeta{display:flex;justify-content:space-between;color:#eaf7fb}
+.countryMeta span,.countryMeta b{display:flex;align-items:center;gap:.42rem;background:#06151fe0;border:1px solid #a2c2d442;border-radius:4px;padding:.26rem .55rem}
+.countryMeta i,.liveState:before{content:'';width:6px;height:6px;background:var(--teal);border-radius:50%;box-shadow:0 0 9px #57ffde9e;display:inline-block}
+.countryTitle{display:flex;align-items:center;gap:.88rem;text-shadow:0 2px 6px #000a}
+.countryTitle .flag{width:3.1rem;height:2.05rem;border-radius:3px;box-shadow:0 0 0 1px #acc8db30}
+.countryTitle h2{font-size:1.55rem;font-weight:650;line-height:1.12;overflow-wrap:anywhere}
+.countryTitle small{color:#d6e0e6;margin-top:.18rem}
+.countryStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#a9d8df1c;border-block:1px solid #94b5c116}
+.metric{justify-content:flex-start;background:#0e1e2c;border-radius:0;gap:.65rem;padding:.68rem .96rem}
+.metric:hover{background:#162e3e}
+.metric>svg{color:#82b5c7}
+.metric small{font-size:.8rem;margin-bottom:.09rem}
+.metric strong{display:flex;align-items:center;gap:.25rem;line-height:1.17;font-size:1.05rem}
+.metric i{font-style:normal;color:var(--muted);font-size:.8rem}
+.countryActions{padding:.78rem .93rem;display:flex;gap:.46rem}
+.btn,.btn.full{background:#1b3444;color:#d4edf5;border:1px solid #668fa74a;border-radius:5px;line-height:1.3}
+.btn.active,.btn:hover,.btn.full:hover{background:#214354;color:#b1fff2;border-color:#76dfd4aa}
+.countryActions .btn.full{justify-content:flex-start;gap:.7rem;color:#83e8df;border-color:#4bc6c249;background:#1a41488c}
+.countryActions .btn.full svg:last-child{margin-left:auto}
+.panelTitle,.panelTitle h3{color:#ecf5f9;font:600 .96rem 'Segoe UI';letter-spacing:.01em}
+.panelTitle{height:clamp(38px,5.2vh,56px);border-bottom-color:#a1c9dd24}
+.panelTitle svg:first-child{color:var(--teal)}
+.panelTitle svg:last-child{color:#8eacbb}
+#inspector #missions{overflow:auto;scrollbar-width:thin;padding:.2rem 1.05rem .46rem}
+.assignment{position:relative;height:clamp(43px,6.6vh,80px);gap:.72rem}
+.assignment+.assignment{border-color:#abc1d41e}
+.assignment .objective{display:grid;place-items:center;width:2.13rem;height:2.13rem;border-radius:6px;background:#fdc97813;color:var(--gold);border:1px solid #eaca7e29}
+.assignment small{color:#92abbc}
+.assignment i{position:absolute;bottom:0;left:0;height:2px;background:var(--teal)}
+.assignment .sub{font:500 .79rem var(--mono);color:#b4c9d7}
+#reports{left:calc(var(--nav) + 2 * var(--edge));width:clamp(212px,18.8vw,342px);padding:.08rem .95rem .94rem}
+.report{font-size:.84rem;margin-top:.61rem;gap:.6rem}
+.report svg{color:#76c5cf}
+#round{padding:.68rem .75rem .4rem;border-radius:9px;text-shadow:none}
+.clockTop{display:flex;align-items:center;justify-content:space-between;gap:.45rem;margin-bottom:.5rem}
+.liveState{display:flex;align-items:center;color:var(--teal);gap:.32rem;font-size:.66rem}
+.liveState.frozen{color:#ffcb88}.liveState.frozen:before{background:#efba75;box-shadow:0 0 8px #f7bd7d55}
+.clockTop b{font-size:.92rem}
+.queueBtn{font:500 .8rem var(--mono);background:#9cd8fe0a;border-color:#9cbed136;color:#d3e2e8;gap:.36rem}
+.speedControls{background:#060f19;border:0;border-radius:6px;padding:.22rem}
+.primary,#round .speedControls .primary{border:1px solid #9efded;background:linear-gradient(120deg,#80f6de,#47d0c8);box-shadow:none;color:#062426;font-weight:700;border-radius:5px}
+#round .speedControls .primary{height:2.7rem;font-size:.95rem}
+.speedControls button:not(.primary){font:600 .92rem var(--mono)}
+.speedControls button.current{background:#72dedc19;color:var(--teal);box-shadow:none}
+.monthLine{height:2px;background:#213345;margin:.36rem .08rem 0}.monthLine i{background:var(--teal)}
+footer{position:fixed;display:flex;align-items:center;gap:5px;bottom:var(--edge);padding:5px;left:46.8%;transform:translateX(-50%);border-radius:9px}
+#tools{position:static;transform:none;gap:0;display:flex;align-items:center}
+#tools .panel{border:0;box-shadow:none;background:transparent;padding:0}
+#tools .panel:before{display:none}
+#tools .btn{min-width:auto;padding:.66rem .67rem;color:#c5dbe5;font-size:.89rem;gap:.49rem}
+#tools .square{width:2.36rem;height:2.57rem;color:#bdd2e1}
+#tools .square svg{width:1.26rem}
+#tools .battleToggle{margin:0 .24rem;border:1px solid #52718169;background:#1a2c3b;color:#f8cc85}
+#tools .battleToggle.active{color:var(--teal);background:#144148}
+.planOpen,.execute{padding:.65rem 1rem;background:#f9c07b;color:#1c1c18;font-weight:700;border:1px solid #ffd99c;font-size:.95rem;white-space:nowrap;gap:.57rem;height:2.8rem}
+.planOpen:hover,.execute:hover{color:#1f180e;background:#ffda92}
+kbd{font:600 .76rem var(--mono);border:1px solid currentColor;border-radius:3px;padding:.08rem .24rem;opacity:.65}
+#mapInfo{position:fixed;top:calc(var(--head) + var(--edge) + 6px);left:calc(var(--nav) + var(--edge)*2);display:flex;align-items:center;gap:.65rem;font:.8rem var(--mono);color:#87aabc;letter-spacing:.03em;text-shadow:0 1px 5px #000;pointer-events:none}
+#mapInfo b{color:#a7d6de;font-weight:500}
+#briefing{top:calc(var(--head) + var(--edge));left:44.2%;max-width:none;gap:.42rem}
+#briefing button{height:2.52rem;box-shadow:0 4px 14px #0003;border-radius:6px}
+#briefing .nationalGoal{border-color:#d6bb833d;color:#ffd69d}
+#briefing .inventory{gap:.94rem}
+#briefing .inventory span{gap:.32rem}
+#briefing .situation{color:#cbdee9}
+#briefing .situation.lit{color:var(--teal)}
+#tip,#toast{color:#dfeffa;background:#0c1e2afa;border:1px solid #7396a979;box-shadow:0 5px 15px #0006;border-radius:7px}
+#toast{top:calc(var(--head) + 61px);font-size:.9rem;color:var(--teal)}
+#liveClock{background:#112635;border-color:#5a9a9f6b;color:var(--teal)}
+/* Command and plan workspace */
+.commanding #mapInfo{display:none}
+.commanding nav{width:clamp(208px,17vw,328px);max-height:calc(100vh - var(--head) - 190px);border-radius:10px}
+.commanding #reports{left:var(--edge);width:clamp(208px,17vw,328px)}
+.commanding #briefing{left:47%}
+.commanding nav .ou-head{background:#122636;border-color:var(--line)}
+.commanding nav .ou-head h2,.commanding .fieldTitle h2{color:#f2fbff;font-family:inherit;font-weight:600}
+.commanding nav .unitCard.chosen{background:#1a424c8c;box-shadow:inset 3px 0 var(--teal)}
+.commanding nav .unitCard{border-radius:0}
+.commanding .insignia{border-radius:6px;color:#93e5d8;border-color:#54bbae5c}
+.commanding nav .unitCard.sea .insignia{color:#7acfff}
+#inspector #dossier.command{max-height:100%;overflow:auto;scrollbar-color:#466777 #061420;border-color:#61839980}
+.commanding .fieldTitle{background-size:cover;background-position:center 55%;min-height:74px;display:flex;flex-direction:column;justify-content:end}
+.commanding .fieldTitle small{color:var(--teal)}
+.rankLine,.orderStrip .stance.on{color:var(--teal)}
+.orderStrip .stance.on{background:#1c404a;border-color:#6af0dc6b;box-shadow:inset 0 -2px #6cdbd1}
+.commanding .combatCard{border-radius:6px;background:#141f2b;border-color:#728b9b66}
+.planning #tools .panel:first-child{display:none}
+.planning .unitStack .unitCard b{white-space:nowrap}
+.planning footer{left:47%}
+.drawTools{display:flex;gap:.35rem;align-items:center}
+.drawTools button{height:2.85rem;padding:0 .84rem;white-space:nowrap;font-weight:600}
+.drawTools .drawing{color:var(--teal);background:#153d42;box-shadow:inset 0 0 0 1px #51caba99}
+.drawTools .drawing.arrow,.drawTools .running{color:#ffb095;border-color:#ff8059;background:#502d2b;box-shadow:inset 0 0 0 1px #e8886280}
+.drawTools .dismiss{padding:0 .5rem}
+.planning #map:active{cursor:crosshair!important}
+.planTop,.planSheet{padding:1rem 1.1rem}
+.planTop{background:linear-gradient(123deg,#173344,#0b1927);border-bottom:1px solid var(--line)}
+.planTop .caps{color:var(--teal)}
+.planTabs,.planSmall,.groupSum,.itinerary{display:flex;align-items:center;gap:.52rem;flex-wrap:wrap}
+.planTabs{margin-top:.7rem}
+#inspector #dossier.command .planTop .miniAction,.commanding nav .miniAction{width:auto;flex:none}
+.planTabs button{background:#081620b0;border:1px solid var(--line);padding:.4rem .56rem;font:600 .87rem var(--mono)}
+.planTabs i{display:block;width:7px;height:7px;border-radius:50%}
+.planTabs .on{background:#25515b;border-color:#6de3cf}
+.planSheet>div:first-child{margin:-.22rem 0 .45rem}
+.planSheet h2{font-size:1.43rem}
+.planSheet .bar{margin:.64rem 0}
+.planSteps .between{padding:.45rem 0;font-size:.9rem;border-bottom:1px solid #738fa62e}
+.planSteps b{text-align:right}
+.planSteps .flex{color:#bad2de}
+.planSteps .flex svg{color:var(--teal)}
+.planNote{color:#bed2dc;font-size:.9rem;background:#1b38488a;border-left:2px solid #63ebd5;padding:.72rem .8rem;border-radius:0 5px 5px 0;margin:.82rem 0}
+.planSmall,.groupSum{justify-content:space-between;margin-top:.68rem}
+.groupSum{padding:0 .9rem .44rem;font-size:.84rem;color:var(--teal)}
+.miniAction,.commanding nav .miniAction{display:inline-flex;font-size:.82rem;font-weight:600;padding:.34rem .55rem;color:#c7e0e9;border:1px solid #4d758a66;border-radius:5px;background:#24425945}
+.choice{display:grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:4px;border:1px solid #587488;color:#69f1d7}
+.chosen .choice{background:#163734;border-color:var(--teal)}
+.commanding nav .choice svg{width:15px;height:15px}
+.itinerary{font:600 .8rem var(--mono);margin:.7rem 0}
+.itinerary span{display:flex;align-items:center;gap:.38rem}
+.itinerary .flag{width:1.48rem;height:1rem}
+.planning nav .unitCard.chosen:disabled{opacity:1}
+.planning .unitStack{min-height:10px}
+/* Ministry workspaces */
+#veil{background:#020a13ba;backdrop-filter:blur(7px)}
+#dialog,#dialog.wide{border-radius:13px;border:1px solid #769aac66;box-shadow:0 28px 80px #01070de3;background:#0b1724;width:min(860px,92vw);max-height:calc(100vh - 82px)}
+#dialog.wide{width:min(1100px,94vw)}
+#dialog .hero,#dialog.wide .hero{border-color:#74b9bc4f;background-position:50% 48%;height:clamp(88px,14vh,165px);display:flex;align-items:center;padding:1.45rem 1.75rem;gap:1.15rem}
+#dialog .hero:after{background:linear-gradient(90deg,#0a1927f5 0%,#091724b0 40%,#04101f22),linear-gradient(0deg,#0b1624c7,transparent 65%)}
+#dialog .caps{color:#94e7de;letter-spacing:.13em;margin-bottom:.31rem}
+#dialog h1{font-size:2rem;color:#fff;line-height:1.1}
+.moduleGlyph{width:3.6rem;height:3.6rem;border:1px solid #6edbd18a;border-radius:10px;display:grid;place-items:center;background:#133840bb;color:var(--teal)}
+#dialog .close{top:1.23rem;right:1.42rem;background:#061320c7;border-radius:7px}
+.content,#dialog.wide .content{padding:1.28rem 1.54rem 1.66rem;scrollbar-color:#46677b #071522}
+.content h3{color:#eff9ff;font-size:1.15rem}
+.content .row{padding:.9rem 1rem;border-radius:8px;background:#122536;border:1px solid #587e962b;margin:.39rem 0}
+.content .row .medal{border-radius:7px;background:#1d3b49;color:var(--teal);border-color:#78c7cd4d}
+.content .row .btn{font-size:.87rem}
+.content .btn{padding:.61rem .9rem}
+.content .btn.active,.content .classes .chosen,.worldStats button.lit{background:#1a424d;color:#84efdf;box-shadow:inset 0 -2px #71e9da;border-color:#4ecac27a}
+.tabs{gap:.42rem}
+.tabs .btn{background:#112332}
+.note,.ribbon,.focusProgress{background:#08131f;color:#bcdae6;border-color:#4a839c55;border-radius:7px}
+.note{border-left:3px solid #66d8cd}
+.bar{background:#273c4d;height:4px;border-radius:3px}
+.bar span{background:linear-gradient(90deg,#2c9b9e,#70e2ce)}
+select,input{border-radius:6px;background:#101f2f;border-color:#82b4cd6e}
+input:focus,select:focus{outline:1px solid var(--teal)}
+.armCard,.armCard.issued,.worldStats button,.agendas article{border-radius:8px;background:linear-gradient(125deg,#152d40,#102131);border:1px solid #60879d59}
+.armCard.issued{border-color:#80d2c997}
+.classes{border:none}.classes button{margin-bottom:3px}
+.classes svg,.countryLink,.armDesc{color:#82e6d9}
+.agendaBanner{border-radius:8px}
+.agendas article.done,.agendas article.underway{background:#16323e}
+.medal{border-radius:6px}
+@media(min-width:1650px){#tools .square{width:2.62rem}#briefing button{height:2.66rem}}
+@media(max-width:1380px){#mapInfo{display:none}footer{left:47.4%}#tools .btn{gap:.22rem;padding:.45rem}.drawTools button{padding:0 .65rem}}
+@media(max-width:1230px){:root{--nav:53px;--side:266px;font-size:13px;--edge:12px}#tools .btn span,#tools kbd,.drawTools kbd{display:none}#briefing .inventory span{display:flex}.stat{gap:.44rem}.stat svg{width:1.4rem}.stat small{letter-spacing:.055em}#reports{width:206px}.countryArt{height:116px}.drawTools button{padding:0 .55rem}.commanding nav{width:183px}.commanding #reports{width:183px}}
+@media(max-width:1090px){#briefing .inventory{display:none}.brand div{display:none}.stat>span{display:none}.stat{padding:0 .45rem}.stat em{font-size:.77rem}#reports{display:none}footer,.planning footer{left:calc((100vw - var(--side) + var(--nav)) / 2)}.commanding footer,.commanding #briefing{left:calc((100vw - var(--side) + 183px) / 2)}.commanding #reports{display:none}.commanding nav{max-height:calc(100vh - var(--head) - 2*var(--edge))}#briefing{left:calc((100vw - var(--side) + var(--nav)) / 2)}.planning #tools{display:none}#tools .square{padding:0}.commanding nav .unitCard{padding:.63rem .62rem}}
+@media(max-height:780px){:root{--head:60px;--edge:12px}#inspector{bottom:117px}.countryArt{height:107px;padding:.65rem 1rem}.countryStats .metric{padding:.48rem .91rem}.countryActions{padding:.55rem .85rem}.assignment{height:5.95vh}.panelTitle{height:36px}.countryActions .btn{margin:0;padding:.52rem .7rem}.planTop,.planSheet{padding:.77rem .88rem}.planSteps .between{padding:.4rem 0}.planNote{margin:.64rem 0}.planning #dossier .planSheet .btn{padding:.46rem}.commanding #inspector #dossier.command{max-height:100%}}
+@media(max-height:670px){:root{--head:54px;--edge:9px}#inspector{bottom:104px}.countryArt{height:91px}.countryTitle h2{font-size:1.33rem}.assignment small{display:none}.assignment{height:4.98vh}.countryStats .metric{padding:.31rem .72rem}.countryActions{padding:.42rem .72rem}.commanding nav .unitCard{padding:.52rem .68rem}.planTop,.planSheet{padding:.55rem .82rem}.commanding .fieldTitle{min-height:56px}#dialog .hero{height:77px}.commanding #dossier .roster{padding-top:.3rem}}
+@media(max-width:900px){#tools .square{width:2.2rem}.drawTools button{gap:.42rem}.planOpen kbd{display:none}.commanding nav{width:163px}.stat em{display:none}.commanding #briefing .situation{font-size:.83rem}}
+

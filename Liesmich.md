@@ -1,4 +1,4 @@
-# Terra Imperium · Windows
+# Terra Imperium 3.0 · Windows
 
 ## Start
 
@@ -26,6 +26,10 @@ Ein Spieltag dauert bei normalem Tempo eine Sekunde. Einnahmen, Forschung und Ei
 | W | Weltlage, Posteingang, Rangliste, Kriege, Bündnisse, Handel und Reaktionen |
 | Z | Staatsziele öffnen |
 | L | Nachschubkarte ein- und ausblenden |
+| G | Schlachtpläne öffnen |
+| Q / E | Frontlinie oder Angriffspfeil zeichnen |
+| Strg+Z | Letzten Strich zurücknehmen |
+| Eingabe | Plan ausführen oder anhalten |
 | B | Verbände auf dem Globus befehligen |
 | A | Arsenal und Bestand |
 | F11 | Vollbild umschalten |
@@ -46,11 +50,22 @@ Unter **Arsenal** stehen 72 abstrahierte Waffensysteme in zwölf Kategorien. Neu
 
 Unter **Militär → Kriegsführung** kannst du ein Ziel auswählen. Fremde Reiche verlieren zuerst ihre Provinzen und zuletzt das Kernland. Einheiten bewegen sich täglich. An der Grenze beginnt ein Gefecht. Bei 100 Prozent Vormarsch fällt das Gebiet. Über die Weltlage findest du auch die Fronten anderer Staaten.
 
+## Frontlinien und Angriffspläne
+
+1. Klicke unten auf **Schlachtplan** oder drücke **G**. Die Armeen mit Häkchen links nehmen teil. Mit **Alle** kannst du die Auswahl umkehren. Jede Armee gehört höchstens einem offenen Plan an.
+2. Aktiviere **Frontlinie** mit **Q**. Halte die linke Maustaste gedrückt und ziehe eine Linie auf eigenem oder verbündetem Boden. Kleine Abweichungen korrigiert die Karte zur zugänglichen Seite. Drehe den Globus mit der rechten Maustaste und zoome mit dem Mausrad.
+3. Für einen Verteidigungsplan genügt die Linie. Für einen Angriff ziehst du mit dem Werkzeug **Angriff** (**E**) einen Pfeil von der Linie aus ins Zielgebiet. Der rote Pfeil bestimmt die Reihenfolge der Gebiete und die Richtung des Vorstoßes. Die genaue Bewegung folgt dem Kartenraster.
+4. Klicke **Ausführen** oder drücke **Eingabe**. Wenn die Uhr pausiert, drücke die **Leertaste**. Die Armeen verteilen sich auf die Front, beziehen Stellung und rücken bei einem Angriff selbstständig vor. In Stellung erhalten sie nahe einem feindlichen Vorstoß bis zu 18 % mehr Schutz.
+5. Die Truppen betreten nur eigenes oder verbündetes Gebiet und Staaten, mit denen bereits Krieg herrscht. Bei einem neutralen Ziel wartet der Plan. Über **Krieg & Frieden** kannst du die Lage prüfen und selbst Krieg erklären. Die Planung löst keinen Krieg aus.
+6. Ein Angriff kostet je Armee und feindlichem Ziel 35 Gold, ein Überseetransport zusätzlich 45. Der Verband wartet auf 30 % Moral und 20 % Nachschub. Nach jeder erfolgreichen Eroberung sammeln sich die Armeen vor dem nächsten Abschnitt. Alle Armeen eines Zielgebiets kämpfen an einer gemeinsamen Gefechtsfront. Bei einem Fehlschlag stoppt der Plan.
+
+Bis zu sechs Pläne können gespeichert werden. Wechsle über die nummerierten Reiter oder lege mit **Neu** einen weiteren an. Die Pläne laufen außerhalb der Ansicht weiter und werden mit der Kampagne gespeichert. **Anhalten** bricht laufende Marschbefehle ab und zieht beteiligte Armeen aus dem Gefecht zurück. Die Leertaste pausiert stattdessen die gesamte Simulation. Zum Bearbeiten oder Löschen halte den betreffenden Plan an. Eine neue Front ersetzt den bisherigen Pfeil. Strg+Z nimmt den letzten Strich zurück. Esc beendet zuerst das Zeichnen und danach den Planer.
+
 ## Befehle auf dem Globus
 
 Drücke **B** oder klicke auf das Militärsymbol neben dem Kartenmodus. Wähle eine Armee oder Flotte in der Liste, um sie zu zentrieren. Die kleinen Kästchen zeigen die Stärke. Die dünne Linie verbindet das Symbol mit seiner Position. Ziehe ein Symbol auf das Ziel oder klicke zuerst den Verband und dann sein Ziel an. Mit **Esc** kehrst du zur Länderauswahl zurück.
 
-- Gold markiert deine zwei Armeen. Eigene und verbündete Gebiete sind für den Durchmarsch frei. Ein Angriff nach einer Kriegserklärung kostet je Armee 35 Gold. „Vorrücken“ entsendet alle freien Armeen. Überseetransporte erfordern Globale Logistik oder Luftüberlegenheit und weitere 45 Gold pro Armee.
+- Gold markiert deine Armeen. Eigene und verbündete Gebiete sind für den Durchmarsch frei. Ein Angriff nach einer Kriegserklärung kostet je Armee 35 Gold. „Vorrücken“ entsendet alle freien Armeen. Überseetransporte erfordern Globale Logistik oder Luftüberlegenheit und weitere 45 Gold pro Armee.
 - Im Gefecht bewegen sich die Fronten mit der Kampfstärke. Moral und Truppenstärke sinken im Einsatz. Ziehe schlecht versorgte Armeen zurück oder führe Verstärkung heran. Einheiten im eigenen Land schützen vor Gegenangriffen. Rot zeigt gegnerische Kräfte.
 - Blau markiert deine Flotten. Setze einen Kurs auf dem Meer. Schiffe folgen befahrbaren Gewässern und kämpfen in Reichweite feindlicher Patrouillen. Im Heimatschutz nahe der Heimat reparieren sie Schäden. Binnenländer beginnen mit einem Zugang am nächstgelegenen Meer.
 - Die Front wird auf einem Raster mit acht Zellen je Grad berechnet. Staaten bilden zusammenhängende Kriegsziele. Einzelne Inseln, Engstellen und Küsten sind vereinfacht. Pro Gebiet gibt es eine gemeinsame Front mit einem Fortschrittswert. Friedensschlüsse beenden laufende Gefechte. Diplomatische Angebote und Nebenaufträge bleiben im Posteingang und unter Missionen.

@@ -14,7 +14,7 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle("Terra Imperium")]
 [assembly: AssemblyDescription("Echtzeit-Weltstrategie")]
 [assembly: AssemblyProduct("Terra Imperium")]
-[assembly: AssemblyVersion("2.2.0.0")]
+[assembly: AssemblyVersion("3.0.0.0")]
 
 namespace TerraImperium {
  class GameWindow : Form {
@@ -32,7 +32,7 @@ namespace TerraImperium {
    data=test ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Testprofil") :
      Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"TerraImperium");
    Directory.CreateDirectory(data);
-   Text="Terra Imperium  ·  Echtzeitstrategie";
+   Text="Terra Imperium  ·  Strategiezentrale 3.0";
    Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
    BackColor=Color.FromArgb(6,15,28);
    StartPosition=FormStartPosition.CenterScreen;

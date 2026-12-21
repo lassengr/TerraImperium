@@ -22,6 +22,7 @@ function syncArmies(){
 }
 function haltUnit(u,manual=false){
  let goal=u.fight
+ delete u.planFight
  delete u.route;delete u.fight
  if(goal&&!s.armies.some(a=>a.fight===goal)){
   if(manual&&s.fronts[goal])rememberBattle(s.fronts[goal],'Rückzug')
@@ -78,6 +79,7 @@ function planCourse(u,to,goal='',prepaid=false){
  return {price,route:{path,steps,index:0,origin,enemy,goal,air}}
 }
 function course(u,to,goal='',prepaid=false){
+ if(!u.navy&&assignment(u))return 'Diese Armee gehört zu einem Plan. Löse zuerst die Zuweisung.'
  let plan=planCourse(u,to,goal,prepaid)
  if(typeof plan==='string')return plan
  s.gold-=plan.price
@@ -89,7 +91,7 @@ function course(u,to,goal='',prepaid=false){
 function launchOffensive(id,goal,prepaid=false){
  let sent=0,why=''
  for(let a of s.armies){
-  if(!a.men||a.fight||a.route)continue
+  if(!a.men||a.fight||a.route||assignment(a))continue
   let error=course(a,centerCell(goal),goal,prepaid)
   if(!error)sent++
   else why=error
@@ -115,7 +117,7 @@ function movement(u){
   if(!u.navy&&!friendly(u.pos))retreat(u)
   log(u.navy?'ship':'military',u.name+' hat das Ziel erreicht.');return
  }
- let f=s.fronts[r.goal]??={enemy:r.enemy,goal:r.goal,origin:r.origin,progress:0,loss:0,kills:0,days:0}
+ let f=s.fronts[r.goal]??={enemy:r.enemy,goal:r.goal,origin:r.origin,axis:r.axis,progress:0,loss:0,kills:0,days:0}
  u.fight=r.goal;u.pos=linePosition(f,u.pos)
  log('military',u.name+' im Gefecht in '+C[r.goal].n+'.')
 }
@@ -169,7 +171,7 @@ function counterAdvance(id){
  let w=s.w[id],goal=borderlands(id,s.home)[0]
  if(s.defenses[id]?.goal!==goal)s.defenses[id]={origin:centerCell(id),goal,progress:(w.pressure||0)*33,enemy:id}
  let f=s.defenses[id],local=s.armies.filter(a=>!a.fight&&!a.route?.air&&regionAt(a.pos)===goal)
- let share=local.reduce((n,a)=>n+a.men*unitFactor(a,false),0)/Math.max(1,s.force)
+ let share=local.reduce((n,a)=>n+a.men*unitFactor(a,false)*sectorBonus(a,f),0)/Math.max(1,s.force)
  f.guard=Math.round((power()+kit(s.home,id).def)*(.28+.72*share)+(enacted('bastion')?20:8)*s.w[goal].base+fleetSupport(goal,0)*(enacted('bastion')?1.1:1))
  f.power=Math.round(incoming(id)*(Object.values(s.fronts).some(t=>t.enemy===id)?.25:1))
  f.progress=clamp(f.progress+clamp((f.power/Math.max(1,f.guard)-1.04)*6,-4,4))
@@ -216,7 +218,7 @@ function navalBattle(id){
  }
 }
 function advanceForces(){
- syncArmies();supplyDay(supplyGraph())
+ syncArmies();planDay();supplyDay(supplyGraph())
  for(let u of formations()){
   if(!strengthOf(u)){if(u.route||u.fight)retreat(u);continue}
   if(u.route)movement(u)

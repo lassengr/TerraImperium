@@ -29,6 +29,7 @@ function fleetView(){
 }
 function go(k){
  if(!k)return
+ if(k==='conflict'){target=ruler(selected);show('army');changeTab(1);return}
  if(handleOrders(k))return
  tone(k=='toggle'?660:410)
  if(k[0]==='@'){callbacks[+k.slice(1)]?.();return}
@@ -52,6 +53,7 @@ document.addEventListener('change',e=>{
  if(e.target.dataset.select==='base'){selected=e.target.value;render()}
 })
 document.addEventListener('keydown',e=>{
+ if(!e.repeat&&plannerKeys(e))return
  if(e.key==='Escape'){if(!page&&commandMode){handleOrders('standdown');return}if(s.result&&page==='save')show('end');else if(!s.result)show(page?'':'menu');return}
  if(e.code==='Space'&&!e.repeat&&!['INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();toggleTime();return}
  if(e.key==='F11'&&nativeHost){e.preventDefault();nativeHost.postMessage('fullscreen');return}

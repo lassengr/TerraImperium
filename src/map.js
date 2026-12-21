@@ -37,7 +37,8 @@ function initMap(){
  float ice=texture2D(cloudTex,vec2(.45,.63)+pole*vec2(1.7,3.4)).r;
  c=mix(c,vec3(.23,.44,.62)+ice*vec3(.54,.51,.4),1.-smoothstep(.002,.047+ice*.018,v));
  c=mix(c,vec3(.94,.965,1.),haze*cover*(.45+.32*ocean));
- c*=.36+.79*smoothstep(-.55,.97,light);
+ c=mix(c,c*vec3(.39,.73,.87)+vec3(.013,.036,.048),ocean*.8);
+ c*=.26+.84*smoothstep(-.55,.97,light);
  c+=vec3(.03,.24,.49)*pow(1.-z,2.)+vec3(.26,.64,.92)*pow(1.-z,7.);
  c+=vec3(.58,.8,.93)*pow(1.-z,3.)*pow(max(0.,dot(q,vec2(-.66,.75))),9.);
  gl_FragColor=vec4(c,1.);
@@ -103,7 +104,7 @@ function resize(){
  W=innerWidth;H=innerHeight;ratio=Math.min(devicePixelRatio,1.65)
  for(let c of [map,space,planet,forceCanvas]){c.width=W*ratio;c.height=H*ratio}
  bg.setTransform(ratio,0,0,ratio,0,0);ctx.setTransform(ratio,0,0,ratio,0,0)
- X=W<850?W*.5:W*.466;Y=H*.507
+ X=W<850?W*.5:W*.437;Y=H*.526
  stars();draw()
 }
 const cart=(a,b)=>[Math.cos(b)*Math.cos(a),Math.cos(b)*Math.sin(a),Math.sin(b)]
@@ -153,27 +154,31 @@ function territory(id,emphasis){
  if(!self&&layer===1)col='hsl('+((ids.indexOf(root)*137)%360)+' 64% 61%)'
  if(layer===0&&!col&&root!==id)col='hsl('+((ids.indexOf(root)*137)%360)+' 65% 58%)'
  if(!col&&layer===2)col='hsl('+(w.rel*1.45)+' 75% 55%)'
- if(!self&&layer===3)col='hsl('+(210-Math.min(210,defense(id)*2))+' 80% 56%)'
+ if(!self&&layer===3&&!commandMode)col='hsl('+(210-Math.min(210,defense(id)*2))+' 80% 56%)'
+ if(commandMode&&layer===3)col=self?'#21c1b6':w.war?'#f25955':w.ally?'#78bcff':'#18314b'
  if(emphasis&&!self&&!w.war&&layer!==4&&layer!==1)col=sel?'#55deff':'#cdf4ff'
  if(col){
- ctx.globalAlpha=emphasis?.55:layer===4?(deposit(id,mode)?.68:.32):self?.62:layer?.42:.29;ctx.fillStyle=col;ctx.fill(p,'evenodd');ctx.globalAlpha=1
+ ctx.globalAlpha=commandMode&&layer===3?(self?.54:w.war?.56:w.ally?.48:.45):emphasis?.55:layer===4?(deposit(id,mode)?.68:.32):self?.62:layer?.42:.29;ctx.fillStyle=col;ctx.fill(p,'evenodd');ctx.globalAlpha=1
  }
  ctx.lineJoin='round';ctx.lineWidth=emphasis?1.8:self?1.4:zoom>1.7?.9:.63
- ctx.strokeStyle=emphasis||self?(self?'#ffdf78':w.war?'#ff796b':'#a2edff'):'rgba(183,225,249,.56)'
+ ctx.strokeStyle=emphasis||self?(self?(commandMode?'#5effed':'#ffdf78'):w.war?'#ff796b':'#a2edff'):'rgba(183,225,249,.56)'
  if(emphasis||self){ctx.shadowColor=col;ctx.shadowBlur=8}
  ctx.stroke(p);ctx.shadowBlur=0
 }
 function draw(){
  if(!ready)return
- R=Math.min(H*.396,W*(W<850?.42:.285))*zoom
+ X=W<850?W*.5:W*(commandMode?.474:.437)
+ R=Math.min(H*.386,W*(W<850?.42:.288))*zoom
  sa=Math.sin(lat*D);ca=Math.cos(lat*D);so=Math.sin(lon*D);co=Math.cos(lon*D)
  if(gl){gl.uniform1f(gl.haze,weather&&layer===0?.73*clamp(2-zoom,.15,1):0);gpu()}else software()
  ctx.clearRect(0,0,W,H)
+ orbitalRing();mapReadout()
  ctx.save()
  ctx.shadowColor='#228ffa';ctx.shadowBlur=33;circle(X,Y,R+.5,null,'#7fdcff',2.2);ctx.shadowBlur=10;circle(X,Y,R,null,'#c8f7ff',1.25);ctx.shadowBlur=0
  ctx.clip()
  paths={}
  for(let id of ids){paths[id]=trace(id);if(id!=selected&&id!=hover)territory(id,false)}
+ chartGrid()
  territory(selected,true);if(hover&&hover!=selected)territory(hover,true)
  let root=ruler(selected)
  function route(from,to,color,width){
@@ -226,7 +231,7 @@ function labelMap(){
  ctx.save()
  ctx.textAlign='left';ctx.textBaseline='middle'
  for(let [a,b,name,capital,population] of towns){
- if(!capital&&population<7500000/(zoom**2))break
+ if(!capital&&population<(editPlan?21000000:7500000)/(zoom**2))break
  let [x,y,z]=project(a,b)
  if(z<.28||x<0||x>W||y<0||y>H)continue
  ctx.font=(capital?'600 12':'11')+'px Segoe UI,sans-serif'
@@ -258,10 +263,12 @@ function hit(x,y){
  return ''
 }
 function magnify(k){zoom=clamp(zoom*k,.69,15);schedule()}
-map.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0015))}
-map.onpointerdown=e=>{spinToken++;map.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,a:lon,b:lat,unit:e.button===0?hitUnit(e.clientX,e.clientY):-1,button:e.button};$('#tip').hidden=true}
+map.onwheel=e=>{e.preventDefault();if(stroke)return;magnify(Math.exp(-e.deltaY*.0015))}
+map.onpointerdown=e=>{spinToken++;map.setPointerCapture(e.pointerId);$('#tip').hidden=true;if(beginStroke(e))return;drag={x:e.clientX,y:e.clientY,a:lon,b:lat,unit:e.button===0&&!editPlan?hitUnit(e.clientX,e.clientY):-1,button:e.button};$('#tip').hidden=true}
 map.onpointermove=e=>{
  let x=e.clientX,y=e.clientY
+ if(extendStroke(e)){drawForces();return}
+ if(editPlan&&!drag){map.style.cursor=pen?'crosshair':'grab';return}
  clearTimeout(orderTimer)
  if(drag){
  let dx=x-drag.x,dy=y-drag.y
@@ -278,6 +285,8 @@ map.onpointermove=e=>{
 map.oncontextmenu=e=>e.preventDefault()
 map.onpointerup=e=>{
  clearTimeout(orderTimer);$('#tip').hidden=true
+ if(endStroke(e))return
+ if(editPlan){drag=null;coarse=false;schedule();return}
  if(drag?.unit>=0){
   chooseUnit(drag.unit,false)
   if(drag.moved)issueAt(e.clientX,e.clientY)
@@ -287,7 +296,7 @@ map.onpointerup=e=>{
  }
  drag=null;coarse=false;schedule()
 }
-map.onpointercancel=()=>{clearTimeout(orderTimer);$('#tip').hidden=true;drag=null;coarse=false;schedule()}
+map.onpointercancel=()=>{stroke=null;clearTimeout(orderTimer);$('#tip').hidden=true;drag=null;coarse=false;schedule()}
 map.onpointerleave=()=>{clearTimeout(orderTimer);$('#tip').hidden=true;hover='';schedule()}
 window.addEventListener('resize',resize)
 photo.src='data:image/jpeg;base64,'+surface;cloud.src='data:image/jpeg;base64,'+clouds

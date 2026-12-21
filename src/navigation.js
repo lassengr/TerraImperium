@@ -88,8 +88,8 @@ function transportPath(a,b){
 // Cache static front geometry outside campaign saves. Each wave is a real row of cells
 // reached from the shared frontier, or the nearest landing point for an overseas war.
 const frontCache=new Map()
-function terrainFront(goal,origin){
- const key=goal+origin
+function terrainFront(goal,origin,axis){
+ const key=goal+origin+(axis?.length?'/'+axis.join(','):'')
  if(frontCache.has(key))return frontCache.get(key)
  let rows=[],depth=new Map(),queue=[],border=[],all=tiles[goal],start=all[0],min=Infinity
  const dirs=[[-1,0],[1,0],[0,-1],[0,1]]
@@ -98,7 +98,7 @@ function terrainFront(goal,origin){
   let d=Math.hypot(wrapX(p%nx-origin%nx),Math.floor(p/nx)-Math.floor(origin/nx))
   if(d<min){start=p;min=d}
   for(let [x,y] of dirs)if(regionAt(adjacent(p,x,y))===regionAt(origin)&&regionAt(origin)!==goal){
-   border.push([p,x,y]);seed(p,0)
+   if(!axis?.length||gridGap(p,origin)<7){border.push([p,x,y]);seed(p,0)}
   }
  }
  if(!queue.length){seed(start,0);for(let [x,y] of dirs)if(regionAt(adjacent(start,x,y))!==goal)border.push([start,x,y])}
@@ -112,20 +112,36 @@ function terrainFront(goal,origin){
  // Disconnected islands follow the nearest wave by geographic distance.
  let length=rows.length
  for(let p of all)if(!depth.has(p))seed(p,Math.min(length-1,Math.floor(distance(loc(p),loc(start))/14)))
+ // Moving along the planned axis is faster than clearing its flanks.
+ if(axis?.length>1){
+  let lane=new Map()
+  for(let i=0;i<axis.length;i++)for(let y=-6;y<=6;y++)for(let x=-6;x<=6;x++){
+   let p=axis[i]+x+y*nx,d=Math.hypot(x,y)
+   if(d<=6&&depth.has(p))lane.set(p,Math.max(lane.get(p)||0,1-d/7))
+  }
+  let waves=[]
+  for(let [p,d] of depth){
+   let wave=Math.floor(d*(1-.46*(lane.get(p)||0)))
+   ;(waves[wave]??=[]).push(p)
+  }
+  rows=waves.filter(Boolean)
+  rows.forEach((row,j)=>row.forEach(p=>depth.set(p,j)))
+ }
  let data={rows,depth,border,dirs}
  if(frontCache.size>=24)frontCache.delete(frontCache.keys().next().value)
  frontCache.set(key,data)
  return data
 }
 function lineAt(f){
- let data=terrainFront(f.goal,f.origin)
+ let data=terrainFront(f.goal,f.origin,f.axis)
  let index=Math.min(data.rows.length-1,Math.floor(data.rows.length*f.progress/100))
  return {...data,index,line:data.rows[index]}
 }
 function linePosition(f,at){
  let {line}=lineAt(f),winner=line[0],best=Infinity
+ let waypoint=f.axis?.[Math.min(f.axis.length-1,Math.floor(f.axis.length*f.progress/64))]
  for(let p of line){
-  let d=distance(loc(at),loc(p))
+  let d=distance(loc(at),loc(p))+(waypoint!=null?distance(loc(waypoint),loc(p))*.84:0)
   if(d<best){best=d;winner=p}
  }
  return winner

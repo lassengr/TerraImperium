@@ -1,4 +1,9 @@
 const glyphs={
+ front:'M3 19 8 6l9 1 4 11M3 13l6 2m4-11v6m4 5 5-2',
+ offensive:'M3 20q4-11 12-10l-1 5 8-11-14-1 4 4Q5 9 3 20Z',
+ undo:'M9 4 3 10l6 6M4 10h10q7 0 7 6t-7 5',
+ trash:'M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7',
+ left:'M15 5 8 12l7 7',
  run:'M6 3v18l15-9Z',pause:'M6 4h4v16H6ZM14 4h4v16h-4Z',
  tank:'M3 15h17l2 3-2 3H4l-3-3ZM5 15l1-5h10l3 5M8 10l1-5h6l2 5m-2-3 8-3M6 18h1m4 0h1m4 0h1',
  rifle:'M2 14l4-4h3l4-4 3 3-4 4-5 1-3 5-2-2ZM15 7l5-5m-8 12 3 3 2-2-3-3M8 6l3-3m-2 2 2 2m4 3 6-6',

@@ -10,7 +10,7 @@ function saves(){
  (i?button('Speichern',()=>{if(g&&!confirm('Spielstand '+i+' überschreiben?'))return;if(storeGame(i))toast('Spiel gespeichert.');render()}):'')+button('Laden',()=>{if(!confirm('Diesen Spielstand laden?'))return;s=g;resetUI();storeGame()},'btn','',!g))
  }).join('')
 }
-function resetUI(){supplyOverlay=false;priorLayer=0;unitIndex=-1;commandMode=false;elapsed=0;paused=false;speed=1;spinToken++;coarse=false;target=other().sort((a,b)=>distance(C[a],C[s.home])-distance(C[b],C[s.home]))[0]||s.home;layer=0;zoom=1;fleetNo=0;selected=s.home;lon=C[s.home].x;lat=clamp(C[s.home].y*.7,-66,66);show('')}
+function resetUI(){editPlan=0;stroke=null;pen='';planUndo=[];drag=null;supplyOverlay=false;priorLayer=0;unitIndex=-1;commandMode=false;elapsed=0;paused=false;speed=1;spinToken++;coarse=false;target=other().sort((a,b)=>distance(C[a],C[s.home])-distance(C[b],C[s.home]))[0]||s.home;layer=0;zoom=1;fleetNo=0;selected=s.home;lon=C[s.home].x;lat=clamp(C[s.home].y*.7,-66,66);show('')}
 function start(id){s=extend(fresh(id,s?.difficulty??1));resetUI();storeGame()}
 function commit(msg){
  if(s.request&&(s.w[s.request.id].owned||s.w[s.request.id].war))s.request=null
@@ -111,7 +111,7 @@ function military(id,foreign){
  let block=w.ally?'Zuerst das Bündnis auflösen.':w.peaceUntil>s.turn?'Waffenruhe bis '+date(w.peaceUntil):''
  let goal=frontTarget(id),goals=borderlands(s.home,id),friendly=kit(s.home,id)
  let forces=garrison(id),threat=incoming(id)
- return ribbon('Truppen '+s.force,'Angriff '+(power()+kit(s.home).atk),'Schutz '+garrison(),'Stützpunkte '+bases().length,'Kriege '+wars().length)+tabs(['Streitkräfte','Kriegsführung','Stützpunkte'],tab,changeTab)+button(icon('military',20)+' Auf dem Globus befehligen','command','btn full')+button(icon('tank',22)+' Arsenal · '+weaponList.length+' Waffensysteme','arsenal','btn full armOpen')+(tab===0?
+ return ribbon('Truppen '+s.force,'Angriff '+(power()+kit(s.home).atk),'Schutz '+garrison(),'Stützpunkte '+bases().length,'Kriege '+wars().length)+tabs(['Streitkräfte','Kriegsführung','Stützpunkte'],tab,changeTab)+'<div class="tabs">'+button(icon('offensive',18)+' Schlachtplan zeichnen','plan:open')+button(icon('military',18)+' Verbände','command')+'</div>'+button(icon('tank',22)+' Arsenal · '+weaponList.length+' Waffensysteme','arsenal','btn full armOpen')+(tab===0?
  row('military','Brigaden rekrutieren','+'+(has('mass')?30:20)+' Truppen · Unterhalt steigt',taskButton('Rekrutieren',{gold:170},'troops',has('mass')?30:20,'Brigade',7))+
  row('shield','Mechanisierte Division','+45 Truppen · 5 Erz und 3 Öl',taskButton('Aufstellen',{gold:220,iron:5,oil:3},'troops',45,'Mechanisierte Division',12))+
  row('ship','Marine','Flotten bauen und entsenden',button('Verwalten','fleet'))+button('Konflikt planen',()=>changeTab(1),'btn full'):

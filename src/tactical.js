@@ -11,13 +11,16 @@ function unproject(x,y){
  return cell(lon+Math.atan2(u,ca*z-sa*v)/D,Math.asin(clamp(sa*z+ca*v,-1,1))/D)
 }
 function chooseUnit(i,center=true){
- if(!strengthOf(formations()[i]))return
+ if(!formations()[i]||!strengthOf(formations()[i]))return
+ if(editPlan)dropEditor()
  if(!commandMode)priorLayer=layer
  unitIndex=i;commandMode=true;layer=3
  show('')
  if(center){zoom=Math.max(zoom,6);focusOn(null,loc(ownUnit().pos))}
 }
 function handleOrders(k){
+ if(plannerAction(k))return true
+ if(editPlan&&['focus','map','countries','layers','command','standdown'].includes(k))dropEditor()
  if(operationOrder(k))return true
  if(k.startsWith('unit-')){chooseUnit(+k.slice(5));return true}
  if(k==='command'){
@@ -32,6 +35,7 @@ function handleOrders(k){
   show('army');changeTab(1)
  }else if(k==='stop-unit'){
   let u=ownUnit()
+  if(!u.navy&&assignment(u)){openEditor(assignment(u));return}
   if(u.route?.air)toast('Ein Transport läuft bereits.')
   else {if(u.fight)retreat(u,true);else haltUnit(u);commit('Befehl aufgehoben.')}
  }else if(k.startsWith('front-')){
@@ -100,6 +104,9 @@ function tacticalHud(){
  document.body.classList.toggle('commanding',commandMode)
  strategicRibbon()
  if(commandMode)commandHud()
+ document.body.classList.toggle('planning',!!editPlan)
+ if(editPlan){$('nav').innerHTML=planRoster(currentPlan());$('#dossier').innerHTML=planPanel(currentPlan())}
+ planBar();map.style.cursor=pen?'crosshair':'grab'
 }
 // Render actual boundaries between occupied and defending cells onto the globe.
 function drawFronts(){
@@ -122,11 +129,12 @@ function drawFronts(){
    ctx.fillStyle=col+'5c'
    let area=new Path2D(),size=R*D/navScale+1
    for(let j=0;j<index;j++)for(let p of rows[j]){
+    if(f.axis)for(let [dx,dy] of dirs)if(depth.get(adjacent(p,dx,dy))>=index)segment(p,dx,dy)
     let [x,y,z]=plotCell(p)
     if(z>0&&x>-size&&x<W+size&&y>-size&&y<H+size)area.rect(x-size*.5,y-size*.5,size,size)
    }
    ctx.fill(area);ctx.restore()
-   for(let p of line)for(let [x,y] of dirs)if(depth.get(adjacent(p,x,y))<index)segment(p,x,y)
+   if(!f.axis)for(let p of line)for(let [x,y] of dirs)if(depth.get(adjacent(p,x,y))<index)segment(p,x,y)
   }else for(let edge of border)segment(...edge)
   ctx.strokeStyle='#270d0c';ctx.lineCap='round';ctx.lineWidth=5;ctx.stroke(rim)
   ctx.strokeStyle=col;ctx.lineWidth=2.7;ctx.shadowColor=col;ctx.shadowBlur=6;ctx.stroke(rim)
@@ -156,7 +164,7 @@ function drawForces(){
  ink.setTransform(ratio,0,0,ratio,0,0);ink.clearRect(0,0,W,H)
  unitBoxes=[];counterRects=[]
  if(!s||layer===4&&!commandMode)return
- drawLogistics()
+ drawLogistics();drawPlans()
  let units=formations(),placed=counterRects
  for(let a of units)if(a.route)drawRoute(a,a.navy?'#78dcff':a.route.enemy?'#ff8560':'#ffdc7f')
  function marker(p,label,col,navy,i=-1,active=false){

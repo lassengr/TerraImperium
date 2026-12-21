@@ -98,11 +98,9 @@ function dayTick(){
 }
 function clockControls(){
  const stop=timeStops()
- return '<div class="between">'+flex('calendar','<b class="reading">'+dayName()+'</b>')+
- button(icon('factory',16)+' '+s.tasks.length+' / '+maxActions(),'projects','queueBtn','Laufende Projekte · P')+'</div>'+
- '<div class="speedControls">'+button(icon(stop?'run':'pause',21)+(stop?'Start':'Pause'),'toggle','primary','Leertaste')+
- [1,2,4,8].map(n=>button(n+'×','speed'+n,speed===n?'current':'')).join('')+'</div>'+
- '<div class="monthLine"><i></i></div>'
+ return '<div class="clockTop"><span class="liveState '+(stop?'frozen':'')+'">'+(stop?'Pause':'Echtzeit')+'</span><b class="reading">'+dayName()+'</b>'+button(icon('factory',14)+s.tasks.length+'/'+maxActions(),'projects','queueBtn','Laufende Projekte · P')+'</div>'+
+ '<div class="speedControls">'+button(icon(stop?'run':'pause',18)+(stop?'Start':'Pause'),'toggle','primary','Leertaste')+
+ [1,2,4,8].map(n=>button(n+'×','speed'+n,speed===n?'current':'')).join('')+'</div><div class="monthLine"><i></i></div>'
 }
 function clockLabel(){
  const stop=timeStops()
@@ -148,7 +146,7 @@ function advance(ms){
   refreshTime()
   if(notice)toast(notice)
  }
- if(!changed&&!page&&ready&&formations().some(u=>u.route||u.fight))drawForces()
+ if(!changed&&!page&&ready&&(formations().some(u=>u.route||u.fight)||s.plans.some(p=>p.active)))drawForces()
  clockLabel()
 }
 function refreshTime(){
