@@ -49,7 +49,7 @@ function supplyLink(a,network=supplyGraph()){
   let chain=reach.get(here)
   if(!chain||front&&!connections[here]?.has(a.fight))continue
   let km=distance(C[root],p)
-  let radius=750+s.levels.rail*380+(has('fleet')?1250:0)+(enacted('railway')?500:0)
+  let radius=750+s.levels.rail*380+s.factory.upgrades.trucks*400+(has('fleet')?1250:0)+(enacted('railway')?500:0)
   let flow=clamp(11-Math.ceil(Math.max(0,km-radius)/390)-Math.max(0,chain.length-2),2,11)
   if(flow>best.flow||flow===best.flow&&km<best.km)best={name:C[root].cap,flow,km,path:chain.map(i=>centerCell(i)),kind:'land'}
  }

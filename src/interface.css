@@ -13,7 +13,7 @@ header{background:linear-gradient(105deg,#0b1925,#091521 66%,#0b1724);border:0;b
 .brand{font-family:inherit;font-weight:700;letter-spacing:.08em;text-align:left;color:#f6fafb;gap:.55rem;min-width:0}
 .brand div{font-size:1.14rem;letter-spacing:.115em}
 .brand span{margin:.25rem 0 0;letter-spacing:.24em;font-size:.7rem;color:var(--teal)}
-.brand svg{filter:drop-shadow(0 0 7px #3cf9fc29);width:3.05rem}
+.brand svg{width:3.05rem}
 .stat{border:0;border-left:1px solid #9dbdd423;gap:.66rem;text-align:left;justify-content:center;flex:1;padding:.12rem .58vw;border-radius:0}
 .stat small,.caps,.liveState,.fieldTitle small,.countryMeta,.planTop .caps{font:600 .71rem/1.35 'Segoe UI',sans-serif;letter-spacing:.105em;text-transform:uppercase;color:#a6bbc9}
 .stat small{margin-bottom:.14rem;white-space:nowrap}
@@ -30,8 +30,7 @@ body:not(.commanding) nav .dockItem.current{background:linear-gradient(95deg,#23
 body:not(.commanding) nav .dockItem.current:before{content:'';position:absolute;left:-.38rem;width:3px;height:60%;background:var(--teal);box-shadow:0 0 12px #63ffffaa}
 body:not(.commanding) nav .dockItem:hover{color:var(--teal);background:#8ac8ce1e}
 nav hr{width:70%;margin:.26rem auto;flex-shrink:0;background:#738fa742}
-.dockText{position:absolute;left:calc(100% + .83rem);top:50%;transform:translateY(-50%);white-space:nowrap;background:#102231;border:1px solid #63889869;box-shadow:0 6px 14px #0009;padding:.6rem 1rem;border-radius:6px;opacity:0;pointer-events:none;color:white;transition:opacity .12s}
-.dockItem:hover .dockText,.dockItem:focus-visible .dockText{opacity:1}
+.dockText{white-space:nowrap;pointer-events:none}
 .dockItem i{position:absolute;right:2px;top:2px;font:700 11px var(--mono);color:#171a1f;background:#ffbf7e;border-radius:4px;padding:1px 3px}
 #inspector{position:fixed;top:calc(var(--head) + var(--edge));right:var(--edge);bottom:calc(116px + var(--edge)*1.6);width:var(--side);display:flex;flex-direction:column;gap:var(--edge);pointer-events:none}
 #inspector>*{position:relative;inset:auto;width:100%;pointer-events:auto}
@@ -41,7 +40,7 @@ nav hr{width:70%;margin:.26rem auto;flex-shrink:0;background:#738fa742}
 .countryMeta{display:flex;justify-content:space-between;color:#eaf7fb}
 .countryMeta span,.countryMeta b{display:flex;align-items:center;gap:.42rem;background:#06151fe0;border:1px solid #a2c2d442;border-radius:4px;padding:.26rem .55rem}
 .countryMeta i,.liveState:before{content:'';width:6px;height:6px;background:var(--teal);border-radius:50%;box-shadow:0 0 9px #57ffde9e;display:inline-block}
-.countryTitle{display:flex;align-items:center;gap:.88rem;text-shadow:0 2px 6px #000a}
+.countryTitle{display:flex;align-items:center;gap:.88rem;text-shadow:0 1px #000}
 .countryTitle .flag{width:3.1rem;height:2.05rem;border-radius:3px;box-shadow:0 0 0 1px #acc8db30}
 .countryTitle h2{font-size:1.55rem;font-weight:650;line-height:1.12;overflow-wrap:anywhere}
 .countryTitle small{color:#d6e0e6;margin-top:.18rem}
@@ -95,7 +94,7 @@ footer{position:fixed;display:flex;align-items:center;gap:5px;bottom:var(--edge)
 .planOpen,.execute{padding:.65rem 1rem;background:#f9c07b;color:#1c1c18;font-weight:700;border:1px solid #ffd99c;font-size:.95rem;white-space:nowrap;gap:.57rem;height:2.8rem}
 .planOpen:hover,.execute:hover{color:#1f180e;background:#ffda92}
 kbd{font:600 .76rem var(--mono);border:1px solid currentColor;border-radius:3px;padding:.08rem .24rem;opacity:.65}
-#mapInfo{position:fixed;top:calc(var(--head) + var(--edge) + 6px);left:calc(var(--nav) + var(--edge)*2);display:flex;align-items:center;gap:.65rem;font:.8rem var(--mono);color:#87aabc;letter-spacing:.03em;text-shadow:0 1px 5px #000;pointer-events:none}
+#mapInfo{position:fixed;top:calc(var(--head) + var(--edge) + 6px);left:calc(var(--nav) + var(--edge)*2);display:flex;align-items:center;gap:.65rem;font:.8rem var(--mono);color:#87aabc;letter-spacing:.03em;text-shadow:0 1px #000;pointer-events:none}
 #mapInfo b{color:#a7d6de;font-weight:500}
 #briefing{top:calc(var(--head) + var(--edge));left:44.2%;max-width:none;gap:.42rem}
 #briefing button{height:2.52rem;box-shadow:0 4px 14px #0003;border-radius:6px}
@@ -162,7 +161,7 @@ kbd{font:600 .76rem var(--mono);border:1px solid currentColor;border-radius:3px;
 .planning nav .unitCard.chosen:disabled{opacity:1}
 .planning .unitStack{min-height:10px}
 /* Ministry workspaces */
-#veil{background:#020a13ba;backdrop-filter:blur(7px)}
+#veil{background:#020a139e}
 #dialog,#dialog.wide{border-radius:13px;border:1px solid #769aac66;box-shadow:0 28px 80px #01070de3;background:#0b1724;width:min(860px,92vw);max-height:calc(100vh - 82px)}
 #dialog.wide{width:min(1100px,94vw)}
 #dialog .hero,#dialog.wide .hero{border-color:#74b9bc4f;background-position:50% 48%;height:clamp(88px,14vh,165px);display:flex;align-items:center;padding:1.45rem 1.75rem;gap:1.15rem}

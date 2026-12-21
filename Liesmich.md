@@ -1,4 +1,4 @@
-# Terra Imperium 3.0 · Windows
+# Terra Imperium 3.1 · Windows
 
 ## Start
 
@@ -22,7 +22,8 @@ Ein Spieltag dauert bei normalem Tempo eine Sekunde. Einnahmen, Forschung und Ei
 | --- | --- |
 | Leertaste | Pause oder weiter |
 | 1 / 2 / 3 / 4 | Tempo 1× / 2× / 4× / 8× |
-| P | Parallele Projekte und Abbruch |
+| I | Industriezentrale und Standorte |
+| P | Parallele Projekte, Beschleunigung und Abbruch |
 | W | Weltlage, Posteingang, Rangliste, Kriege, Bündnisse, Handel und Reaktionen |
 | Z | Staatsziele öffnen |
 | L | Nachschubkarte ein- und ausblenden |
@@ -41,6 +42,33 @@ Ein Spieltag dauert bei normalem Tempo eine Sekunde. Einnahmen, Forschung und Ei
 | M / F / H | Missionen, Forschung, Hilfe |
 | Esc | Fenster oder Befehlsansicht schließen, sonst Menü öffnen |
 | Diskette | Speichern und laden |
+
+## Industriezentrale
+
+Mit **I** steuerst du die Fertigung. Am Anfang stehen vier Linien und sechs Einheiten Strom zur Verfügung. Auch in älteren Spielständen startet eine Linie mit dem Recycling von Bauschutt. Das verbraucht weder Geld noch Rohstoffe.
+
+1. Wähle **Konsum** für eine erste Produktionskette. Das Stahlwerk braucht Eisenerz, die Raffinerie Erdöl. Das Montagewerk wartet, bis beide Vorprodukte im Lager sind.
+2. **+** und **−** verteilen die Linien. Mehrere Linien arbeiten gemeinsam an einer Charge. Das Material wird bei Arbeitsbeginn abgebucht. Pausieren und Planwechsel erhalten den Fortschritt. **Eine Charge** gibt die Linien nach dem nächsten Abschluss frei. Ein neuer Produktionsplan schaltet auf Dauerbetrieb.
+3. Ein Industriepark liefert eine zusätzliche Linie, ein Energieverbund drei Einheiten Strom. Auch wartende Linien reservieren Strom. Der Plan **Technik** braucht vier Linien und sieben Strom, **Mobilität** fünf Linien und zehn Strom.
+4. Über **Standorte** erhält jedes eigene Gebiet einen Schwerpunkt. Er erhöht das Tempo in zwei Branchen um 25 %. Passende Vorkommen verdoppeln den Bonus. Aus mehreren Standorten zählen höchstens 50 % pro Branche. Geht ein Gebiet verloren, entfällt sein Bonus. Robotik liefert unabhängig davon weitere 25 %.
+5. Die **Industriekarte** zeigt die Industriestufe der regierenden Staaten. Klicke ein eigenes Gebiet an, um den Standort zu verwalten.
+
+| Produkt | Einsatz für eine Charge | Nutzen |
+| --- | --- | --- |
+| 2 Baustoffe | Recycling | Bau, Minen und Stützpunkte beschleunigen |
+| 3 Stahl | 2 Eisenerz | Schiffbau beschleunigen, Vorprodukt |
+| 3 Kunststoff | 1 Erdöl | Vorprodukt für Elektronik und Konsumgüter |
+| 2 Elektronik | 1 Kupfer, 1 Kunststoff | 15 Forschung für 2 Stück oder weiterverarbeiten |
+| 3 Batterien | 1 Lithium, 1 Kobalt | Netzspeicher oder Fahrzeuge |
+| 2 Maschinen | 2 Stahl, 1 Elektronik | Zusätzliche Linien oder Rüstung beschleunigen |
+| 4 Konsumgüter | 1 Kunststoff, 1 Stahl | 4 Zufriedenheit für 2 Stück |
+| 2 Fahrzeuge | 2 Stahl, 1 Elektronik, 1 Batterie | 400 km zusätzliche Versorgung pro Ausbaustufe |
+
+In **Ausbau** oder **Projekte** verkürzen zwei passende Produkte einen laufenden Auftrag um bis zu vier Tage. Ein Tag verbleibt mindestens. Permanente Erweiterungen des Werkzeugparks, der Netzspeicher und der Logistik sind bis Stufe 4 möglich.
+
+Unter **Lager & Handel** kannst du Waren verteilen und einzeln oder in Fünferpaketen verkaufen. Lieferaufträge deiner Handelspartner bringen 50 % Aufschlag und 4 Vertrauen. Die Angebote wechseln monatlich. Automatischer Verkauf hält zehn Stück je Produkt zurück. Der optionale automatische Einkauf kauft nur fehlende Rohstoffe für die nächste Charge und lässt mindestens 250 in der Staatskasse. Handelssperren stoppen den Warenverkehr. Beide Automatiken sind anfangs ausgeschaltet.
+
+Die **Bilanz** erfasst die Verkäufe und Zukäufe der Industriezentrale. Ausgaben am Weltmarkt, Baukosten und eigene Förderung sind separat. Alle Produktionsaufträge laufen auch bei geschlossenem Industriefenster weiter, solange die Spielzeit läuft.
 
 ## Rivalen und Militär
 
@@ -108,5 +136,5 @@ Der Quellcode liegt in src und desktop. Der Windows-Host steuert Echtzeit, Fenst
 
 Aus dem Projektordner baut `./desktop/build.ps1` die App mit Node.js und dem .NET-Framework-Compiler. Die vorbereiteten Daten liegen im Projekt. Das Buildskript lädt das WebView2-SDK bei Bedarf von NuGet. Die jeweilige Lizenz steht in Windows/LICENSE.txt und Windows/NOTICE.txt. Mit `node terrain.cjs` lassen sich die Navigationsdaten aus den enthaltenen Landesgrenzen neu berechnen.
 
-`node simulation.cjs` simuliert lange Kampagnen. `node test.cjs` und `node campaign-test.cjs` prüfen die eingebettete Oberfläche mit Playwright in einem isolierten Edge-Profil. Der Parameter `--selftest` der Windows-App prüft Start, Zeitsteuerung und Speichern mit einem separaten Profil.
+`node simulation.cjs` simuliert lange Kampagnen. `node industry-test.cjs` prüft Produktion, Handel und Standorte. `node industry-ui-test.cjs` prüft die Industriezentrale mit Playwright. `node test.cjs` und `node campaign-test.cjs` prüfen die eingebettete Oberfläche mit Playwright in einem isolierten Edge-Profil. Der Parameter `--selftest` der Windows-App prüft Start, Zeitsteuerung und Speichern mit einem separaten Profil.
 

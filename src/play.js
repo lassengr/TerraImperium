@@ -1,6 +1,6 @@
 function marketView(){
  let blocked=active('embargo')?'Handelssperre aktiv.':''
- return tabs(['Börse','Förderung','Lieferländer'],tab,changeTab)+(tab===0?
+ return button(icon('crate',17)+' Fertigwaren & Lieferaufträge',()=>openIndustry(1),'btn full')+tabs(['Börse','Förderung','Lieferländer'],tab,changeTab)+(tab===0?
  note(blocked||'Bestand · Zufluss je Runde · Preis pro Einheit. Käufe und Verkäufe gelten für je 5 Einheiten und sind sofort wirksam.')+
  goods.map(k=>{
  let [name,ic,p,col]=resources[k],price=s.prices[k],buy=price*5,sell=Math.floor(buy*(has('exchange')?1:.8))
@@ -29,6 +29,7 @@ function fleetView(){
 }
 function go(k){
  if(!k)return
+ if(k==='districts'){millRegion=selected;openIndustry(4);return}
  if(k==='conflict'){target=ruler(selected);show('army');changeTab(1);return}
  if(handleOrders(k))return
  tone(k=='toggle'?660:410)
@@ -50,6 +51,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{
  if(e.target.dataset.select==='foreign'){target=e.target.value;selected=target;render()}
  if(e.target.dataset.select==='objective'){s.w[target].objective=e.target.value;selected=e.target.value;render()}
+ if(e.target.dataset.select==='district'){millRegion=e.target.value;render()}
  if(e.target.dataset.select==='base'){selected=e.target.value;render()}
 })
 document.addEventListener('keydown',e=>{
@@ -58,7 +60,7 @@ document.addEventListener('keydown',e=>{
  if(e.code==='Space'&&!e.repeat&&!['INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();toggleTime();return}
  if(e.key==='F11'&&nativeHost){e.preventDefault();nativeHost.postMessage('fullscreen');return}
  if(page||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
- let k={z:'programs',l:'supply-overlay',b:'command',p:'projects','1':'speed1','2':'speed2','3':'speed4','4':'speed8',m:'missions',f:'tech',w:'log',a:'arsenal','+':'in','-':'out',h:'help'}[e.key.toLowerCase()]
+ let k={i:'industry',z:'programs',l:'supply-overlay',b:'command',p:'projects','1':'speed1','2':'speed2','3':'speed4','4':'speed8',m:'missions',f:'tech',w:'log',a:'arsenal','+':'in','-':'out',h:'help'}[e.key.toLowerCase()]
  if(k){e.preventDefault();go(k)}
 })
 window.addEventListener('resize',()=>{if(s)hud()})

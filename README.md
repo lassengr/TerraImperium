@@ -1,12 +1,20 @@
-# Terra Imperium 3.0
+# Terra Imperium 3.1
 
 Ein deutschsprachiges Echtzeit-Strategiespiel für Windows x64. Wähle dein Startland, entwickle dein Reich und bewege Armeen und Flotten über einen drehbaren Globus mit 197 Gebieten. Die Kampagne läuft offline.
 
 ## Spielen
 
-Lade das [Windows-Paket](downloads/Terra-Imperium-3.0-Windows-x64.zip) herunter, entpacke es vollständig und starte **Terra Imperium.exe**. Du brauchst die Microsoft Edge WebView2 Runtime. Mit **B** öffnest du die Verbände. Ziehe einen Verband auf sein Ziel oder klicke erst seine Markierung und dann das Ziel an. Die Leertaste pausiert die Simulation. Unter **Weltlage** stehen Angebote und Berichte. Die [Spielanleitung](Liesmich.md) enthält Steuerung, Regeln und Quellen.
+Lade das [Windows-Paket](downloads/Terra-Imperium-3.1-Windows-x64.zip) herunter, entpacke es vollständig und starte **Terra Imperium.exe**. Du brauchst die Microsoft Edge WebView2 Runtime. Mit **B** öffnest du die Verbände. Ziehe einen Verband auf sein Ziel oder klicke erst seine Markierung und dann das Ziel an. Die Leertaste pausiert die Simulation. Unter **Weltlage** stehen Angebote und Berichte. Die [Spielanleitung](Liesmich.md) enthält Steuerung, Regeln und Quellen.
 
 ![Weltkarte und Strategiezentrale](docs/weltkarte.png)
+
+## Industrie und Handel
+
+Drücke **I**, um die Industriezentrale zu öffnen. Der Produktionsplan **Konsum** belegt die vier Startlinien mit Stahl, Kunststoff und Konsumgütern. Versorge damit deine Bevölkerung oder verkaufe den Überschuss. Handelspartner vergeben monatliche Lieferaufträge. Die Bilanz zeigt die Erlöse und Zukäufe der letzten zwölf Monate.
+
+![Fertigung und Produktionspläne](docs/industrie.png)
+
+Auf der Industriekarte siehst du die Entwicklung deiner Nachbarn. Spezialisierte Standorte erhöhen das Fertigungstempo. Ein Chemiepark bringt beispielsweise in einem Gebiet mit Erdöl doppelt so viel Tempo wie an einem Standort ohne Ölvorkommen.
 
 ## Schlachtplan auf dem Globus
 
@@ -33,17 +41,19 @@ Das Repository enthält alle vorbereiteten Karten, Ortsdaten und Grafiken. Mit N
 
 ```sh
 node build.cjs
+node industry-test.cjs
 node front-test.cjs
 node plans-simulation.cjs
 node simulation.cjs
 ```
 
+- `src/industry.js` berechnet Fertigung, Strom, Standorte und Warenhandel. `src/workshop.js` und `src/industry.css` gestalten die Industriezentrale.
 - `src/navigation.js` berechnet Routen und Frontgeometrie auf dem Raster aus `data/routes.js`. Mit `node terrain.cjs` lässt es sich bei geänderten Grenzen neu erstellen.
 - `src/plans.js` koordiniert Armeen und Marschziele, `src/planner.js` verbindet die Zeichnungen mit dem Globus. `src/interface.js` und `src/interface.css` gestalten die Strategiezentrale.
 - `src/operations.js` verwaltet Verbände, Gefechte und Rückzug. `src/tactical.js` zeichnet die Fronten und verarbeitet Befehle auf dem Globus.
 - `src/logistics.js` berechnet die Versorgung, `src/programs.js` verwaltet Staatsziele und `src/command.js` enthält die Befehlsansicht.
 - `src/time.js` steuert die Echtzeitsimulation. `src/world.js` enthält die KI für andere Reiche. Die Dateien in `src` werden von `build.cjs` in definierter Reihenfolge eingebunden.
-- `node test.cjs`, `node campaign-test.cjs`, `node command-test.cjs`, `node planner-test.cjs` und `node orders-test.cjs` sind optionale Oberflächentests mit Playwright und Edge unter Windows.
+- `node industry-ui-test.cjs`, `node test.cjs`, `node campaign-test.cjs`, `node command-test.cjs`, `node planner-test.cjs` und `node orders-test.cjs` sind optionale Oberflächentests mit Playwright und Edge unter Windows.
 
 ## Windows-App bauen
 

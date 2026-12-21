@@ -30,7 +30,7 @@ function yields(){
 }
 function power(){return Math.round(s.force*(s.gov==3?1.2:1)*(has('radar')?1.23:1)*(s.stance==3?1.15:1)*(active('surge')?1.25:1)*(s.mood<30?.7:1)+allies().length*6)}
 function attack(id,goal=frontTarget(id)){
- let range=Math.min(...[s.home,...bases()].map(i=>distance(C[i],C[goal]))), penalty=clamp((range-1600-s.levels.rail*700-(has('fleet')?7000:0))/22000,0,.55)
+ let range=Math.min(...[s.home,...bases()].map(i=>distance(C[i],C[goal]))), penalty=clamp((range-1600-s.levels.rail*700-s.factory.upgrades.trucks*400-(has('fleet')?7000:0))/22000,0,.55)
  return Math.round((power()+kit(s.home,id).atk+fleetSupport(goal,2)*(has("carrier")?1.5:1))*(1-penalty)*(s.w[id].spy>=2?(has("deep")?1.43:1.18):1)*(has("air")?1.35:1))
 }
 function defense(i){
@@ -51,10 +51,10 @@ function annex(id,peace){
  log(peace?'peace':'flag',C[id].n+(peace?' tritt deiner Föderation bei.':' ist unter deiner Kontrolle.'))
 }
 const buildings={
- industry:['Industriepark','factory',240,'+36 Steuern je Runde'],
+ industry:['Industriepark','factory',240,'+1 Fertigungslinie und +36 Steuern je Runde'],
  market:['Handelshafen','ship',200,'+16 Steuern und +5 je Handelspartner'],
  rail:['Schnellbahnnetz','rail',185,'+10 Steuern und +700 km Versorgung'],
- energy:['Energieverbund','bolt',220,'+20 Steuern und sofort +4 Zufriedenheit'],
+ energy:['Energieverbund','bolt',220,'+3 Strom, +20 Steuern und sofort +4 Zufriedenheit'],
  health:['Kliniknetz','heart',270,'+1 Zufriedenheit je Runde bis Stufe 4, sofort +6'],
  lab:['Forschungszentrum','science',250,'+12 Forschung je Runde'],
  office:['Auswärtiges Amt','peace',240,'+6 Einfluss je Runde']
@@ -62,7 +62,7 @@ const buildings={
 function cost(k){return Math.round(buildings[k][2]*(1+s.levels[k]*.35)*(has('grid')?.75:1))}
 const technologies=[
  ['grid','Vorfertigung','factory',50,'','Baukosten sinken um 25 %'],
- ['automation','Robotik','bolt',120,'grid','+30 % Steuereinnahmen'],
+ ['automation','Robotik','bolt',120,'grid','+30 % Steuereinnahmen und +25 % Fertigungstempo'],
  ['bank','Welthandel','coins',220,'automation','Doppelte Handelserträge'],
  ['ai','Quantencomputer','science',90,'','+65 % Forschungsleistung'],
  ['med','Biomedizin','heart',160,'ai','+1 Zufriedenheit und geringere Kriegsfolgen'],
@@ -102,7 +102,7 @@ function checkEnd(){
  else if(s.mood<=0)s.result='Regierungssturz'
 }
 function monthTick(){
- let y=yields();worldTick();s.turn++
+ let y=yields();worldTick();industrialMonth();s.turn++
  gain({mood:y.mood,heat:(wars().length?1:-4)-(has('culture')?3:0)})
  for(let k in s.timers)s.timers[k]=Math.max(0,s.timers[k]-1)
  foreignPolicy()

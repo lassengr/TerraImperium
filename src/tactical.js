@@ -137,12 +137,12 @@ function drawFronts(){
    if(!f.axis)for(let p of line)for(let [x,y] of dirs)if(depth.get(adjacent(p,x,y))<index)segment(p,x,y)
   }else for(let edge of border)segment(...edge)
   ctx.strokeStyle='#270d0c';ctx.lineCap='round';ctx.lineWidth=5;ctx.stroke(rim)
-  ctx.strokeStyle=col;ctx.lineWidth=2.7;ctx.shadowColor=col;ctx.shadowBlur=6;ctx.stroke(rim)
+  ctx.strokeStyle=col;ctx.lineWidth=2.7;ctx.stroke(rim)
   let [x,y,z]=plotCell(line[Math.floor(line.length/2)])
   if(z>.01){
    ctx.font='bold 11px Segoe UI';ctx.textAlign='center';ctx.textBaseline='middle'
    let caption=(f.ai?'⚔ ':f.loss===undefined?'▼ ':'▲ ')+Math.round(f.progress)+' %'
-   ctx.fillStyle='#280f10ed';ctx.fillRect(x-25,y-22,50,19);ctx.shadowBlur=0;ctx.fillStyle=col;ctx.fillText(caption,x,y-13)
+   ctx.fillStyle='#280f10ed';ctx.fillRect(x-25,y-22,50,19);ctx.fillStyle=col;ctx.fillText(caption,x,y-13)
   }
   ctx.restore()
  }
@@ -188,10 +188,10 @@ function drawForces(){
   ink.beginPath();ink.arc(ax,ay,active?6:3.6,0,Math.PI*2);ink.fillStyle=col;ink.fill();ink.strokeStyle='#061020';ink.stroke()
   ink.save();ink.translate(x,y)
   let selected=i>=0&&i===unitIndex
-  ink.shadowColor=active?'#ff5835':selected?col:'#000';ink.shadowBlur=active?12:6
+  
   ink.beginPath();ink.roundRect(-half,-12,half*2,24,4)
   ink.fillStyle=selected?col:'#071625f5';ink.fill()
-  ink.strokeStyle=selected?'white':col;ink.lineWidth=selected?2:1.2;ink.stroke();ink.shadowBlur=0
+  ink.strokeStyle=selected?'white':col;ink.lineWidth=selected?2:1.2;ink.stroke();
   ink.fillStyle=ink.strokeStyle=selected?'#021526':col
   ink.fillText(label,-half+24,0)
   ink.translate(-half+5,-6)

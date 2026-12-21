@@ -13,7 +13,7 @@ function initTime(g){
  g.readyAt??={};delete g.act
  return g
 }
-function workName(k){return {build:'Bau',tech:'Forschung',weapon:'Rüstung',troops:'Rekrutierung',ship:'Werft',base:'Stützpunkt',mine:'Förderung',assault:'Offensive'}[k]}
+function workName(k){return {district:'Industriestandort',build:'Bau',tech:'Forschung',weapon:'Rüstung',troops:'Rekrutierung',ship:'Werft',base:'Stützpunkt',mine:'Förderung',assault:'Offensive'}[k]}
 function taskButton(t,price,kind,key,name,days,reason='',extra=null){
  if(enacted('training')&&['troops','ship'].includes(kind))days=Math.ceil(days*.8)
  const pending=s.tasks.find(j=>j.kind===kind&&j.key===key&&(extra===null||extra===j.extra))
@@ -27,14 +27,17 @@ function taskButton(t,price,kind,key,name,days,reason='',extra=null){
 function projectList(){
  return note(s.tasks.length+' von '+maxActions()+' Plätzen belegt. Alle Projekte laufen gleichzeitig. Bei Abbruch erhältst du die Hälfte der eingesetzten Mittel zurück.')+
  s.tasks.map((t,j)=>row('calendar',t.name,workName(t.kind)+' · noch '+(t.due-s.days)+' Tage'+meter((s.days-t.start)/(t.due-t.start)*100),
- button('Abbrechen',()=>{
+ expediteButton(t)+button('Abbrechen',()=>{
   for(let [k,v] of Object.entries(t.price)){let wallet=goods.includes(k)?s.stock:s;wallet[k]+=Math.floor(v*.5)}
   s.tasks.splice(j,1);commit('Auftrag abgebrochen.')
- }))).join('')+'<div class="tabs">'+button('Bauen','infra')+button('Forschen','tech')+button('Arsenal','arsenal')+button('Flotten','fleet')+'</div>'
+ }))).join('')+'<div class="tabs">'+button('Industrie','industry')+button('Bauen','infra')+button('Forschen','tech')+button('Arsenal','arsenal')+button('Flotten','fleet')+'</div>'
 }
 function finishTask(t){
  let k=t.key
  switch(t.kind){
+ case 'district':
+  if(!s.w[k].owned){log('factory','Standort verloren · '+t.name);return}
+  s.factory.sites[k]=t.extra;s.tally.built++;break
  case 'build':s.levels[k]++;s.tally.built++;if(k==='energy'||k==='health')gain({mood:k==='health'?6:4});break
  case 'tech':s.tech.push(k);break
  case 'weapon':mobilize(weaponList[k]);return
@@ -77,6 +80,7 @@ function dayTick(){
  let finished=s.tasks.filter(t=>t.due<=s.days)
  s.tasks=s.tasks.filter(t=>t.due>s.days)
  for(let t of finished)finishTask(t)
+ industrialDay()
  checkEnd()
  if(s.result)return
  // Distinct schedules keep economic, diplomatic and combat decisions independent.

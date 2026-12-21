@@ -1,0 +1,198 @@
+/* Permanent navigation and sharp, opaque instrument panels. */
+:root{--nav:clamp(138px,10.7vw,177px);--glass:linear-gradient(115deg,#112130,#08121e)}
+body:not(.commanding) nav .dockItem{justify-content:flex-start;padding:0 .6rem;gap:.7rem;border-radius:5px;font-weight:500;font-size:.88rem}
+body:not(.commanding) nav .dockItem svg{width:1.28rem;height:1.28rem;color:#97b9cc}
+body:not(.commanding) nav .industryShortcut,body:not(.commanding) nav .industryShortcut svg{color:var(--gold)}
+body:not(.commanding) nav .dockItem:is(.current,:hover) svg{color:var(--teal)}
+body:not(.commanding) nav .dockItem.current:before,.countryMeta i,.liveState:before{box-shadow:none}
+nav hr{width:87%;margin:.2rem auto}
+.dockItem i{top:50%;transform:translateY(-50%);right:4px}
+.brand,#round,#dialog .hero,.report,.countryTitle,.stamp{text-shadow:none}
+.monitor{justify-content:flex-start;width:100%;border-bottom:1px solid var(--line);padding:.8rem 0;gap:.7rem;color:var(--gold)}
+.monitor b{display:block;color:#e3edf2;font-size:.98rem}
+.monitor strong{font:600 .94rem var(--mono);margin-left:auto}
+.monitor.warning small{color:var(--red)}
+.monitor:hover{background:#ffcf7e0b}
+@media(max-width:1250px){:root{--nav:130px}body:not(.commanding) nav .dockItem{padding:0 .42rem;gap:.57rem}}
+@media(max-width:1160px){body:not(.commanding) #reports{display:none}}
+@media(max-width:960px){:root{--nav:122px}body:not(.commanding) nav .dockItem{font-size:11.5px}}
+@media(max-height:670px){nav hr{margin:.06rem auto}body:not(.commanding) nav .dockItem svg{width:16px;height:16px}}
+
+/* Industry */
+#dialog.wide.manufacturing{width:min(1160px,95vw);max-height:calc(100vh - 76px);background:#091623;--pad:clamp(12px,1.35vw,23px);--cell:clamp(45px,6.65vh,70px)}
+.millHero{position:relative;display:flex;align-items:center;min-height:clamp(74px,10.7vh,110px);padding:0 var(--pad);gap:1.05rem;border-bottom:1px solid #6f919e55}
+.millHero .millSky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.millHero>div{position:relative}
+.millHero .stamp{width:3.47rem;height:3.47rem;display:grid;place-items:center;background:linear-gradient(145deg,#543c29,#282725);color:var(--gold);border:1px solid #c9975f99;border-radius:9px}
+.millNav{display:flex;padding:0 var(--pad);background:#0e1e2c;border-bottom:1px solid var(--line);flex:none}
+.millNav button{padding:0 1.24rem;height:clamp(38px,5.25vh,53px);font-size:.97rem;font-weight:600;gap:.65rem;color:#9eb8ca}
+.millNav button:hover,.millNav .active{color:var(--teal);background:#6ff0e509}
+.millNav .active{box-shadow:inset 0 -2px var(--teal)}
+.millNav>span{display:flex;margin-left:auto;font:600 1rem var(--mono);align-items:center}
+#dialog.wide.manufacturing .content{padding:0 var(--pad) var(--pad);min-height:0}
+.manufacturing .content .btn{font-size:.86rem;padding:.45rem .66rem;gap:.34rem}
+.manufacturing small{font-size:.83rem}
+.manufacturing p{font-size:.92rem;line-height:1.42;margin:.64rem 0;color:#a8c0cf}
+.manufacturing h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.085em;color:#bed3e0;font-weight:600;margin:.68rem 0 .45rem}
+.manufacturing h4 em{float:right;font-style:normal;text-transform:none;letter-spacing:0;color:var(--teal)}
+.manufacturing h3{margin:0 0 .72rem}
+.manufacturing .expansion h3:not(:first-child){margin-top:1.27rem}
+.gauges{display:grid;grid-template-columns:repeat(4,1fr);margin:clamp(9px,1.63vh,19px) 0;background:#112331;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.millGauge{justify-content:flex-start;gap:.92rem;position:relative;padding:.72rem 1.07rem .82rem;font-size:.87rem;color:#a5bbca;line-height:1.28}
+.millGauge+.millGauge{border-left:1px solid var(--line)}
+.millGauge strong{display:block;font:600 1.15rem var(--mono);margin-top:.18rem;color:#f1f8fb}
+.millGauge em{font-size:.91rem;font-weight:400;font-style:normal;color:var(--muted)}
+.millGauge svg{color:var(--teal)}
+.millGauge:nth-child(2) svg{color:#ffc383}
+.millGauge:nth-child(3) svg{color:#9fc4e6}
+.millGauge .bar{position:absolute;bottom:0;left:0;right:0;margin:0;height:3px}
+.millGauge:nth-child(2) .bar span{background:#f9b976}
+.factoryFloor,.storeFloor,.expansion{display:grid;grid-template-columns:minmax(0,1.67fr) minmax(355px,1fr);gap:var(--pad);align-items:start}
+.factoryFloor>section,.blueprint,.presets,.autoSupply,.storeFloor>section,.expansion section,.trend,.ledger{background:#0e1f2e;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.factoryFloor>section{--control:8.6rem;--cols:43% 23% 34%}
+.millColumns,.stockHead{display:grid;align-items:center;color:#8daabc;font-size:.76rem;letter-spacing:.092em;text-transform:uppercase;background:#132837;height:2.52rem;font-weight:600}
+.millColumns{grid-template-columns:calc((100% - var(--control)) * .43) calc((100% - var(--control)) * .23) auto var(--control)}
+.millColumns span:first-child,.millColumns span:nth-child(2){padding-left:1rem}
+.millColumns span:last-child{text-align:center}
+.millRow{display:grid;grid-template-columns:minmax(0,1fr) var(--control);border-top:1px solid #749cac30;min-height:var(--cell)}
+.millRow.picked{background:linear-gradient(100deg,#184047,#133540 80%);box-shadow:inset 3px 0 var(--teal)}
+.productSelect{display:grid;grid-template-columns:var(--cols);align-items:center;position:relative;gap:0;line-height:1.26;width:100%}
+.productSelect:hover,.stockName:hover{background:#81d1cb0c;color:var(--teal)}
+.productSelect>span:nth-child(2){grid-column:1;padding-left:4.34rem}
+.productSelect small{margin-top:.17rem}
+.productSelect>.productBadge{position:absolute;left:.93rem}
+.productBadge{display:inline-grid;place-items:center;width:2.54rem;height:2.54rem;flex:none;color:var(--metal);border-radius:7px;background:color-mix(in srgb,var(--metal) 9%,#0a1a28);border:1px solid color-mix(in srgb,var(--metal) 29%,transparent)}
+.batchSize,.recipeInfo,.material,.customer,.millTitle,.millHead,.lineControl,.switchRow,.autoSupply,.presets>div{display:flex;align-items:center}
+.batchSize{font:500 .9rem var(--mono);padding-left:1rem;color:#c5d8e6}
+.batchSize .flex{gap:.15rem;color:var(--gold)}
+.flow{display:block;font-size:.85rem;color:#859eaf;padding-right:1rem}
+.flow .bar{margin:.41rem 0 0;height:3px}
+.flow.making{color:var(--teal)}
+.shortage{color:var(--red)}
+.lineControl{justify-content:center;gap:.48rem}
+.lineControl b{min-width:1.37rem;text-align:center;font:600 1.02rem var(--mono)}
+.lineControl button{height:2.05rem;width:2.05rem;border-radius:5px;background:#1a3546;border:1px solid #385267;color:#d4e5ee}
+.lineControl button:hover:enabled,.switchRow button:hover,.autoSupply:hover{background:#204957}
+.lineControl button.more:enabled{color:var(--teal);border-color:#3c727a;background:#133c46}
+.factoryFloor aside,.storeFloor aside{display:grid;gap:.72rem}
+.blueprint,.expansion section{padding:1.02rem 1.13rem}
+.millTitle{gap:.8rem}
+.millTitle b{font-size:1.2rem}
+.millTitle strong{margin-left:auto;text-align:right;font-size:1.13rem;color:var(--teal)}
+.millTitle .productBadge{height:2.96rem;width:2.96rem}
+.millTitle .productBadge svg{width:1.87rem;height:1.87rem}
+.recipeInfo{gap:.9rem;justify-content:space-between;font-size:.85rem;color:#c6dbe8;border-block:1px solid var(--line);padding:.55rem 0}
+.recipeInfo .flex{gap:.3rem}
+.recipeInfo svg,.material>svg{color:var(--gold)}
+.material,.customer{gap:.49rem;min-height:2.64rem;font-size:.9rem}
+.material b{margin-left:auto;font-weight:400;font-size:.82rem}
+.material .btn{padding:.32rem .52rem!important}
+.switchRow{padding:.2rem;background:#061521;border:1px solid var(--line);margin:.7rem 0 .52rem;border-radius:6px}
+.switchRow button{flex:1;font-size:.88rem;padding:.39rem 0;color:#a6bbc8;border-radius:4px}
+.switchRow .on{background:#214655;color:#acfff2;font-weight:600}
+.millCTA{width:100%;border-radius:5px;padding:.64rem;background:#68e0cf;color:#072025;font-weight:700;font-size:.94rem}
+.millCTA:hover{background:#93eedf}
+.millCTA.issue{background:#4a3428;color:#ffd2a0}
+.presets,.autoSupply{padding:.73rem 1.1rem}
+.presets h4{margin:0 0 .45rem}
+.presets>div{gap:.32rem;flex-wrap:wrap}
+.manufacturing .presets .btn{flex:1;padding:.42rem .28rem;font-size:.82rem}
+.presets small{margin-top:.49rem}
+.autoSupply{width:100%;gap:.9rem;justify-content:space-between;font-size:.91rem;color:#d2e6ef}
+.autoSupply i{height:1.32rem;width:2.48rem;padding:3px;border-radius:2rem;background:#415565;display:flex;align-items:center}
+.autoSupply i:before{content:'';border-radius:50%;background:#c9d6de;width:.88rem;height:.88rem}
+.autoSupply.on i{background:#247e77;justify-content:flex-end}
+.autoSupply.on i:before{background:#83fff0}
+.millHead{justify-content:space-between;padding:.75rem 1.06rem}
+.millHead h3{margin:0}
+.millHead>span{color:var(--muted);font-size:.9rem}
+.stockHead,.stockRow{display:grid;grid-template-columns:30% 14% 19% 23% 14%;align-items:center;text-align:center;justify-items:center}
+.stockHead>span:first-child,.stockName{justify-self:start;padding-left:1rem}
+.stockRow{min-height:calc(var(--cell) - 5px);border-top:1px solid #7894a833}
+.stockName{font-weight:600;align-self:stretch}
+.stockRow>div{display:flex;gap:.32rem}
+.storeFloor>section p{padding:0 1rem}
+.customer{padding:.57rem 0;border-top:1px solid var(--line)}
+.customer span+.btn{margin-left:auto}
+.customer .flag{width:2.4rem}
+.expansion{grid-template-columns:1fr 1fr}
+.trend{display:flex;gap:1rem;align-items:end;justify-content:space-around;padding:.9rem 1rem .6rem}
+.trend div{flex:1;text-align:center;font:.91rem var(--mono)}
+.trend span{display:block;margin:.42rem auto;width:65%;max-width:5rem;background:linear-gradient(#69e1ca,#258c8f);border-radius:4px 4px 0 0}
+.trend div:last-child span{background:linear-gradient(#ffce89,#cd8452)}
+.ledger{display:grid;grid-template-columns:1.4fr repeat(6,1fr);margin-top:.82rem;font-size:.92rem}
+.ledger>*{text-align:right;padding:.63rem .95rem;border-bottom:1px solid #5b7d9033}
+.ledger>b{color:#b4cad7;background:#132837}
+.ledger>*:nth-child(7n+1){text-align:left}
+@media(max-height:820px){
+ #dialog.wide.manufacturing{--pad:13px;--cell:clamp(44px,6.77vh,56px)}
+ .millGauge{padding:.42rem 1rem .55rem}.millGauge strong{font-size:1.03rem}
+ .millHero{min-height:clamp(61px,9vh,74px)}
+ .factoryFloor aside,.storeFloor aside{gap:.5rem}
+ .blueprint,.presets,.autoSupply{padding:.67rem .9rem}
+ .manufacturing p,.manufacturing h4{margin:.4rem 0}
+ .millColumns{height:2.06rem}
+ .recipeInfo{padding:.4rem 0}.switchRow{margin:.4rem 0}
+ .material{min-height:2.36rem}
+ .millCTA{padding:.5rem}
+ .productBadge{width:2.22rem;height:2.22rem}
+ .productSelect>span:nth-child(2){padding-left:3.78rem}
+ .manufacturing .presets h4{margin-top:0}
+}
+@media(max-width:1060px){
+ .factoryFloor,.storeFloor{grid-template-columns:minmax(0,1fr) 315px;gap:10px}
+ .factoryFloor>section{--control:7.3rem;--cols:44% 23% 33%}
+ .productSelect>.productBadge{left:.55rem}
+ .productSelect>span:nth-child(2){padding-left:3.32rem}
+ .productSelect .productBadge{width:2.25rem;height:2.25rem}
+ .lineControl{gap:.25rem}
+ .millGauge{gap:.6rem}
+ .flow{padding-right:.36rem}
+ .batchSize,.millColumns span:nth-child(2){padding-left:.2rem}
+ .stockRow .btn{padding:.37rem .51rem!important}
+ .ledger>*{padding:.55rem .6rem}
+ .millNav button{padding:0 .94rem}
+}
+@media(max-width:880px){
+ .factoryFloor,.storeFloor,.expansion{grid-template-columns:1fr}
+ .factoryFloor aside{grid-template-columns:1.4fr 1fr}
+ .factoryFloor aside .blueprint{grid-row:span 2}
+ .millNav button{padding:0 .6rem}
+ .millGauge svg{display:none}
+}
+/* Map controls keep clear of the wider navigation. */
+body:not(.commanding) footer{left:50%}
+@media(min-width:1091px) and (max-width:1230px){body:not(.commanding) footer{left:49%}}
+@media(max-width:1090px){body:not(.commanding) footer{left:calc((100vw - var(--side) + var(--nav)) / 2)}}
+body:not(.commanding) #reports{width:clamp(196px,17.1vw,315px)}
+#dialog.wide.manufacturing{height:min(880px,calc(100vh - 76px))}
+.manufacturing .content{scrollbar-gutter:stable}
+.manufacturing .stockRow{min-height:calc(var(--cell) - 10px)}
+.siteHead{display:flex;align-items:center;gap:.9rem}
+.siteHead .flag{width:3rem;height:2rem}
+.siteHead select{flex:1;min-width:0}
+.districts .customer b{margin-left:auto;color:var(--teal)}
+.districts .customer svg{color:#8baec1}
+@media(min-height:821px) and (max-height:960px){
+ .factoryFloor aside{gap:.57rem}
+ .factoryFloor .blueprint,.presets,.autoSupply{padding:.75rem 1rem}
+ .factoryFloor p{margin:.5rem 0}
+ .material{min-height:2.38rem}
+}
+@media(max-height:760px){
+ .factoryFloor .millTitle .productBadge{height:2.35rem;width:2.35rem}
+ .factoryFloor .millTitle b{font-size:1.04rem}
+ .factoryFloor aside{gap:.38rem}
+ .factoryFloor .blueprint,.presets,.autoSupply{padding:.45rem .82rem}
+ .factoryFloor p{font-size:.86rem;line-height:1.25}
+ .material{min-height:2.06rem}
+ .material .btn{padding:.22rem .45rem!important}
+ .switchRow button,.recipeInfo{padding:.28rem 0}
+ .millCTA{padding:.4rem}
+ .presets small{margin-top:.3rem}
+}
+@media(max-width:930px){
+ .millNav button{padding:0 .72rem}
+}
+
+

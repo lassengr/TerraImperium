@@ -68,7 +68,7 @@ function initMap(){
  ready=true;resize()
 }
 function software(){
- let scale=coarse?.48:1
+ let scale=1
  let w=Math.round(W*scale),h=Math.round(H*scale)
  if(planet.width!==w||planet.height!==h){planet.width=w;planet.height=h}
  let im=cpu.createImageData(w,h),b=im.data
@@ -151,6 +151,7 @@ function territory(id,emphasis){
  let root=ruler(id),w=s.w[root],self=w.owned,sel=id===selected,h=id===hover
  let col=self?'#ffbf39':w.war?'#f0503f':w.ally?'#2fe5af':w.trade?'#56dfff':null
  if(layer===4&&!emphasis)col=deposit(id,mode)?resources[mode][3]:'#081528'
+ if(layer===5)col=self?s.factory.sites[id]?'#ffbf39':'#e18e46':'hsl(184 80% '+Math.min(72,13+industrialLevel(id)*5)+'%)'
  if(!self&&layer===1)col='hsl('+((ids.indexOf(root)*137)%360)+' 64% 61%)'
  if(layer===0&&!col&&root!==id)col='hsl('+((ids.indexOf(root)*137)%360)+' 65% 58%)'
  if(!col&&layer===2)col='hsl('+(w.rel*1.45)+' 75% 55%)'
@@ -158,12 +159,12 @@ function territory(id,emphasis){
  if(commandMode&&layer===3)col=self?'#21c1b6':w.war?'#f25955':w.ally?'#78bcff':'#18314b'
  if(emphasis&&!self&&!w.war&&layer!==4&&layer!==1)col=sel?'#55deff':'#cdf4ff'
  if(col){
- ctx.globalAlpha=commandMode&&layer===3?(self?.54:w.war?.56:w.ally?.48:.45):emphasis?.55:layer===4?(deposit(id,mode)?.68:.32):self?.62:layer?.42:.29;ctx.fillStyle=col;ctx.fill(p,'evenodd');ctx.globalAlpha=1
+ ctx.globalAlpha=commandMode&&layer===3?(self?.54:w.war?.56:w.ally?.48:.45):emphasis?.55:layer===5?.73:layer===4?(deposit(id,mode)?.68:.32):self?.62:layer?.42:.29;ctx.fillStyle=col;ctx.fill(p,'evenodd');ctx.globalAlpha=1
  }
  ctx.lineJoin='round';ctx.lineWidth=emphasis?1.8:self?1.4:zoom>1.7?.9:.63
  ctx.strokeStyle=emphasis||self?(self?(commandMode?'#5effed':'#ffdf78'):w.war?'#ff796b':'#a2edff'):'rgba(183,225,249,.56)'
- if(emphasis||self){ctx.shadowColor=col;ctx.shadowBlur=8}
- ctx.stroke(p);ctx.shadowBlur=0
+ 
+ ctx.stroke(p)
 }
 function draw(){
  if(!ready)return
@@ -174,7 +175,7 @@ function draw(){
  ctx.clearRect(0,0,W,H)
  orbitalRing();mapReadout()
  ctx.save()
- ctx.shadowColor='#228ffa';ctx.shadowBlur=33;circle(X,Y,R+.5,null,'#7fdcff',2.2);ctx.shadowBlur=10;circle(X,Y,R,null,'#c8f7ff',1.25);ctx.shadowBlur=0
+  circle(X,Y,R+.5,null,'#7fdcff',2.2);circle(X,Y,R,null,'#c8f7ff',1.25)
  ctx.clip()
  paths={}
  for(let id of ids){paths[id]=trace(id);if(id!=selected&&id!=hover)territory(id,false)}
@@ -194,13 +195,13 @@ function draw(){
  if(layer===1&&root!==s.home)for(let land of territoryOf(root))if(land!==root)route(root,land,'#fff2bb',1.4)
  drawFronts()
  ctx.restore()
- if(zoom<1.4)glow(ctx,X-.66*R,Y-.75*R,62,'#99dcff66')
+
  drawForces();labelMap()
 }
 function labelMap(){
  markers=[]
  const boxes=counterRects.map(({x,y,half})=>[x-half-4,y-15,x+half+4,y+15])
- let list=[...new Set([selected,s.home,...(layer===4?ids.filter(i=>deposit(i,mode)).sort((a,b)=>deposit(b,mode)-deposit(a,mode)):[]),...bases(),...wars(),...partners(),...['GBR','ESP','FRA','ITA','POL','TUR','RUS','EGY','DZA','NOR','SWE','UKR','IRN','SAU','MAR','ETH','KAZ','IND','CHN','USA','BRA','CAN','AUS','ZAF','JPN'],...ids.slice().sort((a,b)=>C[b].pop-C[a].pop)])]
+ let list=[...new Set([selected,s.home,...(layer===4?ids.filter(i=>deposit(i,mode)).sort((a,b)=>deposit(b,mode)-deposit(a,mode)):[]),...(layer===5?own():[]),...bases(),...wars(),...partners(),...['GBR','ESP','FRA','ITA','POL','TUR','RUS','EGY','DZA','NOR','SWE','UKR','IRN','SAU','MAR','ETH','KAZ','IND','CHN','USA','BRA','CAN','AUS','ZAF','JPN'],...ids.slice().sort((a,b)=>C[b].pop-C[a].pop)])]
  let scale=clamp(R/350,.85,1.28)
  for(let id of list){
  let [x,y,z]=pt(id),sel=id===selected,home=id==s.home,m=home||sel,w=s.w[id],important=m||w.base||w.war||w.trade
@@ -209,6 +210,7 @@ function labelMap(){
  if(!important&&layer!==4&&(!labels||zoom<.8||zoom<1.75&&!list.slice(0,26).includes(id)))continue
  let t=({GBR:'Britannien',RUS:'Russland',COD:'DR Kongo',ARE:'Emirate'})[id]||C[id].n
  if(t.length>14)t=id;if(layer===1&&ruler(id)!==id)t+=' · '+ruler(id);if(layer===4&&deposit(id,mode))t+=" +"+deposit(id,mode)
+ if(layer===5)t+=' · '+industrialLevel(id)
  let size=m?12:clamp(10*scale+Math.log2(zoom),9,14)
  ctx.font=(m?'700 ':'600 ')+size+'px "Segoe UI", sans-serif'
  ctx.textAlign='center';ctx.textBaseline='middle'
@@ -218,16 +220,16 @@ function labelMap(){
  boxes.push([x-wid/2-3,top-3,x+wid/2+3,top+h+3])
  let col=w.owned?'#ffd77c':w.war?'#ff9078':sel?'#86efff':'#ebf3f6'
  if(m){
- glow(ctx,x,y,31,w.owned?'#ffbf41b0':'#36dbffb0');circle(x,y,12,'#071625',col,1.6);circle(x,y,15,null,col+'85')
+ circle(x,y,12,'#071625',col,1.6);circle(x,y,15,null,col+'85')
  ctx.save();ctx.translate(x,y);ctx.beginPath()
  for(let j=0;j<10;j++){let a=Math.PI*j/5,r=j%2?3.5:8;ctx.lineTo(Math.sin(a)*r,-Math.cos(a)*r)}
  ctx.fillStyle=col;ctx.fill();ctx.restore()
  }else circle(x,y,w.base?5:2.5,w.base?'#f7ba4e':'#f1f8fe','#133040',1)
  markers.push([x,y,id])
- ctx.shadowBlur=4;ctx.shadowColor='#000';ctx.strokeStyle='rgba(4,13,22,.86)';ctx.lineWidth=3;ctx.lineJoin='round'
- ctx.strokeText(txt,x,yy);ctx.fillStyle=col;ctx.fillText(txt,x,yy);ctx.shadowBlur=0
+ ctx.strokeStyle='rgba(4,13,22,.86)';ctx.lineWidth=3;ctx.lineJoin='round'
+ ctx.strokeText(txt,x,yy);ctx.fillStyle=col;ctx.fillText(txt,x,yy)
  }
- if(!labels||coarse||layer===4||zoom<1.6)return
+ if(!labels||coarse||layer>=4||zoom<1.6)return
  ctx.save()
  ctx.textAlign='left';ctx.textBaseline='middle'
  for(let [a,b,name,capital,population] of towns){
@@ -278,7 +280,7 @@ map.onpointermove=e=>{
  let ui=hitUnit(x,y),i=hit(x,y),t=$('#tip');t.hidden=!i
  if(ui>=0){t.hidden=false;t.textContent=formations()[ui].name+' · Ziehen oder anklicken';t.style.left=Math.min(x+15,W-215)+'px';t.style.top=(y+17)+'px';map.style.cursor='pointer';return}
  if(unitIndex>=0){map.style.cursor='crosshair';t.hidden=true;previewOrder(x,y);return}
- if(i){t.textContent=C[i].n+' · '+(ruler(i)!==i?C[ruler(i)].n+' · ':'')+(layer===4?resources[mode][0]+' +'+deposit(i,mode):C[i].cap);t.style.left=Math.min(x+15,W-215)+'px';t.style.top=(y+17)+'px'}
+ if(i){t.textContent=C[i].n+' · '+(ruler(i)!==i?C[ruler(i)].n+' · ':'')+(layer===5?'Industriestufe '+industrialLevel(i)+(s.w[i].owned&&s.factory.sites[i]?' · '+districtTypes[s.factory.sites[i]].name:''):layer===4?resources[mode][0]+' +'+deposit(i,mode):C[i].cap);t.style.left=Math.min(x+15,W-215)+'px';t.style.top=(y+17)+'px'}
  if(i!=hover){hover=i;map.style.cursor=i?'pointer':'grab';schedule()}
  }
 }

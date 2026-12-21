@@ -1,9 +1,9 @@
 const consoleLogo='<svg viewBox="0 0 52 52" width="48" height="48" fill="none" aria-hidden="true"><circle cx="26" cy="26" r="20" stroke="#77e2e4" stroke-width="1.5" stroke-dasharray="85 7 28 6"/><path d="M6 38 26 6l20 32-20-10Z" fill="#6ef4ed"/><path d="M26 6v22L6 38Z" fill="#32959f"/><path d="m13 38 13-6 13 6-13 6Z" fill="#f3bc75"/><path d="M1 26h6m38 0h6M26 1v6m0 38v6" stroke="#fff" stroke-width="1.7"/></svg>'
-const shortcuts=['map','log','government','society','economy','infra','market','tech','diplo','army','arsenal','fleet','spy','un']
+const shortcuts=['map','log','government','society','economy','industry','infra','market','tech','diplo','army','arsenal','fleet','spy','un']
 function drawNavigation(){
  let html=shortcuts.map((k,j)=>{
   let [text,g]=sections[k],badge=k==='log'?s.world.offers.length:k==='army'?wars().length:0
-  return ([2,8,12].includes(j)?'<hr>':'')+button(icon(g,21)+'<span class="dockText">'+text+'</span>'+(badge?'<i>'+badge+'</i>':''),k,'dockItem'+(k===(page||'map')?' current':''),text)
+  return ([2,4,9,10,13].includes(j)?'<hr>':'')+button(icon(g,21)+'<span class="dockText">'+({spy:'Spionage',infra:'Infrastruktur'}[k]||text)+'</span>'+(badge?'<i>'+badge+'</i>':''),k,'dockItem'+(k===(page||'map')?' current':k==='industry'?' industryShortcut':''),k==='industry'?'Industrie · I':text)
  }).join('')
  let dock=$('nav')
  if(dock.innerHTML!==html)dock.innerHTML=html
@@ -24,9 +24,13 @@ function countryCard(){
  ]
  let cmd=home?s.played?'government':'start':w.owned?'army':'diplo'
  let headline=home?s.played?'Reich verwalten':'Startland wechseln':w.owned?'Stützpunkt verwalten':'Diplomatie öffnen'
+ if(layer===5){
+  stats[home?1:2]=['factory','Industriestufe',industrialLevel(id),w.owned?'districts':'profile']
+  if(w.owned){cmd='districts';headline=districtTypes[s.factory.sites[id]]?.name||'Standort entwickeln'}
+ }
  return '<div class="countryArt" style="'+picture(id==='DEU'?0:w.owned?7:w.war?5:1)+'"><div class="countryMeta"><span><i></i>'+state+'</span><b>'+id+'</b></div><div class="countryTitle">'+flag(id)+'<div><h2>'+c.n+'</h2><small>'+c.cap+' · '+c.region+'</small></div></div></div>'+
  '<div class="countryStats">'+stats.map(([g,name,v,k])=>button(icon(g,18)+'<span><small>'+name+'</small><strong>'+v+'</strong></span>',k,'metric',name)).join('')+'</div><div class="countryActions">'+
- button(icon(sections[cmd][1],16)+headline+icon('right',14),cmd,'btn full')+
+ button(icon(cmd==='districts'?'factory':sections[cmd][1],16)+headline+icon('right',14),cmd,'btn full')+
  (!w.owned?button(icon('military',18),'conflict','btn','Kriegsführung'):'')+'</div>'
 }
 function missionCards(){
@@ -53,7 +57,7 @@ function renderDashboard(){
   box.innerHTML=countryCard()
   $('#missions').innerHTML=missionCards()
  }
- $('#reports').innerHTML=panelTitle('radio',s.world.offers.length?'Weltlage · '+s.world.offers.length+' neu':'Weltlage','log')+s.log.slice(0,3).map(([t,k,msg])=>'<div class="report" title="'+msg.replaceAll('"','&quot;')+'">'+icon(k,14)+'<span>'+msg+'</span></div>').join('')
+ $('#reports').innerHTML=(commandMode?'':factoryMonitor())+panelTitle('radio',s.world.offers.length?'Weltlage · '+s.world.offers.length+' neu':'Weltlage','log')+s.log.slice(0,3).map(([t,k,msg])=>'<div class="report" title="'+msg.replaceAll('"','&quot;')+'">'+icon(k,14)+'<span>'+msg+'</span></div>').join('')
  $('#tools').innerHTML='<div class="panel">'+sq('search','countries','Land suchen')+button(icon('layers',18)+'<span>'+(layer===4?resources[mode][0]:layers[layer])+'</span>','layers','btn','Kartenmodus')+'</div><div class="panel">'+sq('minus','out','Verkleinern')+sq('focus','focus','Eigenes Land zentrieren')+sq('plus','in','Vergrößern')+'</div>'
  tacticalHud()
  if(commandMode){box.scrollTop=scroll;dock.scrollTop=ns}

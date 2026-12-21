@@ -52,9 +52,9 @@ function departments(y){
  let foreign=()=>countriesSelect('foreign',id,other())+'<div class="row">'+flag(id)+'<div class="grow"><b>'+n+' · '+relation+'</b><small>Vertrauen '+w.rel+' / 100 · Verteidigung '+(intel?defense(id):'≈ '+Math.round(defense(id)/10)*10)+' · '+(deposits(id).map(k=>resources[k][0]).join(', ')||'Kein Abbau')+'</small></div>'+button('Profil',()=>show('profile'))+button('Zeigen','pick-'+id)+'</div>'
  switch(page){
  case 'economy':
- return ribbon('Steuern '+signed(y.income),'Handel '+signed(y.trade),'Unterhalt −'+y.upkeep,'Bilanz '+signed(y.gold))+'<h3>Steuerlast</h3>'+tabs(['Niedrig · −25 %','Normal','Hoch · +30 %'],s.tax,i=>{s.tax=i;s.played=true;commit('Steuerlast angepasst.')})+note('Niedrige Steuern geben 3 Zufriedenheit je Runde, hohe kosten 4. Aktuelle Veränderung '+signed(y.mood)+'.')+['industry','market','energy'].map(build).join('')+button('Zum Weltmarkt','market','btn full')
+ return industryLink()+ribbon('Steuern '+signed(y.income),'Handel '+signed(y.trade),'Unterhalt −'+y.upkeep,'Bilanz '+signed(y.gold))+'<h3>Steuerlast</h3>'+tabs(['Niedrig · −25 %','Normal','Hoch · +30 %'],s.tax,i=>{s.tax=i;s.played=true;commit('Steuerlast angepasst.')})+note('Niedrige Steuern geben 3 Zufriedenheit je Runde, hohe kosten 4. Aktuelle Veränderung '+signed(y.mood)+'.')+['industry','market','energy'].map(build).join('')+button('Zum Weltmarkt','market','btn full')
  case 'infra':
- return ['rail','health','lab','office','industry','energy','market'].map(build).join('')+'<h3>Rohstoffförderung</h3>'+button('Minen und Ölfelder verwalten',()=>{show('market');changeTab(1)},'btn full')
+ return industryLink()+['rail','health','lab','office','industry','energy','market'].map(build).join('')+'<h3>Rohstoffförderung</h3>'+button('Minen und Ölfelder verwalten',()=>{show('market');changeTab(1)},'btn full')
  case 'government':return button(icon('crown')+'Staatsziele · '+programLabel(),'programs','btn full')+ribbon(flex('crown',governments[s.gov][0]),flex('globe',own().length+' Länder'),flex('bolt',s.heat+' % Spannung'))+tabs(['Staatsform','Kabinett','Gesetze','Territorien'],tab,changeTab)+[
  ()=>policies(governments,s.gov,'gov',50),
  ()=>policies(cabinets,s.stance,'stance',20),

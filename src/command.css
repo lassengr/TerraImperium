@@ -2,7 +2,7 @@
 #tip{max-width:280px;line-height:1.42}
 #tip small{color:#d1dfed;margin-top:.24rem}
 #toast{top:calc(var(--head) + 52px)}
-#briefing button{backdrop-filter:blur(8px)}
+#briefing button{background:#10212e}
 #briefing{position:fixed;top:calc(var(--head) + 10px);left:calc((100vw + var(--nav) - var(--side)) / 2);transform:translateX(-50%);display:flex;align-items:stretch;color:#dce7ec;gap:6px;max-width:calc(100vw - var(--side) - var(--nav) - 4 * var(--edge))}
 #briefing button{height:34px;background:linear-gradient(180deg,#172e43f5,#061324f7);border:1px solid #879eb65e;border-radius:4px;padding:0 .73rem;font-size:.86rem;font-weight:600;box-shadow:0 3px 14px #0006;white-space:nowrap;position:relative}
 #briefing button:hover,#briefing .lit{background:#1b3c4c;border-color:#76dfd6;color:#aefff0}

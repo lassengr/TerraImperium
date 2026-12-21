@@ -11,7 +11,7 @@ const relations=()=>Object.values(s.world.links)
 const ties=(id,field)=>relations().filter(e=>e[field]&&(e.a===id||e.b===id)).map(e=>e.a===id?e.b:e.a)
 const commonBorder=(a,b)=>byDistance[a].slice(0,10).includes(b)||byDistance[b].slice(0,10).includes(a)
 function initWorld(g){
- initTime(g);initForces(g);initCommand(g)
+ initTime(g);initForces(g);initCommand(g);initIndustry(g)
  if(g.world)return g
  g.arms={}
  g.world={links:{},offers:[],history:[],alarm:[],since:g.turn,conquests:0,volume:0}
