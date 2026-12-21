@@ -190,11 +190,11 @@ function draw(){
  drawFronts()
  ctx.restore()
  if(zoom<1.4)glow(ctx,X-.66*R,Y-.75*R,62,'#99dcff66')
- labelMap();drawForces()
+ drawForces();labelMap()
 }
 function labelMap(){
  markers=[]
- const boxes=[]
+ const boxes=counterRects.map(({x,y,half})=>[x-half-4,y-15,x+half+4,y+15])
  let list=[...new Set([selected,s.home,...(layer===4?ids.filter(i=>deposit(i,mode)).sort((a,b)=>deposit(b,mode)-deposit(a,mode)):[]),...bases(),...wars(),...partners(),...['GBR','ESP','FRA','ITA','POL','TUR','RUS','EGY','DZA','NOR','SWE','UKR','IRN','SAU','MAR','ETH','KAZ','IND','CHN','USA','BRA','CAN','AUS','ZAF','JPN'],...ids.slice().sort((a,b)=>C[b].pop-C[a].pop)])]
  let scale=clamp(R/350,.85,1.28)
  for(let id of list){
@@ -262,20 +262,22 @@ map.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0015))}
 map.onpointerdown=e=>{spinToken++;map.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,a:lon,b:lat,unit:e.button===0?hitUnit(e.clientX,e.clientY):-1,button:e.button};$('#tip').hidden=true}
 map.onpointermove=e=>{
  let x=e.clientX,y=e.clientY
+ clearTimeout(orderTimer)
  if(drag){
  let dx=x-drag.x,dy=y-drag.y
- if(drag.unit>=0){if(Math.hypot(dx,dy)>4){drag.moved=true;drag.end=[x,y];drawForces()}return}
+ if(drag.unit>=0){if(Math.hypot(dx,dy)>4){drag.moved=true;drag.end=[x,y];previewOrder(x,y);drawForces()}return}
  if(Math.hypot(dx,dy)>3||drag.moved){drag.moved=true;coarse=true;hover='';lon=drag.a-dx*66/R;lat=clamp(drag.b+dy*66/R,-89,89);schedule()}
  }else{
  let ui=hitUnit(x,y),i=hit(x,y),t=$('#tip');t.hidden=!i
  if(ui>=0){t.hidden=false;t.textContent=formations()[ui].name+' · Ziehen oder anklicken';t.style.left=Math.min(x+15,W-215)+'px';t.style.top=(y+17)+'px';map.style.cursor='pointer';return}
- if(unitIndex>=0){map.style.cursor='crosshair';t.hidden=true;return}
+ if(unitIndex>=0){map.style.cursor='crosshair';t.hidden=true;previewOrder(x,y);return}
  if(i){t.textContent=C[i].n+' · '+(ruler(i)!==i?C[ruler(i)].n+' · ':'')+(layer===4?resources[mode][0]+' +'+deposit(i,mode):C[i].cap);t.style.left=Math.min(x+15,W-215)+'px';t.style.top=(y+17)+'px'}
  if(i!=hover){hover=i;map.style.cursor=i?'pointer':'grab';schedule()}
  }
 }
 map.oncontextmenu=e=>e.preventDefault()
 map.onpointerup=e=>{
+ clearTimeout(orderTimer);$('#tip').hidden=true
  if(drag?.unit>=0){
   chooseUnit(drag.unit,false)
   if(drag.moved)issueAt(e.clientX,e.clientY)
@@ -285,8 +287,8 @@ map.onpointerup=e=>{
  }
  drag=null;coarse=false;schedule()
 }
-map.onpointercancel=()=>{drag=null;coarse=false;schedule()}
-map.onpointerleave=()=>{$('#tip').hidden=true;hover='';schedule()}
+map.onpointercancel=()=>{clearTimeout(orderTimer);$('#tip').hidden=true;drag=null;coarse=false;schedule()}
+map.onpointerleave=()=>{clearTimeout(orderTimer);$('#tip').hidden=true;hover='';schedule()}
 window.addEventListener('resize',resize)
 photo.src='data:image/jpeg;base64,'+surface;cloud.src='data:image/jpeg;base64,'+clouds
 Promise.all([photo.decode(),cloud.decode()]).then(initMap)

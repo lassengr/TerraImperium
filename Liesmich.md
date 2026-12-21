@@ -24,6 +24,8 @@ Ein Spieltag dauert bei normalem Tempo eine Sekunde. Einnahmen, Forschung und Ei
 | 1 / 2 / 3 / 4 | Tempo 1× / 2× / 4× / 8× |
 | P | Parallele Projekte und Abbruch |
 | W | Weltlage, Posteingang, Rangliste, Kriege, Bündnisse, Handel und Reaktionen |
+| Z | Staatsziele öffnen |
+| L | Nachschubkarte ein- und ausblenden |
 | B | Verbände auf dem Globus befehligen |
 | A | Arsenal und Bestand |
 | F11 | Vollbild umschalten |
@@ -52,6 +54,20 @@ Drücke **B** oder klicke auf das Militärsymbol neben dem Kartenmodus. Wähle e
 - Im Gefecht bewegen sich die Fronten mit der Kampfstärke. Moral und Truppenstärke sinken im Einsatz. Ziehe schlecht versorgte Armeen zurück oder führe Verstärkung heran. Einheiten im eigenen Land schützen vor Gegenangriffen. Rot zeigt gegnerische Kräfte.
 - Blau markiert deine Flotten. Setze einen Kurs auf dem Meer. Schiffe folgen befahrbaren Gewässern und kämpfen in Reichweite feindlicher Patrouillen. Im Heimatschutz nahe der Heimat reparieren sie Schäden. Binnenländer beginnen mit einem Zugang am nächstgelegenen Meer.
 - Die Front wird auf einem Raster mit acht Zellen je Grad berechnet. Staaten bilden zusammenhängende Kriegsziele. Einzelne Inseln, Engstellen und Küsten sind vereinfacht. Pro Gebiet gibt es eine gemeinsame Front mit einem Fortschrittswert. Friedensschlüsse beenden laufende Gefechte. Diplomatische Angebote und Nebenaufträge bleiben im Posteingang und unter Missionen.
+
+## Oberkommando und Nachschub
+
+Links stehen deine Verbände. Wähle eine Armee, um rechts die Moral, Vorräte und Erfahrung zu sehen. Halte die Maus beim Ziehen kurz auf dem Ziel, um die voraussichtliche Dauer und die Kosten anzuzeigen. Erst beim Loslassen erteilst du den Befehl.
+
+- **Linie** ist die ausgeglichene Haltung. **Stoß** bringt 22 % mehr Angriff und erhöht das Tempo bei neuen Marschbefehlen um 25 %. Der Verband verbraucht mehr Vorräte und riskiert höhere Verluste. **Halten** steigert den Schutz um 25 %, beschleunigt den Stellungsbau und senkt Angriff und Tempo um 20 %.
+- Ruhende Truppen bauen bis zu 40 % zusätzlichen Stellungsschutz auf. Beim Abmarsch geht er verloren. Gefechtserfahrung erhöht Angriff und Verteidigung ab 12, 35 und 70 Punkten um jeweils weitere 6 %.
+- Ab 20 Truppen lässt sich ein ruhender Verband auf eigenem Boden teilen. Bis zu acht Armeen sind möglich. Vereinen geht im selben eigenen Gebiet innerhalb von 220 km. Die Erfahrung und die Vorräte werden nach Truppenstärke gewichtet.
+- Mit **L** siehst du die Verbindungen von Heimat und Stützpunkten über eigene oder verbündete Gebiete. Die Linien verbinden Versorgungspunkte und stellen keine einzelnen Bahntrassen dar. Unter 60 % Vorrat sinkt die Kampfkraft. Baue Bahnen oder eine Basis, schicke eine Geleitflotte oder nutze eine Luftbrücke für 60 Gold und 2 Öl. Bis zum nächsten Abwurf vergehen zwölf Tage.
+- Gegner können bei größerem Geländegewinn Reserven mobilisieren, sofern ihre Staatskasse es zulässt. Unter **Berichte** findest du die letzten 40 abgeschlossenen eigenen Offensiven und Seegefechte.
+
+## Staatsziele
+
+Mit **Z** beginnst du ein nationales Programm. Jede Spalte wird von oben nach unten freigeschaltet. Die neun Programme benötigen Einfluss und Zeit, belegen aber keinen Projektplatz. Du kannst zwischen den Spalten wechseln, sobald das laufende Ziel abgeschlossen ist. Die Vorteile bleiben dauerhaft bestehen.
 
 ## Strategie
 

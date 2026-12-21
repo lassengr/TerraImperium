@@ -17,7 +17,7 @@ function fresh(home='DEU',difficulty=1){
 }
 const own=()=>ids.filter(i=>s.w[i].owned),other=()=>ids.filter(independent),partners=()=>other().filter(i=>s.w[i].trade),allies=()=>other().filter(i=>s.w[i].ally),wars=()=>other().filter(i=>s.w[i].war)
 const bases=()=>own().filter(i=>s.w[i].base),has=k=>s.tech.includes(k),active=k=>(s.timers[k]||0)>0
-const maxActions=()=>4+Number(has('gov'))+Math.min(5,Math.floor(own().length/8))
+const maxActions=()=>4+Number(enacted('works'))+Number(has('gov'))+Math.min(5,Math.floor(own().length/8))
 function yields(){
  let L=s.levels,o=own(),a=allies().length,p=partners().length
  let income=Math.round((75+o.reduce((sum,id)=>sum+8+Math.round(strength(id)*.42),0)+L.industry*36+L.market*16+L.energy*20+L.rail*10)*[.75,1,1.3][s.tax]*(has('automation')?1.3:1)*(active('prosper')?1.35:1)*(s.stance==1?1.15:1)*(s.mood<35?.7:1))

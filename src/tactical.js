@@ -1,4 +1,5 @@
 const forceCanvas=$('#forces'),ink=forceCanvas.getContext('2d')
+let counterRects=[],orderTimer
 let commandMode=false,unitIndex=-1,unitBoxes=[],priorLayer=0
 const ownUnit=()=>formations()[unitIndex]
 const hitUnit=(x,y)=>unitBoxes.find(b=>Math.abs(x-b.x)<b.half+2&&Math.abs(y-b.y)<14)?.i??-1
@@ -17,17 +18,22 @@ function chooseUnit(i,center=true){
  if(center){zoom=Math.max(zoom,6);focusOn(null,loc(ownUnit().pos))}
 }
 function handleOrders(k){
+ if(operationOrder(k))return true
  if(k.startsWith('unit-')){chooseUnit(+k.slice(5));return true}
  if(k==='command'){
   if(!commandMode)priorLayer=layer
   commandMode=true;layer=3;unitIndex=-1;zoom=Math.max(zoom,5);show('');focusOn(s.home)
  }else if(k==='standdown'){
   if(commandMode)layer=priorLayer
+  supplyOverlay=false
   commandMode=false;unitIndex=-1;show('')
+ }else if(k==='war-room'){
+  if(wars().length&&!s.w[target]?.war)target=wars()[0]
+  show('army');changeTab(1)
  }else if(k==='stop-unit'){
   let u=ownUnit()
   if(u.route?.air)toast('Ein Transport läuft bereits.')
-  else {if(u.fight)retreat(u);else haltUnit(u);commit('Befehl aufgehoben.')}
+  else {if(u.fight)retreat(u,true);else haltUnit(u);commit('Befehl aufgehoben.')}
  }else if(k.startsWith('front-')){
   let goal=k.slice(6);unitIndex=-1;zoom=Math.max(6,zoom);focusOn(goal);show('')
  }else if(k==='defend-unit'){
@@ -38,15 +44,44 @@ function handleOrders(k){
  }
  return true
 }
-function issueAt(x,y){
- let p=unproject(x,y),u=ownUnit()
+function pointOrder(x,y,u){
+ let p=unproject(x,y)
  if(p===null||!u)return
  let goal=regionAt(p)
  if(!u.navy){
   let id=hit(x,y)
   if(id&&id!==goal&&(!goal||tiles[id].length<40)){goal=id;p=centerCell(id)}
  }
- let why=course(u,p,u.navy?'':goal)
+ return [u,p,u.navy?'':goal]
+}
+function previewOrder(x,y){
+ let panel=$('#tip'),u=drag?.unit>=0?formations()[drag.unit]:ownUnit()
+ panel.hidden=true
+ if(!u||u.fight||u.route?.air)return
+ if(drag)delete drag.plan
+ let pointer=drag,was=unitIndex
+ orderTimer=setTimeout(()=>{
+  if(page||drag!==pointer||was!==unitIndex)return
+  let args=pointOrder(x,y,u)
+  if(!args)return
+  let plan=planCourse(...args),problem=typeof plan==='string'
+  let dest=args[2]?C[args[2]].n:'Seeweg',info
+  if(problem)info=plan
+  else{
+   let {route:r,price}=plan,n=r.steps.length-1
+   info=(r.air?'Transport':r.enemy?'Angriff':u.navy?'Kurs':'Marsch')+' · '+n+(n===1?' Tag':' Tage')+(price?' · '+price+' Gold':'')
+   if(pointer?.end){pointer.plan=plan.route;drawForces()}
+  }
+  panel.innerHTML='<b class="'+(problem?'bad':'gold')+'">'+u.name+' · '+dest+'</b><small>'+info+'</small>'
+  panel.hidden=false
+  panel.style.left=clamp(x+18,5,W-panel.offsetWidth-6)+'px'
+  panel.style.top=clamp(y+20,5,H-panel.offsetHeight-6)+'px'
+ },155)
+}
+function issueAt(x,y){
+ let u=ownUnit(),args=pointOrder(x,y,u)
+ if(!args)return
+ let why=course(...args)
  if(why)return toast(why)
  let r=u.route
  commit(u.name+' · '+(r.air?'Transport':r.enemy?'Offensive':u.navy?'Kurs gesetzt':'Marsch')+' · '+(r.steps.length-1)+' Tage')
@@ -62,17 +97,9 @@ function tacticalHud(){
  $('#tools .panel').insertAdjacentHTML('beforeend',button(icon('military',20),commandMode?'standdown':'command','square battleToggle'+(commandMode?' active':''),'Verbände befehligen · B'))
  $('#missions').hidden=commandMode
  $('#dossier').classList.toggle('command',commandMode)
- if(!commandMode)return
- let u=ownUnit()
- let list=formations().map((a,i)=>strengthOf(a)?button(icon(a.navy?'ship':'tank',20)+'<span class="grow">'+a.name+'<small>'+orderName(a)+'</small></span><b>'+strengthOf(a)+'</b>','unit-'+i,'unitRow'+(i===unitIndex?' selected':'')+(a.navy?' navy':''),'Verband zentrieren'):'').join('')
- let land=u&&!u.navy&&!u.route?.air?regionAt(u.pos):''
- let status=u?'<section class="orders"><div class="between"><b>'+(u.navy?'Rumpf':'Moral')+' '+(u.navy?u.hull:u.morale)+' %</b><span>'+(land?C[land].n:u.navy?'Marine':'Transport')+'</span></div>'+meter(u.navy?u.hull:u.morale)+
- (u.navy?button(fleets[u.order]+' ↻','defend-unit','btn full','Auftrag wechseln'):'')+
- (u.route||u.fight?button(u.fight?'Zurückziehen':'Anhalten','stop-unit','btn full','',u.route?.air):'')+'</section>':''
- let lines=[...Object.values(s.fronts),...Object.values(s.defenses).filter(f=>f.progress>0)]
- let battles=lines.map(f=>button('<div class="between"><b>'+C[f.goal].n+'</b><strong>'+Math.floor(f.progress)+' %</strong></div>'+meter(f.progress)+'<small>'+(f.loss===undefined?'Abwehr · '+f.guard+' gegen '+f.power:'Angriff · '+f.power+' gegen '+f.guard+' · −'+f.loss)+'</small>','front-'+f.goal,'lineRow'+(f.loss===undefined?' enemy':''))).join('')
- let info=!u?'Verband auswählen oder ein Symbol auf dem Globus ziehen.':u.fight?'Die Armee rückt mit der Front vor. Schicke Verstärkung oder ziehe dich zurück.':u.navy?'Auf See klicken, um Kurs zu setzen. Einsatzgruppen unterstützen Angriffe an der Küste.':'Ziel auf der Karte anklicken. Ein Angriff kostet 35 Gold. Verbündete gewähren Durchmarsch.'
- $('#dossier').innerHTML='<div class="fieldTitle" style="'+picture(5)+'"><small>OBERKOMMANDO</small><h2>Verbände</h2>'+button('×','standdown','square','Befehle schließen · Esc')+'</div><div class="roster">'+list+status+(battles?'<h3>Fronten</h3>'+battles:'')+'<p>'+info+'</p>'+button('Kriegsführung','army','btn full')+'</div>'
+ document.body.classList.toggle('commanding',commandMode)
+ strategicRibbon()
+ if(commandMode)commandHud()
 }
 // Render actual boundaries between occupied and defending cells onto the globe.
 function drawFronts(){
@@ -127,21 +154,26 @@ function drawRoute(u,col){
 }
 function drawForces(){
  ink.setTransform(ratio,0,0,ratio,0,0);ink.clearRect(0,0,W,H)
- unitBoxes=[]
+ unitBoxes=[];counterRects=[]
  if(!s||layer===4&&!commandMode)return
- let units=formations(),placed=[]
+ drawLogistics()
+ let units=formations(),placed=counterRects
  for(let a of units)if(a.route)drawRoute(a,a.navy?'#78dcff':a.route.enemy?'#ff8560':'#ffdc7f')
  function marker(p,label,col,navy,i=-1,active=false){
   let [ax,ay,z]=plotCell(p),u=units[i]
   if(z<.02||ax<0||ax>W||ay<0||ay>H)return
   if(u?.route){
-   let [tx,ty,tz]=plotCell(u.route.steps[u.route.index+1])
-   if(tz>0){ax+=(tx-ax)*elapsed/1000;ay+=(ty-ay)*elapsed/1000}
+   let r=u.route,first=r.path.indexOf(u.pos),last=r.path.indexOf(r.steps[r.index+1],first)
+   let at=first+(last-first)*elapsed/1000,j=Math.floor(at),f=at-j
+   if(j>=0&&j<r.path.length){
+    let [x,y,t]=plotCell(r.path[j]),[b,c,q]=plotCell(r.path[Math.min(j+1,last)])
+    if(t>0&&q>0){ax=x+(b-x)*f;ay=y+(c-y)*f}
+   }
   }
   ink.font='700 12px Segoe UI';ink.textAlign='left';ink.textBaseline='middle'
   let half=Math.ceil(ink.measureText(label).width/2)+17
   let sign=navy||i===0?-1:1,far=zoom<3?48:32
-  let x=ax+sign*far,y=ay+(navy?-32:zoom<3?22:14)
+  let x=ax+sign*(navy&&zoom<3?far+17:far),y=ay+(navy?(zoom<3?-52:-32):zoom<3?26:14)
   for(let n=0;n<10&&placed.some(b=>Math.abs(x-b.x)<half+b.half+4&&Math.abs(y-b.y)<29);n++)y+=navy?-30:30
   placed.push({x,y,half});if(i>=0)unitBoxes.push({x,y,half,i})
   ink.beginPath();ink.moveTo(ax,ay);ink.lineTo(x,y);ink.lineWidth=2.8;ink.strokeStyle='#03101f';ink.stroke();ink.strokeStyle=col;ink.lineWidth=1.2;ink.stroke()
@@ -169,7 +201,8 @@ function drawForces(){
   if(t?.hp>0)marker(t.pos,String(t.hp),'#ff8777',true,-1,t.battle)
   if(f)marker(linePosition(f,centerCell(id)),id+' '+s.w[id].force,'#ff8673',false,-1,f.progress>0)
  }
- if(drag?.end){
+ if(drag?.plan)drawRoute({pos:drag.plan.path[0],route:drag.plan},drag.plan.enemy?'#ff785f':'#80ecc9')
+ else if(drag?.end){
   ink.beginPath();ink.moveTo(drag.x,drag.y);ink.lineTo(...drag.end);ink.strokeStyle='#ffdc78';ink.setLineDash([5,4]);ink.stroke();ink.setLineDash([])
  }
 }

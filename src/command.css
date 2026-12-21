@@ -1,0 +1,84 @@
+/* Campaign overview and field command */
+#tip{max-width:280px;line-height:1.42}
+#tip small{color:#d1dfed;margin-top:.24rem}
+#toast{top:calc(var(--head) + 52px)}
+#briefing button{backdrop-filter:blur(8px)}
+#briefing{position:fixed;top:calc(var(--head) + 10px);left:calc((100vw + var(--nav) - var(--side)) / 2);transform:translateX(-50%);display:flex;align-items:stretch;color:#dce7ec;gap:6px;max-width:calc(100vw - var(--side) - var(--nav) - 4 * var(--edge))}
+#briefing button{height:34px;background:linear-gradient(180deg,#172e43f5,#061324f7);border:1px solid #879eb65e;border-radius:4px;padding:0 .73rem;font-size:.86rem;font-weight:600;box-shadow:0 3px 14px #0006;white-space:nowrap;position:relative}
+#briefing button:hover,#briefing .lit{background:#1b3c4c;border-color:#76dfd6;color:#aefff0}
+#briefing .nationalGoal{color:#f3cd81;border-color:#c3a86d99}
+#briefing .nationalGoal i{height:2px;position:absolute;bottom:0;left:0;background:#f0ca80}
+#briefing em{font-size:.77rem;font-style:normal;color:#bcd3de}
+#briefing .inventory{gap:.65rem}
+.inventory span{display:flex;gap:.32rem;align-items:center;font-size:.87rem}
+.situation svg{color:#e2bf7b}
+#briefing .alert{color:#ffb6a5}
+.commanding nav{width:clamp(204px,17.4vw,300px);max-height:calc(100vh - var(--head) - 195px);overflow-y:auto;scrollbar-width:thin;padding:0;scrollbar-color:#4f6473 #061323}
+.commanding nav button{height:auto;justify-content:center;letter-spacing:normal;font-size:.94rem;line-height:1.28;gap:.55rem;padding:.65rem .6rem;color:#c5d6e4;box-shadow:none;background:none}
+.commanding nav button svg{color:inherit}
+.commanding nav button:hover{background:#244159ad}
+.commanding nav .ou-head{padding:.86rem 1rem .7rem;border-bottom:1px solid #dcb77155;background:linear-gradient(105deg,#132739,#0a1827)}
+.commanding nav .ou-head h2{color:#f5dcaa;font-size:1.55rem}
+.ou-head .caps{font-size:.69rem;color:#afc3cf;letter-spacing:2.1px}
+.commanding nav .dismiss{padding:0;width:25px;height:25px}
+.commanding nav .unitCard{--c:#e4c07c;display:flex;width:100%;padding:.85rem .86rem;text-align:left;border-bottom:1px solid #94b9d022;gap:.76rem;justify-content:flex-start}
+.commanding nav .unitCard.sea{--c:#83d6ff}
+.commanding nav .unitCard.chosen{box-shadow:inset 3px 0 var(--c);background:linear-gradient(95deg,#9f7d3e42,#091b2b70)}
+.unitCard .grow b{color:#f4f6fb;font-size:1rem}
+.unitCard small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.8rem;margin:.13rem 0 .36rem}
+.unitCard strong{font:600 1.14rem 'Segoe UI',sans-serif}
+.insignia{color:var(--c);background:#091522;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);display:grid;place-items:center;position:relative;width:2.55rem;height:2.7rem;border-radius:3px 3px 15px 15px}
+.insignia i{font:7px 'Segoe UI';position:absolute;bottom:1px}
+.dual,.gauge,.duel{display:block;height:3px;background:#354656;border-radius:3px;overflow:hidden;position:relative}
+.dual i,.gauge i,.duel i{height:100%;display:block}
+.dual:after,.gauge:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#0b1927 0 10%)}
+.ou-foot,.orgRow,.orderStrip{display:flex;gap:.32rem;margin:.6rem 0}
+.commanding nav .ou-foot{padding:.25rem .7rem 0}
+.commanding nav .ou-foot button,.orgRow .btn{flex:1;padding:.55rem .24rem;color:var(--gold);font-size:.86rem}
+.commanding nav .backToWorld{width:100%;color:#aac9df;border-top:1px solid #98acbe38}
+.commanding #dossier{border-color:#bba16c8c}
+.commanding .fieldTitle{padding:1rem 1.15rem .8rem;background-position:center 68%}
+.commanding .fieldTitle:before{background:linear-gradient(90deg,#081426de,#09172b40),linear-gradient(transparent,#071523de)}
+.commanding .fieldTitle small{color:#fed993;letter-spacing:1.25px;text-transform:uppercase}
+.commanding .fieldTitle h2{font-size:1.79rem}
+.rankLine{display:flex;align-items:center;font-size:.79rem;gap:.37rem;color:#ebca86;padding:.45rem 0 .55rem;border-bottom:1px solid #aeb8c326}
+.rankLine span{margin-left:auto;color:#bed3e3}
+.readout{margin:.65rem 0}
+.readout .between{font-size:.89rem;margin-bottom:.29rem}
+.readout svg,.hqSummary svg{color:#98b7d2}
+.gauge{height:5px}
+.supplyLine{padding:.48rem .7rem;font-size:.85rem;background:#061322b0;border-left:2px solid #86d2bd}
+.supplyLine small{font-size:.78rem;color:#abc2d0}
+.orderStrip .stance{flex:1;color:#a6bdcc;font-size:.83rem;padding:.52rem .1rem;border:1px solid #8093ad4d;border-radius:3px;gap:.27rem}
+.orderStrip .on{background:#ffcb7814;border-color:#ffce7486;box-shadow:inset 0 -2px #e6ba69;color:#f1ce8b}
+.roster .btn{font-size:.88rem}
+.roster .abort{color:#ff9883;background:#f16a4a10;border-color:#cd644f88}
+.hqSummary .between{padding:.55rem .1rem;border-bottom:1px solid #89b3ce2b;font-size:.95rem}
+.combatCard{width:100%;display:block;padding:.68rem .66rem;margin:.55rem 0;border:1px solid #bf9f555e;background:linear-gradient(120deg,#41301e5e,#12253994);border-radius:4px}
+.combatCard .flag{width:1.6rem;height:1.05rem}
+.combatCard strong{color:var(--gold)}
+.combatCard.enemy strong{color:var(--red)}
+.combatCard small{font-size:.84rem}
+.combatCard .duel{height:5px;background:#e67769;margin:.6rem 0 .35rem}
+.combatCard .duel i{background:#7ac8ec;border-right:2px solid white}
+.combatFoot{font-size:.8rem;color:#c5d1d9;margin-top:.4rem}
+.combatCard.enemy .bar span{background:#ec8172}
+.agendas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;margin-top:1rem;padding-bottom:.3rem}
+.agendas section{display:flex;flex-direction:column;gap:.82rem}
+.agendaBanner{isolation:isolate;position:relative;display:flex;align-items:flex-end;min-height:84px;background-size:cover;background-position:center 55%;border:1px solid #bac4d644;border-bottom:2px solid var(--program);border-radius:4px 4px 0 0;padding:.75rem}
+.agendaBanner:before{content:'';position:absolute;inset:0;background:linear-gradient(#04162820,#031121e8);z-index:-1}
+.agendaBanner h2{color:#fff5da;font-size:1.43rem}
+.agendas article{flex:1;position:relative;background:linear-gradient(105deg,#1d3043,#0b192b);padding:.75rem .84rem;display:flex;flex-direction:column;border:1px solid #7e9fbb4a;border-radius:4px;box-shadow:0 4px 11px #0003}
+.agendas article:before{content:'';position:absolute;background:var(--program);opacity:.7;left:50%;height:.89rem;top:-.89rem;width:1px}
+.agendas article .flex{color:var(--program);font-size:1.01rem;gap:.52rem}
+.agendas article small{flex:1;margin:.43rem 0 .52rem;font-size:.86rem;color:#c0d0dc}
+.agendas article.locked{background:#091523aa}
+.agendas .locked b,.agendas .locked svg{color:#99adb9}
+.agendas article.underway,.agendas article.done{border-color:var(--program)}
+.agendas article .btn{padding:.38rem;font-size:.84rem}
+.agendas article.underway button,.agendas article.done button{color:var(--green);opacity:1;background:#70e1ac10;border-color:#70e1ac33}
+.focusProgress{padding:.36rem .9rem;background:#102234;color:#f8deb4}
+@media(max-height:810px){.commanding .fieldTitle{padding:.55rem 1rem}.commanding .fieldTitle h2{font-size:1.55rem}.roster .btn{padding:.36rem .2rem}.readout{margin:.42rem 0}.supplyLine{padding:.32rem .55rem}.orderStrip,.orgRow{margin:.38rem 0}.orderStrip .stance{padding:.45rem .1rem}.commanding nav .unitCard{padding:.66rem .8rem}.combatCard{padding:.52rem;margin:.44rem 0}.agendaBanner{min-height:60px}.agendas article{padding:.52rem .72rem}.agendas{margin-top:.65rem}}
+@media(max-width:1180px){#briefing .inventory{gap:.52rem}.inventory span:nth-child(n+5){display:none}#briefing button{padding:0 .55rem}.commanding nav{width:188px}}
+@media(max-width:1030px){#briefing .inventory{display:none}.commanding #briefing .situation span{display:none}.commanding nav{width:169px}.commanding nav .unitCard{gap:.5rem;padding:.55rem .5rem}.commanding .insignia{width:2.1rem}.commanding #briefing{left:45%}}
+@media(max-height:670px){.commanding #dossier{max-height:calc(100vh - var(--head) - 115px)}.commanding .fieldTitle{padding:.45rem .9rem}.commanding nav{max-height:calc(100vh - var(--head) - 152px)}.commanding .roster{padding:.32rem .75rem}.roster .btn{margin-top:.14rem}.rankLine{padding-top:.1rem}.commanding .ou-head{padding:.45rem .7rem}}

@@ -68,6 +68,10 @@ function economy(y){
  y.income=Math.round(y.income*(s.gov==1?1.2:1))+(has('fusion')?150:0)
  y.trade+=active('embargo')?0:fleetBonus(1)*(has('convoy')?2:1)
  y.upkeep+=kit(s.home).upkeep+s.fleets.reduce((n,f)=>n+Math.floor(fleetStrength(f)/5),0)+(s.law?40:0)-(has('eff')?Math.floor(s.force/24):0)
+ if(enacted('energy')){y.income=Math.round(y.income*1.15);y.mood++}
+ if(enacted('customs')&&!active('embargo'))y.trade+=partners().length*18
+ if(enacted('envoys'))y.influence+=4
+ if(enacted('academy'))y.science+=8+allies().length*4
  y.gold=y.income+y.trade-y.upkeep
  y.mood+=[1,-1,0,0][s.gov]+(s.law==1?3:0)+Number(has('housing'))+(has('utopia')?3:0)
  y.science=Math.round(y.science*(s.gov==2?1.3:1))+(has('orbit')?25:0)+(has('schools')?20:0)+(s.law==2?20:0)

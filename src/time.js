@@ -15,6 +15,7 @@ function initTime(g){
 }
 function workName(k){return {build:'Bau',tech:'Forschung',weapon:'Rüstung',troops:'Rekrutierung',ship:'Werft',base:'Stützpunkt',mine:'Förderung',assault:'Offensive'}[k]}
 function taskButton(t,price,kind,key,name,days,reason='',extra=null){
+ if(enacted('training')&&['troops','ship'].includes(kind))days=Math.ceil(days*.8)
  const pending=s.tasks.find(j=>j.kind===kind&&j.key===key&&(extra===null||extra===j.extra))
  if(pending&&!['troops','ship','weapon'].includes(kind))return button('Noch '+(pending.due-s.days)+' Tage','projects','btn')
  let why=reason||(available()<=0?'Alle Projekte belegt. Warte auf die Fertigstellung.':'')
@@ -72,7 +73,7 @@ function dayTick(){
  if(s.result)return
  s.world.alarm=[]
  accrue()
- s.days++;s.day++
+ s.days++;s.day++;programDay()
  let finished=s.tasks.filter(t=>t.due<=s.days)
  s.tasks=s.tasks.filter(t=>t.due>s.days)
  for(let t of finished)finishTask(t)

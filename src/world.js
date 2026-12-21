@@ -11,7 +11,7 @@ const relations=()=>Object.values(s.world.links)
 const ties=(id,field)=>relations().filter(e=>e[field]&&(e.a===id||e.b===id)).map(e=>e.a===id?e.b:e.a)
 const commonBorder=(a,b)=>byDistance[a].slice(0,10).includes(b)||byDistance[b].slice(0,10).includes(a)
 function initWorld(g){
- initTime(g);initForces(g)
+ initTime(g);initForces(g);initCommand(g)
  if(g.world)return g
  g.arms={}
  g.world={links:{},offers:[],history:[],alarm:[],since:g.turn,conquests:0,volume:0}
@@ -288,7 +288,7 @@ function governmentOffer(){
  let id=pickOne(candidates.slice(0,7))
  if(!id)return
  const type=s.w[id].rel>=55&&(s.w[id].trade||s.w[id].style>=2)?'ally':'trade'
- s.world.offers.push({id,type,until:s.turn+3})
+ s.world.offers.push({id,type,until:s.turn+(enacted('envoys')?6:3)})
  headline('peace',C[id].n+' bietet '+(type==='ally'?'ein Bündnis':'Handel')+' an.',id,'player')
 }
 function negotiate(id,accept){

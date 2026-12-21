@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
-const files=['data/packed','src/game','src/systems','src/arsenal','src/world','src/contracts','src/time','data/routes','src/navigation','src/operations']
+const files=['data/packed','src/game','src/systems','src/arsenal','src/world','src/contracts','src/time','data/routes','src/navigation','src/operations','src/logistics','src/programs']
 new Function('assert','const window={};'+files.map(n=>fs.readFileSync(n+'.js','utf8')).join('\n;\n')+'\n;('+suite.toString()+')()')(assert)
 function suite(){
  let seed=812
@@ -66,5 +66,50 @@ function suite(){
  assert(s.armies[0].route.air)
  peaceWith('DEU')
  assert(!s.armies[0].route)
- console.log('Verified all starts, orders, fronts, battles, peace, transport and save migration.')
+ // Logistics, formation conservation, allied land corridors and veteran effects.
+ s=extend(fresh('DEU'))
+ let first=s.armies[0],initial=s.force
+ let savedArmy=JSON.stringify(s)
+ let preview=planCourse(first,centerCell('DEU'),'DEU')
+ assert(preview.route&&preview.price===0);assert.equal(JSON.stringify(s),savedArmy)
+ first.posture=2
+ for(let d=0;d<4;d++)advanceForces()
+ assert.equal(first.dig,40);assert(unitFactor(first,false)>1.65)
+ assert(divideArmy(first))
+ assert.equal(s.armies.length,3);assert.equal(s.armies.reduce((n,a)=>n+a.men,0),initial)
+ assert(combineArmy(first));assert.equal(s.armies.length,2)
+ annex('ESP',true);first.pos=centerCell('ESP')
+ assert.equal(supplyLink(first).flow,0)
+ s.w.FRA.ally=true
+ assert(supplyLink(first).flow>0)
+ s.w.FRA.ally=false
+ let escort=s.fleets[0];escort.pos=portAt(first.pos);escort.order=1
+ assert.equal(supplyLink(first).kind,'sea')
+ escort.order=0
+ s.w.ESP.base=1
+ assert.equal(supplyLink(first).name,C.ESP.cap)
+ first.supply=10
+ let poor=unitFactor(first,true),funds=s.gold
+ airdrop(first);airdrop(first)
+ assert.equal(first.supply,60);assert.equal(s.gold,funds-60);assert(unitFactor(first,true)>poor)
+ first.xp=70;assert.equal(rankOf(first),3)
+ let previous=JSON.parse(JSON.stringify(s));delete previous.programs;delete previous.armies[0].supply;delete previous.records
+ s=initWorld(previous);assert.equal(s.armies[0].supply,100);assert.equal(s.records.length,0)
+ s=extend(fresh('DEU'))
+ s.influence=500
+ assert(!startProgram('energy'));assert(startProgram('works'));assert(!startProgram('corps'))
+ s.days=s.focus.due-1;programDay();assert(!enacted('works'))
+ s.days++;programDay();assert.equal(maxActions(),5)
+ for(let branch of agendas)for(let [id] of branch.items)if(!enacted(id)){
+  assert(startProgram(id));s.days=s.focus.due;programDay()
+ }
+ assert.equal(s.programs.length,9)
+ assert(!startProgram('works'));assert(Number.isFinite(yields().gold))
+ s=extend(fresh('DEU'));beginWar('POL',true);let before=s.w.POL.force
+ let contact={goal:'POL',enemy:'POL',progress:40,days:2}
+ enemyReserve(contact);let mobilized=s.w.POL.force
+ enemyReserve(contact);assert(mobilized>before&&s.w.POL.force===mobilized)
+ rememberBattle(contact,'Rückzug');rememberBattle(contact,'Rückzug')
+ assert.equal(s.records.length,1)
+ console.log('Verified starts, orders, fronts, battles, peace, transport, logistics, programs, AI reserves and save migration.')
 }

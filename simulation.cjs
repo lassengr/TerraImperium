@@ -1,5 +1,5 @@
 const fs=require('fs'), assert=require('node:assert')
-const core=['data/packed','src/game','src/systems','src/arsenal','src/world','src/contracts','src/time','data/routes','src/navigation','src/operations'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n;\n')
+const core=['data/packed','src/game','src/systems','src/arsenal','src/world','src/contracts','src/time','data/routes','src/navigation','src/operations','src/logistics','src/programs'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n;\n')
 new Function('assert','const window={};'+core+'\n;('+suite.toString()+')()')(assert)
 function suite(){
  let seed=137

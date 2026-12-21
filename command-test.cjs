@@ -1,0 +1,53 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+const url='https://terra.invalid/'
+;(async()=>{
+let browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true,args:['--enable-unsafe-swiftshader','--no-first-run','--disable-background-networking']})
+try{
+ let p=await browser.newPage({viewport:{width:1280,height:720}}),errors=[]
+ p.on('pageerror',e=>{errors.push(e.message);console.log(e.stack)})
+ await p.context().setOffline(true)
+ await p.route(url,r=>r.fulfill({path:'desktop/terra.game',contentType:'text/html; charset=utf-8'}))
+ await p.goto(url);await p.waitForFunction(()=>ready)
+ const shot=async n=>{await p.waitForTimeout(260);await p.screenshot({path:'data/'+n+'.png'})}
+ const click=key=>p.locator('[data-go="'+key+'"]').first().click({timeout:2600})
+ await p.evaluate(()=>{paused=true})
+ await shot('home22')
+ await p.keyboard.press('z')
+ await shot('programs22')
+ await p.locator('.agendas article button').first().click()
+ assert.equal(await p.evaluate(()=>s.focus.id),'works')
+ await p.keyboard.press('Escape')
+ await p.keyboard.press('b')
+ await p.waitForTimeout(680)
+ await click('unit-0')
+ await p.waitForTimeout(680)
+ await click('posture-2')
+ await click('divide')
+ assert(await p.evaluate(()=>s.armies.length===3&&ownUnit().posture===2))
+ await click('combine')
+ assert(await p.evaluate(()=>s.armies.length===2&&s.armies.reduce((n,a)=>n+a.men,0)===s.force))
+ await p.keyboard.press('l')
+ await shot('command22')
+ await click('unit-2')
+ await click('fleet-order-1')
+ assert(await p.evaluate(()=>s.fleets[0].order===1))
+ await p.evaluate(()=>{for(let i=0;i<32;i++)dayTick();render()})
+ assert(await p.evaluate(()=>enacted('works')&&maxActions()===5))
+ await click('unit-0')
+ await p.evaluate(()=>{ownUnit().supply=20;render()})
+ await click('airdrop')
+ assert(await p.evaluate(()=>ownUnit().supply===70&&ownUnit().airdrop>s.days))
+ await p.setViewportSize({width:980,height:606})
+ await shot('compact22')
+ await p.keyboard.press('Escape')
+ await p.setViewportSize({width:1600,height:940})
+ await shot('wide22')
+ await p.reload();await p.waitForFunction(()=>ready)
+ assert(await p.evaluate(()=>s.fleets[0].order===1&&s.armies.some(a=>a.airdrop>s.days)&&enacted('works')))
+ assert.deepEqual(errors,[])
+ console.log('Objectives, formation changes, logistics, fleet orders, reload and HUD passed.')
+}finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
+
+
+

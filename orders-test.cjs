@@ -16,7 +16,10 @@ try{
  const move=async(i,where)=>{
   let [u,b]=await p.evaluate(([i,where])=>[unitBoxes.find(q=>q.i===i),where==='POL'?pt('POL'):project(4,56)],[i,where])
   assert(u&&b[2]>0)
-  await p.mouse.move(u.x,u.y);await p.mouse.down();await p.mouse.move(b[0],b[1],{steps:6});await p.mouse.up()
+  await p.mouse.move(u.x,u.y);await p.mouse.down();await p.mouse.move(b[0],b[1],{steps:6})
+  await p.waitForFunction(()=>drag?.plan&&document.querySelector('#tip').innerText.includes('Tag'),null,{timeout:3500})
+  assert(await p.evaluate(i=>!formations()[i].route,i))
+  await p.mouse.up()
   assert(await p.evaluate(i=>!!formations()[i].route,i),'Route '+i)
  }
  await move(0,'POL')
@@ -29,7 +32,7 @@ try{
  assert(await p.evaluate(()=>s.fronts.POL?.progress>0&&s.armies[0].fight==='POL'))
  await shot('front')
  await p.locator('[data-go="stop-unit"]').click()
- assert(await p.evaluate(()=>!s.armies[0].fight&&friendly(s.armies[0].pos)))
+ assert(await p.evaluate(()=>!s.armies[0].fight&&friendly(s.armies[0].pos)&&s.records[0].outcome==='Rückzug'))
  await p.keyboard.press('Escape')
  assert(await p.evaluate(()=>!page&&!commandMode))
  await p.evaluate(()=>{for(let j=0;j<90;j++)dayTick();render()})

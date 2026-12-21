@@ -232,6 +232,7 @@ desktop/terra.game
 *.exe
 *.dll
 *.zip
+!downloads/Terra-Imperium-2.2-Windows-x64.zip
 *.html
 !src/index.html
 *.game

@@ -17,7 +17,7 @@ function marketView(){
 function fleetView(){
  let f=s.fleets[fleetNo]
  return tabs(['1. Flotte','2. Flotte','3. Flotte'],fleetNo,i=>{fleetNo=i;render()})+ribbon('Stärke '+fleetStrength(f),...goods.slice(0,5).map(k=>flex(resources[k][1],resources[k][0]+' '+s.stock[k],resources[k][3])))+
- button(icon('focus')+' Auf dem Globus befehligen','unit-'+(fleetNo+2),'btn full','',!fleetStrength(f))+'<h3>Einsatzbefehl</h3>'+tabs(fleets,f.order,i=>{
+ button(icon('focus')+' Auf dem Globus befehligen','unit-'+(fleetNo+s.armies.length),'btn full','',!fleetStrength(f))+'<h3>Einsatzbefehl</h3>'+tabs(fleets,f.order,i=>{
  if(i===f.order)return
  if(!fleetStrength(f))return toast('Zuerst ein Schiff bauen.')
  f.order=i;s.played=true;commit('Befehl erteilt.')
@@ -56,7 +56,7 @@ document.addEventListener('keydown',e=>{
  if(e.code==='Space'&&!e.repeat&&!['INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();toggleTime();return}
  if(e.key==='F11'&&nativeHost){e.preventDefault();nativeHost.postMessage('fullscreen');return}
  if(page||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
- let k={b:'command',p:'projects','1':'speed1','2':'speed2','3':'speed4','4':'speed8',m:'missions',f:'tech',w:'log',a:'arsenal','+':'in','-':'out',h:'help'}[e.key.toLowerCase()]
+ let k={z:'programs',l:'supply-overlay',b:'command',p:'projects','1':'speed1','2':'speed2','3':'speed4','4':'speed8',m:'missions',f:'tech',w:'log',a:'arsenal','+':'in','-':'out',h:'help'}[e.key.toLowerCase()]
  if(k){e.preventDefault();go(k)}
 })
 window.addEventListener('resize',()=>{if(s)hud()})

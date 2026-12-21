@@ -48,8 +48,8 @@ function worldView(){
    ranking.map(({id,size,army},j)=>'<div class="row"><span class="rank">'+(j+1)+'</span>'+flag(id)+'<div class="grow"><b class="'+(id===s.home?'gold':'')+'">'+C[id].n+'</b><small>'+(id===s.home?'Dein Reich':styles[s.w[id].style])+' · '+size+' Gebiete · Schutz '+(id===s.home||has('scan')||s.w[id].spy?army:'≈ '+Math.round(army/10)*10)+'</small></div>'+(id===s.home?'':button('Profil',()=>examine(id)))+button('Karte',()=>focusWorld(id,1))+'</div>').join('')
  }
  if(tab===2){
-  let mine=wars().map(i=>row('military',C[i].n+' gegen dein Reich','Vormarsch auf '+C[borderlands(i,s.home)[0]].n+' · '+s.w[i].pressure+' / 3'+meter(s.w[i].pressure/3*100),button('Reagieren',()=>{target=i;show('army');changeTab(1)}))).join('')
-  let fronts=conflicts.map(({war:f})=>'<div class="row"><div class="grow"><div class="flex wrap">'+profileLink(f.from)+icon('military',17)+profileLink(f.to)+'</div><small>Ziel '+C[f.goal].n+' · '+f.age+' Tage · '+(f.score<0?'Verteidigung im Vorteil':'Vormarsch '+Math.round(f.score*100/3)+' %')+'</small>'+meter((f.score+2)*20)+'</div>'+button('Front zeigen',()=>focusWorld(f.goal,3))+'</div>').join('')
+  let mine=wars().map(i=>row('military',C[i].n+' gegen dein Reich','Vormarsch auf '+C[borderlands(i,s.home)[0]].n+' · '+defensiveProgress(i)+' %'+meter(defensiveProgress(i)),button('Reagieren',()=>{target=i;show('army');changeTab(1)}))).join('')
+  let fronts=conflicts.map(({war:f})=>'<div class="row"><div class="grow"><div class="flex wrap">'+profileLink(f.from)+icon('military',17)+profileLink(f.to)+'</div><small>Ziel '+C[f.goal].n+' · '+f.age+' Tage · '+(f.score<0?'Verteidigung im Vorteil':'Vormarsch '+Math.round(f.score*100/3)+' %')+'</small>'+meter(f.score*100/3)+'</div>'+button('Front zeigen',()=>focusWorld(f.goal,3))+'</div>').join('')
   return top+mine+(fronts||note('Zurzeit gibt es keine Kriege zwischen anderen Staaten.'))+'<h3>Letzte Gebietswechsel</h3>'+
    (s.world.history.filter(h=>h.kind==='conquest'||h.ic==='flag').slice(0,12).map(h=>row(h.ic,h.msg,date(h.turn),button('Karte',()=>focusWorld(h.id,1)))).join('')||'<small>Noch keine Eroberungen.</small>')
  }

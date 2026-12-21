@@ -14,7 +14,7 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle("Terra Imperium")]
 [assembly: AssemblyDescription("Echtzeit-Weltstrategie")]
 [assembly: AssemblyProduct("Terra Imperium")]
-[assembly: AssemblyVersion("2.1.0.0")]
+[assembly: AssemblyVersion("2.2.0.0")]
 
 namespace TerraImperium {
  class GameWindow : Form {

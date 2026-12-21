@@ -10,7 +10,7 @@ function saves(){
  (i?button('Speichern',()=>{if(g&&!confirm('Spielstand '+i+' überschreiben?'))return;if(storeGame(i))toast('Spiel gespeichert.');render()}):'')+button('Laden',()=>{if(!confirm('Diesen Spielstand laden?'))return;s=g;resetUI();storeGame()},'btn','',!g))
  }).join('')
 }
-function resetUI(){unitIndex=-1;commandMode=false;elapsed=0;paused=false;speed=1;spinToken++;coarse=false;target=other().sort((a,b)=>distance(C[a],C[s.home])-distance(C[b],C[s.home]))[0]||s.home;layer=0;zoom=1;fleetNo=0;selected=s.home;lon=C[s.home].x;lat=clamp(C[s.home].y*.7,-66,66);show('')}
+function resetUI(){supplyOverlay=false;priorLayer=0;unitIndex=-1;commandMode=false;elapsed=0;paused=false;speed=1;spinToken++;coarse=false;target=other().sort((a,b)=>distance(C[a],C[s.home])-distance(C[b],C[s.home]))[0]||s.home;layer=0;zoom=1;fleetNo=0;selected=s.home;lon=C[s.home].x;lat=clamp(C[s.home].y*.7,-66,66);show('')}
 function start(id){s=extend(fresh(id,s?.difficulty??1));resetUI();storeGame()}
 function commit(msg){
  if(s.request&&(s.w[s.request.id].owned||s.w[s.request.id].war))s.request=null
@@ -55,7 +55,7 @@ function departments(y){
  return ribbon('Steuern '+signed(y.income),'Handel '+signed(y.trade),'Unterhalt −'+y.upkeep,'Bilanz '+signed(y.gold))+'<h3>Steuerlast</h3>'+tabs(['Niedrig · −25 %','Normal','Hoch · +30 %'],s.tax,i=>{s.tax=i;s.played=true;commit('Steuerlast angepasst.')})+note('Niedrige Steuern geben 3 Zufriedenheit je Runde, hohe kosten 4. Aktuelle Veränderung '+signed(y.mood)+'.')+['industry','market','energy'].map(build).join('')+button('Zum Weltmarkt','market','btn full')
  case 'infra':
  return ['rail','health','lab','office','industry','energy','market'].map(build).join('')+'<h3>Rohstoffförderung</h3>'+button('Minen und Ölfelder verwalten',()=>{show('market');changeTab(1)},'btn full')
- case 'government':return ribbon(flex('crown',governments[s.gov][0]),flex('globe',own().length+' Länder'),flex('bolt',s.heat+' % Spannung'))+tabs(['Staatsform','Kabinett','Gesetze','Territorien'],tab,changeTab)+[
+ case 'government':return button(icon('crown')+'Staatsziele · '+programLabel(),'programs','btn full')+ribbon(flex('crown',governments[s.gov][0]),flex('globe',own().length+' Länder'),flex('bolt',s.heat+' % Spannung'))+tabs(['Staatsform','Kabinett','Gesetze','Territorien'],tab,changeTab)+[
  ()=>policies(governments,s.gov,'gov',50),
  ()=>policies(cabinets,s.stance,'stance',20),
  ()=>policies([['Schuldenbremse','Keine laufenden Kosten'],['Sozialversicherung','+3 Zufriedenheit für 40 je Runde'],['Bildungsoffensive','+20 Forschung für 40 je Runde']],s.law,'law',25),
@@ -118,10 +118,10 @@ function military(id,foreign){
  tab===1?foreign()+
  (goals[0]!==id?'<h3>Gebiet auswählen</h3>'+countriesSelect('objective',goal,goals)+note('Das Kernland kann erst fallen, wenn alle anderen Gebiete erobert sind.'):'')+
  ribbon('Ziel '+C[goal].n,flex('military',v+' Angriff','var(--gold)'),flex('shield',strengthText+' Verteidigung','var(--red)'))+
- note('Dein Schutz '+forces+' · Gegnerischer Angriff '+(w.spy||has('scan')?threat:'≈ '+Math.round(threat/10)*10)+' · Konterbonus +'+friendly.bonus+' Angriff, +'+friendly.guard+' Schutz.'+(w.red?' Sabotage aktiv · '+w.red+' Rd.':'')+(w.pressure?' Vormarsch auf '+C[borderlands(id,s.home)[0]].n+' · '+w.pressure+' / 3.':''))+
- (w.war?row('military','Offensive · '+C[goal].n,'Alle freien Armeen entsenden · je 35 Gold, Überseetransport zusätzlich 45. Verstärke laufende Kämpfe auf der Karte.',button('Vorrücken',()=>{let msg=launchOffensive(id,goal);commandMode=true;unitIndex=-1;layer=3;zoom=6;selectCountry(goal);commit(msg)}))+armistice(id):
+ note('Dein Schutz '+forces+' · Gegnerischer Angriff '+(w.spy||has('scan')?threat:'≈ '+Math.round(threat/10)*10)+' · Konterbonus +'+friendly.bonus+' Angriff, +'+friendly.guard+' Schutz.'+(w.red?' Sabotage aktiv · '+w.red+' Rd.':'')+(defensiveProgress(id)?' Vormarsch auf '+C[borderlands(id,s.home)[0]].n+' · '+defensiveProgress(id)+' %.':''))+
+ (w.war?row('military','Offensive · '+C[goal].n,'Alle freien Armeen entsenden · je 35 Gold, Überseetransport zusätzlich 45. Verstärke laufende Kämpfe auf der Karte.',button('Vorrücken',()=>{let msg=launchOffensive(id,goal);if(!commandMode)priorLayer=layer;commandMode=true;unitIndex=-1;layer=3;zoom=6;selectCountry(goal);commit(msg)}))+armistice(id):
  row('military','Krieg erklären','+9 Spannung, −3 Zufriedenheit. Handel endet. Gegenangriffe laufen in Echtzeit.',action('Erklären',{},()=>{beginWar(id,true)},block)))+button('Aufklärung','spy','btn full')+
- wars().map(i=>row('military',C[i].n,'Aktiver Konflikt · Vormarsch '+s.w[i].pressure+' / 3',button('Anwählen',()=>{target=i;render()}))).join(''):
+ wars().map(i=>row('military',C[i].n,'Aktiver Konflikt · Vormarsch '+defensiveProgress(i)+' %',button('Anwählen',()=>{target=i;render()}))).join(''):
  countriesSelect('base',place,own())+row('shield','Stützpunkt in '+C[place].n,'+8 bei Gegenangriffen, neuer Versorgungspunkt · 10 Unterhalt',s.w[place].base?'Aktiv':taskButton('Bauen',{gold:210},'base',place,'Basis · '+C[place].n,12))+note('Aktive Standorte · '+(bases().map(i=>C[i].n).join(', ')||'keine')))
 }
 function worldCouncil(){
