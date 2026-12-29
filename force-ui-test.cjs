@@ -1,0 +1,102 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+const url='https://terra.invalid/'
+;(async()=>{
+let browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true,args:['--enable-unsafe-swiftshader','--no-first-run','--disable-background-networking']})
+try{
+ let p=await browser.newPage({viewport:{width:1440,height:900}}),errors=[]
+ p.on('pageerror',e=>{errors.push(e.message);console.log(e.stack)})
+ await p.context().setOffline(true)
+ await p.route(url,r=>r.fulfill({path:'desktop/terra.game',contentType:'text/html; charset=utf-8'}))
+ await p.goto(url);await p.waitForFunction(()=>ready)
+ const shot=async n=>{await p.waitForTimeout(260);await p.screenshot({path:'data/'+n+'.png'})}
+ const click=key=>p.locator('[data-go="'+key+'"]').first().click({timeout:2600})
+ await p.evaluate(()=>{paused=true;render()})
+ const tap=q=>p.locator(q).first().click({timeout:3000})
+ const screen=async expected=>assert.equal(await p.evaluate(()=>page),expected)
+ const open=async(k,area='nav')=>{
+   await tap(area+' [data-go="'+k+'"]');await screen(k)
+ }
+ const check=async()=>{
+  let issues=await p.evaluate(()=>{
+   let a=[],box=$('#dialog').getBoundingClientRect()
+   for(let el of document.querySelectorAll('header button,nav .dockItem,#viewTools button')) {
+    if(!el.offsetWidth||el.disabled)continue
+    let r=el.getBoundingClientRect(),at=document.elementFromPoint(r.left+r.width*.5,r.top+r.height*.5)
+    if(!el.contains(at)||r.bottom>innerHeight+1||r.right>innerWidth+1)a.push([page,el.dataset.go,'blocked',at?.className])
+   }
+   for(let el of document.querySelectorAll('#dialog,.content,#viewTools,#switchbar,.airDeck,.airActions,.wingRow,.airStats,.airRoute,.researchTree,.jumpRow,.jointDesk,.jointRow,.seaUnit,.seaRoster,.fundTable,.forceBar,.forceSheet,.forceGrid,.forceUnit,.forceTarget,.forceTimeline,.chiefOption,.forceList,.jointTabs')){
+    if(el.scrollWidth>el.clientWidth+1)a.push([page,el.className,el.scrollWidth-el.clientWidth])
+   }
+   if(page&&box.left<$('nav').getBoundingClientRect().right)a.push([page,'nav overlap'])
+   if(page&&box.top<$('header').getBoundingClientRect().bottom)a.push([page,'header overlap'])
+   return a
+  })
+  assert.deepEqual(issues,[])
+ }
+ await open('fleet')
+ await tap('.jointTabs .tabs button:nth-child(6)')
+ await check();await shot('editor33')
+ assert.equal(await p.locator('.forceUnit.linked').count(),4)
+ await tap('.clearForce')
+ assert.equal(await p.locator('.forceUnit.linked').count(),0)
+ await tap('.clearForce')
+ await p.locator('#forceName').fill('Flotte Adler')
+ await tap('.chiefOption:nth-child(2)')
+ await tap('.establish')
+ assert.equal(await p.evaluate(()=>s.taskForces[0].name),'Flotte Adler')
+ await check();await shot('guard33')
+ await tap('.pickMission');await screen('')
+ await p.keyboard.press('Escape');await screen('fleet')
+ await tap('.pickMission')
+ await p.waitForTimeout(920)
+ let xy=await p.evaluate(()=>pt('NLD').slice(0,2))
+ await p.mouse.click(...xy)
+ await screen('fleet')
+ assert.equal(await p.evaluate(()=>forceDesk.goal),'NLD')
+ assert(await p.locator('.forceIssue').isVisible())
+ await p.evaluate(()=>{s.w.NLD.war=true;s.w.NLD.force=10;s.factory.stock.trucks=2;render()})
+ await shot('orders33');await check()
+ await tap('.fallback button:nth-of-type(2)')
+ await tap('.repeatFlights')
+ await tap('.startMission')
+ await tap('.sendConvoy')
+ assert(await p.evaluate(()=>s.taskForces[0].op.convoy===10))
+ await p.reload();await p.waitForFunction(()=>ready)
+ await p.evaluate(()=>{paused=true;render()})
+ await p.keyboard.press('k');await screen('fleet')
+ assert.equal(await p.evaluate(()=>tab),5)
+ await p.evaluate(()=>{for(let i=0;i<6;i++)dayTick();render()})
+ assert(await p.evaluate(()=>s.taskForces[0].op&&s.fronts.NLD&&s.fronts.NLD.air>0))
+ await shot('battle33')
+ await tap('.watchMission');await screen('')
+ await p.waitForTimeout(770);await shot('map33')
+ await click('task-open');await screen('fleet')
+ await p.keyboard.press('Escape');await screen('')
+ await tap('.activeForce');await screen('fleet')
+ assert.equal(await p.evaluate(()=>s.taskForces[0].op.fallback),20)
+ await tap('.endMission')
+ await tap('.recordsForce')
+ assert.match(await p.locator('.content').textContent(),/Abgebrochen/)
+ await tap('.forceBar button')
+ await tap('.editForce');await tap('.forceUnit:nth-child(2)');await tap('.establish')
+ await tap('.newForce')
+ assert.equal(await p.locator('.forceUnit.linked').count(),1)
+ await tap('.establish')
+ await p.locator('[data-select="force-id"]').selectOption('1')
+ assert.equal(await p.evaluate(()=>forceDesk.id),1)
+ await p.evaluate(()=>{for(let i=0;i<4;i++)dayTick();render()})
+ for(let [width,height] of [[1440,900],[1280,720],[900,600],[1920,1080],[1366,768]]){
+  await p.setViewportSize({width,height})
+  await p.locator('[data-select="force-goal"]').selectOption('DEU')
+  await shot('guard'+width+'-33');await check()
+  assert(await p.evaluate(()=>$('.startMission').getBoundingClientRect().bottom<=$('#dialog').getBoundingClientRect().bottom+1),'Start button at '+width)
+  await tap('.editForce');await check()
+  if(width===900)await shot('edit900-33')
+  await tap('.establish')
+ }
+ await tap('.removeForce');await tap('.confirmRemove')
+ assert.equal(await p.evaluate(()=>s.taskForces.length),1)
+ assert.deepEqual(errors,[])
+ console.log('Combined operations UI, globe target, launching, convoy, reload, combat, reports and responsive controls passed.')
+}finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

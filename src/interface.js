@@ -2,8 +2,8 @@ const consoleLogo='<svg viewBox="0 0 52 52" width="48" height="48" fill="none" a
 const shortcuts=['map','log','government','society','economy','industry','infra','market','tech','diplo','army','arsenal','fleet','navy','airforce','spy','un']
 function drawNavigation(){
  let html=shortcuts.map((k,j)=>{
-  let [text,g]=sections[k],badge=k==='log'?s.world.offers.length:k==='army'?wars().length:0
-  return ([2,4,9,10,15].includes(j)?'<hr>':'')+button(icon(g,21)+'<span class="dockText">'+({spy:'Spionage',infra:'Infrastruktur'}[k]||text)+'</span>'+(badge?'<i>'+badge+'</i>':''),k,'dockItem'+(k===(page||'map')?' current':k==='industry'?' industryShortcut':''),({industry:'Industrie · I',airforce:'Luftwaffe · V',fleet:'Alle Verbände · N',navy:'Marine & Werft'})[k]||text)
+  let [text,g]=sections[k],badge=k==='log'?s.world.offers.length:k==='army'?wars().length:k==='fleet'?s.taskForces.filter(t=>t.op).length:0
+  return ([2,4,9,10,15].includes(j)?'<hr>':'')+button(icon(g,21)+'<span class="dockText">'+({spy:'Spionage',infra:'Infrastruktur'}[k]||text)+'</span>'+(badge?'<i>'+badge+'</i>':''),k,'dockItem'+(k===(page||'map')?' current':k==='industry'?' industryShortcut':''),({industry:'Industrie · I',airforce:'Luftwaffe · V',fleet:'Alle Verbände · N / Kampfverbände · K',navy:'Marine & Werft'})[k]||text)
  }).join('')
  let dock=$('nav')
  if(dock.innerHTML!==html)dock.innerHTML=html
@@ -55,7 +55,7 @@ function renderDashboard(){
  if(!commandMode||page){
   drawNavigation()
   box.innerHTML=countryCard()
-  $('#missions').innerHTML=missionCards()
+  $('#missions').innerHTML=activeForceCards()+missionCards()
  }
  $('#reports').innerHTML=(commandMode?'':factoryMonitor())+panelTitle('radio',s.world.offers.length?'Weltlage · '+s.world.offers.length+' neu':'Weltlage','log')+s.log.slice(0,3).map(([t,k,msg])=>'<div class="report" title="'+msg.replaceAll('"','&quot;')+'">'+icon(k,14)+'<span>'+msg+'</span></div>').join('')
  $('#tools').innerHTML='<div class="panel">'+sq('search','countries','Land suchen')+button(icon('layers',18)+'<span>'+(layer===4?resources[mode][0]:layers[layer])+'</span>','layers','btn','Kartenmodus')+'</div><div class="panel">'+sq('minus','out','Verkleinern')+sq('focus','focus','Eigenes Land zentrieren')+sq('plus','in','Vergrößern')+'</div>'

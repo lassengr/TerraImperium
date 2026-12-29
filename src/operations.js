@@ -42,6 +42,7 @@ function endConflict(id){
  delete s.defenses[id];delete s.patrols[id]
 }
 function planCourse(u,to,goal='',prepaid=false){
+ if(onDuty(u))return forceLock(u)
  if(!strengthOf(u))return 'Verband ohne Einheiten.'
  if(u.route?.air)return 'Transport bereits in der Luft.'
  if(u.fight)return 'Erst aus dem Gefecht zurückziehen.'
@@ -129,7 +130,9 @@ function fleetSupport(goal,order){
  return s.fleets.reduce((n,f)=>n+(f.order===order&&fleetStrength(f)&&inRange(f,goal)?fleetStrength(f):0),0)
 }
 function takeLoss(a,n){
- let loss=Math.min(a.men,n);a.men-=loss;s.force-=loss;return loss
+ let loss=Math.min(a.men,n),group=onDuty(a)
+ if(group)group.op.losses+=loss
+ a.men-=loss;s.force-=loss;return loss
 }
 function fightFront(f){
  let {goal,enemy}=f,units=s.armies.filter(a=>a.fight===goal&&a.men)
@@ -220,7 +223,7 @@ function navalBattle(id){
  }
 }
 function advanceForces(){
- syncArmies();planDay();supplyDay(supplyGraph());airDay()
+ syncArmies();planDay();missionDay();supplyDay(supplyGraph());airDay()
  for(let u of formations()){
   if(!strengthOf(u)){if(u.route||u.fight)retreat(u);continue}
   if(u.route)movement(u)
@@ -231,5 +234,5 @@ function advanceForces(){
  }
  for(let f of Object.values(s.fronts))fightFront(f)
  for(let i of wars()){navalBattle(i);counterAdvance(i);if(s.result)break}
- syncArmies()
+ syncArmies();missionResults()
 }

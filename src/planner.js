@@ -55,12 +55,12 @@ function plannerAction(k){
   resetPlan(p);pen=p.line.length?'arrow':'line'
  }else if(action==='assign'){
   let u=s.armies.find(a=>a.uid===+arg)
-  if(!u||u.route||u.fight||assignment(u)&&assignment(u)!==p)return true
+  if(!u||onDuty(u)||u.route||u.fight||assignment(u)&&assignment(u)!==p)return true
   if(p.units.includes(u.uid))p.units=p.units.filter(k=>k!==u.uid)
   else p.units.push(u.uid)
   resetPlan(p)
  }else if(action==='all'){
-  let available=s.armies.filter(a=>a.men&&!a.route&&!a.fight&&(!assignment(a)||assignment(a)===p))
+  let available=s.armies.filter(a=>a.men&&!onDuty(a)&&!a.route&&!a.fight&&(!assignment(a)||assignment(a)===p))
   p.units=available.every(a=>p.units.includes(a.uid))?[]:available.map(a=>a.uid);resetPlan(p)
  }else if(action==='remove'){
   s.plans=s.plans.filter(v=>v!==p);dropEditor()
@@ -116,8 +116,8 @@ function planRoster(p){
  const units=planUnits(p),sum=units.reduce((n,a)=>n+a.men,0)
  let link=supplyGraph()
  return '<div class="ou-head"><div class="caps">Heeresgruppe</div><div class="between"><h2>Armeen</h2>'+button('Alle','plan:all','miniAction','Alle freien Armeen umschalten',p.active)+'</div></div><div class="unitStack">'+s.armies.map(a=>{
-  let busy=assignment(a),checked=p.units.includes(a.uid),locked=p.active||a.fight||a.route||!a.men||(busy&&busy!==p)
-  return button('<span class="choice">'+(checked?icon('check',15):'')+'</span><span class="grow"><b>'+a.name+'</b><small>'+(busy&&busy!==p?planTitle(busy):orderName(a))+'</small><span class="dual"><i style="width:'+a.supply+'%;background:'+levelColor(a.supply)+'"></i></span></span><strong>'+a.men+'</strong>','plan:assign:'+a.uid,'unitCard'+(checked?' chosen':''),a.name+' · '+supplyLink(a,link).name,locked&&!checked||p.active)
+  let busy=assignment(a),checked=p.units.includes(a.uid),locked=p.active||onDuty(a)||a.fight||a.route||!a.men||(busy&&busy!==p)
+  return button('<span class="choice">'+(checked?icon('check',15):'')+'</span><span class="grow"><b>'+a.name+'</b><small>'+(onDuty(a)?.name||(busy&&busy!==p?planTitle(busy):orderName(a)))+'</small><span class="dual"><i style="width:'+a.supply+'%;background:'+levelColor(a.supply)+'"></i></span></span><strong>'+a.men+'</strong>','plan:assign:'+a.uid,'unitCard'+(checked?' chosen':''),a.name+' · '+supplyLink(a,link).name,locked&&!checked||p.active)
  }).join('')+'</div><div class="groupSum"><span>'+units.length+' zugewiesen</span><strong>'+sum+' Truppen</strong></div>'+button(icon('left',16)+'Zum Oberkommando','plan:exit','backToWorld')
 }
 function planPanel(p){

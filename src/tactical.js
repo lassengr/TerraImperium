@@ -19,6 +19,9 @@ function chooseUnit(i,center=true){
  if(center){zoom=Math.max(zoom,6);focusOn(null,loc(ownUnit().pos))}
 }
 function handleOrders(k){
+ if((k==='defend-unit'||k==='stop-unit'||k.startsWith('fleet-order-')||k.startsWith('posture-'))&&onDuty(ownUnit())){
+  openForce(onDuty(ownUnit()));return true
+ }
  if(plannerAction(k))return true
  if(editPlan&&['focus','map','countries','layers','command','standdown'].includes(k))dropEditor()
  if(operationOrder(k))return true
@@ -169,7 +172,7 @@ function drawForces(){
  ink.setTransform(ratio,0,0,ratio,0,0);ink.clearRect(0,0,W,H)
  unitBoxes=[];counterRects=[];airMarkers=[]
  if(!s||layer===4&&!commandMode)return
- drawLogistics();drawPlans()
+ drawLogistics();drawPlans();drawMissionGoals()
  let units=formations(),placed=counterRects
  for(let a of units)if(a.route)drawRoute(a,a.navy?'#78dcff':a.route.enemy?'#ff8560':'#ffdc7f')
  function marker(p,label,col,navy,i=-1,active=false){

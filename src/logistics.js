@@ -92,7 +92,7 @@ function unitFactor(a,attack){
  return strength*skill*(attack?p.attack:p.guard*(1+a.dig/100))
 }
 function canOrganize(a){
- return a&&!a.navy&&!assignment(a)&&!a.fight&&!a.route&&s.w[regionAt(a.pos)]?.owned
+ return a&&!a.navy&&!onDuty(a)&&!assignment(a)&&!a.fight&&!a.route&&s.w[regionAt(a.pos)]?.owned
 }
 function divideArmy(a){
  if(!canOrganize(a)||a.men<20||s.armies.length>=8)return false
@@ -111,7 +111,9 @@ function combineArmy(a){
  let total=a.men+b.men
  for(let k of ['morale','supply','xp','dig'])a[k]=Math.floor((a[k]*a.men+b[k]*b.men)/total)
  a.men=total;a.airdrop=Math.max(a.airdrop,b.airdrop)
- s.armies.splice(s.armies.indexOf(b),1);s.played=true
+ s.armies.splice(s.armies.indexOf(b),1)
+ for(let g of s.taskForces)g.keys=g.keys.filter(k=>k!==forceKey(b))
+ s.played=true
  return true
 }
 function rememberBattle(f,outcome,navy=false){

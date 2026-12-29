@@ -1,0 +1,118 @@
+/* Combined operations, on the same grid as the admiralty. */
+.jointTabs{gap:.42rem}
+.jointTabs .btn{font-size:.87rem;white-space:nowrap;padding:.62rem .8rem}
+.jointTabs .tabs .btn:last-child:not(.active){border-color:#bda26a88;color:#ffda92;background:#302d24}
+.jointTabs .tabs .btn:last-child:hover{border-color:var(--gold)}
+.forceBar,.forceActions,.forceCounts,.forceTarget,.forceCaption,.chiefOption,.chiefLine,.forceUnit,.forceQuote,.duration,.forceTimeline>div{display:flex;align-items:center;gap:.66rem}
+.forceBar{margin:0 0 .82rem}
+.forceBar>svg{color:var(--teal)}
+.forceBar select{flex:1;min-width:0;font-weight:650}
+.forceBar .btn,.forceTarget .btn,.forceActions .btn,.forceSheet .btn{font-size:.88rem;padding:.61rem .82rem;white-space:nowrap}
+.forceStrip{max-height:14rem;overflow:auto;scrollbar-width:thin}
+.activeForce{display:flex;align-items:center;text-align:left;width:100%;padding:.69rem .56rem;gap:.72rem;position:relative;background:#112835;margin-top:.38rem;border-radius:6px;color:#dcfcf7}
+.activeForce.strike{background:#2c2424;color:#ffddbb}
+.activeForce:hover{background:#234252}
+.activeForce .grow{min-width:0}
+.activeForce b,.activeForce small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.activeForce small{margin-top:.21rem}
+.activeForce i{position:absolute;height:2px;bottom:0;left:0;background:var(--teal)}
+.activeForce.strike i{background:#fbad69}
+.forceBar .removeForce{color:#ffb39e}
+.forceGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1rem;align-items:start}
+.forceSheet{background:linear-gradient(115deg,#11273a,#0d1d2b);border:1px solid #335065;padding:1rem;border-radius:8px;min-width:0}
+.forceSheet input,.forceBar select,.forceTarget select{background:#0b1c2b;color:#e3eff5;border:1px solid #3f6277;border-radius:6px;padding:.62rem;font:600 .94rem var(--font,Segoe UI,sans-serif);height:auto}
+.forceSheet input{width:100%;margin-bottom:1.04rem;user-select:text}
+.forceSheet input:focus,.forceBar select:focus,.forceTarget select:focus{outline:1px solid var(--teal)}
+.forceCaption{font-weight:650;letter-spacing:.085em;text-transform:uppercase;font-size:.76rem;color:#a0bdd0;margin:0 0 .59rem}
+.forceCaption b{margin-left:auto;color:var(--teal);font-size:.94rem}
+.forceList{max-height:42vh}
+.clearForce{padding:.1rem .27rem;font-size:.81rem;font-weight:600;color:#a6d9ea;text-transform:none;letter-spacing:normal}
+.clearForce:hover{color:var(--teal);text-decoration:underline}
+.unitMorale{display:inline-flex;align-items:center;margin-left:.45rem;gap:.24rem;color:#c0d7df;white-space:nowrap;vertical-align:middle}
+.forceUnit small{overflow-wrap:anywhere}
+.forceDuty{overflow-wrap:anywhere}
+.forceUnit{padding:.75rem .85rem;text-align:left;background:#102234;border-radius:7px;border:1px solid #294256;min-width:0;width:100%;font-size:.96rem}
+.forceUnit .grow{min-width:0;flex:1;overflow-wrap:anywhere}
+.forceUnit small{margin:.16rem 0;font-size:.82rem}
+.forceUnit.linked{border-color:color-mix(in srgb,var(--corps) 35%,#162835);background:linear-gradient(110deg,color-mix(in srgb,var(--corps) 9%,#0a1a28),#0b1c2c);box-shadow:inset 3px 0 var(--corps)}
+button.forceUnit:hover:enabled,.chiefOption:hover{background:#193648;border-color:var(--teal)}
+.forceGrid .military{--corps:#ffce86}
+.forceGrid .ship{--corps:#8dd9ff}
+.forceGrid .jet{--corps:#d5b9ff}
+.forceUnit>svg,.forceEta,.forceTimeline svg,.forceTimeline b{color:var(--corps)}
+.forceEta{max-width:38%;font-weight:600;font-size:.83rem;text-align:right}
+.forceCheck{display:grid;place-items:center;flex:none;color:#092332;width:1.25rem;height:1.25rem;border-radius:4px;border:1px solid #507186}
+.linked .forceCheck{background:var(--teal);border-color:var(--teal)}
+.unitGauge{margin-top:.45rem;background:#3e586c74;height:3px;border-radius:2px;max-width:12rem}
+.unitGauge i{display:block;height:100%;background:var(--corps);border-radius:2px}
+.forceCounts,.forceQuote{padding:.84rem .12rem;justify-content:space-between;font-size:.84rem;color:#bbd1df}
+.forceCounts .flex{gap:.28rem}
+.forceCounts svg{width:1rem}
+.forceQuote{color:#e1f3fc;font-weight:600}
+.forceQuote span:first-child,.chiefBadge{color:#ffcf80}
+.forceQuote span:nth-child(2){color:#95dafa}
+.chiefOptions{display:grid;gap:.45rem}
+.chiefBadge{width:2.3rem;height:2.7rem;flex:none}
+.chiefOption,.chiefLine{text-align:left;background:#0d1d2a;border:1px solid var(--line);border-radius:6px;padding:.68rem;gap:.91rem;font-size:.95rem;justify-content:start}
+.chiefOption small,.chiefLine small,.forceLogistics small{margin-top:.16rem;line-height:1.36;font-size:.84rem}
+.chiefOption.picked{background:#12373e;border-color:#5acfbf}
+.chiefOption.picked>svg:last-child{color:var(--teal);margin-left:auto}
+.chiefLine{background:linear-gradient(112deg,#302e28,#1c303c 72%);border-color:#8f795964;margin-bottom:1rem}
+.chiefLine b{color:#ffdf9f}
+.forceActions{margin-top:1rem}
+.forceActions .primary{flex:1}
+.forceSheet .primary{border-radius:6px;font-size:.98rem;padding:.76rem}
+.forceTarget{margin-bottom:.32rem}
+.forceTarget select{flex:auto;min-width:0;width:0}
+.forceIssue{padding:.72rem .8rem;border-left:3px solid #f4ac73;background:#442f28;color:#ffca9b;font-size:.9rem;line-height:1.41;margin:.81rem 0}
+.forceTimeline{display:grid;gap:.55rem;padding:.77rem .88rem;border-radius:6px;background:#071929;border:1px solid #233d50;font-size:.83rem;color:#c5dbe5}
+.forceTimeline>div>span{width:5.25rem}
+.forceTimeline i{flex:1;height:6px;position:relative;background:#173043;border-radius:3px;margin:0 .4rem}
+.forceTimeline em{display:block;position:absolute;height:100%;border-radius:3px;background:var(--corps)}
+.forceTimeline em:after{content:'';position:absolute;right:-4px;top:-2px;border-radius:50%;width:10px;height:10px;background:var(--corps)}
+.forceTimeline b{min-width:3.3rem;text-align:right}
+.duration{font-size:.86rem;color:#b1ccdc;margin-top:.74rem;gap:.38rem}
+.duration span{margin-right:auto}
+.forceSheet .duration .btn{padding:.43rem .62rem;font-size:.82rem}
+.forceSheet .startMission,.forceSheet .repeatFlights,.forceSheet .endMission,.forceLogistics .btn,.forceSheet>small{margin-top:.72rem}
+.forceSheet .endMission{color:#ffb694}
+.forceLogistics{padding:.86rem;background:#0b1a29;border-radius:7px;border:1px solid var(--line)}
+.forceLogistics>.flex{color:#fed48e;font-weight:600}
+#briefing .forcePick{border-color:#4ac5ba;color:#c3fffb}
+#briefing .forcePick>svg{transform:none;color:var(--teal)}
+#briefing .forcePick b{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;max-width:17rem}
+@media(max-height:810px),(max-width:1320px){
+ .jointTabs .tabs{gap:.3rem}
+ .workspace .jointTabs .btn{padding:.51rem .58rem;font-size:.84rem}
+ .forceBar{gap:.46rem;margin-bottom:.6rem}
+ .forceGrid{gap:.66rem}
+ .forceSheet{padding:.78rem}
+ .forceUnit,.chiefOption,.chiefLine{padding:.54rem .63rem;gap:.57rem}
+ .chiefLine{margin-bottom:.66rem}
+ .forceQuote,.forceCounts{padding:.51rem .1rem}
+ .forceTimeline{gap:.36rem;padding:.64rem .7rem}
+ .forceSheet .btn,.forceBar .btn{padding:.51rem .66rem}
+ .forceSheet .primary{padding:.61rem .72rem}
+ .forceSheet .startMission,.forceSheet .repeatFlights,.duration{margin-top:.55rem}
+}
+@media(max-height:680px){
+ .workspace #veil #dialog:has(.forceGrid) .content{padding:.75rem .95rem}
+ .forceSheet .chiefLine small{display:none}
+ .forceSheet .chiefLine{padding:.25rem .55rem;margin-bottom:.39rem}
+ .forceSheet .chiefLine svg{width:1.55rem;height:2rem}
+ .forceTarget select,.forceBar select{padding-block:.51rem}
+ .forceSheet:has(.forceTarget) .forceCaption{display:none}
+ .forceSheet .forceTimeline{padding:.38rem .61rem;gap:.2rem}
+ .forceSheet .forceTimeline>div{line-height:1rem}
+ .forceSheet .forceQuote{padding:.39rem 0}
+ .forceSheet .btn,.forceSheet .primary{padding-block:.47rem}
+ .forceSheet .forceLogistics small{font-size:.77rem}
+ .forceGrid .forceSheet{padding:.56rem}
+ .forceBar{margin-bottom:.49rem}
+ .jointTabs:has(+.forceBar){margin-bottom:.49rem}
+}
+@media(max-width:980px){
+ .forceGrid{grid-template-columns:minmax(0,.92fr) minmax(0,1.15fr)}
+ .forceCounts,.forceQuote{gap:.3rem;font-size:.81rem}
+ .forceBar .btn,.forceSheet .btn{font-size:.81rem}
+}

@@ -200,7 +200,7 @@ function refreshTime(){
  if(!s.result&&document.querySelector('button:active'))return
  if(!page&&!s.result){hud();schedule();return}
  // Do not interrupt a native dropdown or replace an element under the mouse mid-click.
- if(!s.result&&(document.activeElement?.tagName==='SELECT'||document.querySelector('#dialog button:active')))return
+ if(!s.result&&(document.activeElement?.id==='forceName'||document.activeElement?.tagName==='SELECT'||document.querySelector('#dialog button:active')))return
  let content=$('.content'),scroll=content?.scrollTop||0
  document.body.classList.add('tick')
  render(true)

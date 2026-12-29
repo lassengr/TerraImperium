@@ -10,7 +10,7 @@ function saves(){
  (i?button('Speichern',()=>{if(g&&!confirm('Spielstand '+i+' überschreiben?'))return;if(storeGame(i))toast('Spiel gespeichert.');render()}):'')+button('Laden',()=>{if(!confirm('Diesen Spielstand laden?'))return;s=g;resetUI();storeGame()},'btn','',!g))
  }).join('')
 }
-function resetUI(){resetAirView();jointKey='sea-0';editPlan=0;stroke=null;pen='';planUndo=[];drag=null;supplyOverlay=false;priorLayer=0;unitIndex=-1;commandMode=false;elapsed=0;paused=false;speed=1;spinToken++;coarse=false;target=other().sort((a,b)=>distance(C[a],C[s.home])-distance(C[b],C[s.home]))[0]||s.home;layer=0;zoom=1;fleetNo=0;selected=s.home;lon=C[s.home].x;lat=clamp(C[s.home].y*.7,-66,66);show('')}
+function resetUI(){resetAirView();resetForceDesk();jointKey='sea-0';editPlan=0;stroke=null;pen='';planUndo=[];drag=null;supplyOverlay=false;priorLayer=0;unitIndex=-1;commandMode=false;elapsed=0;paused=false;speed=1;spinToken++;coarse=false;target=other().sort((a,b)=>distance(C[a],C[s.home])-distance(C[b],C[s.home]))[0]||s.home;layer=0;zoom=1;fleetNo=0;selected=s.home;lon=C[s.home].x;lat=clamp(C[s.home].y*.7,-66,66);show('')}
 function start(id){s=extend(fresh(id,s?.difficulty??1));resetUI();storeGame()}
 function commit(msg){
  if(s.request&&(s.w[s.request.id].owned||s.w[s.request.id].war))s.request=null

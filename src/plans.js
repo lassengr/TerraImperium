@@ -8,7 +8,7 @@ const assignment=a=>s.plans.find(p=>p.units.includes(a.uid)&&p.status!=='done')
 const planTitle=p=>'Operation '+String(p.id).padStart(2,'0')
 const planStates={draft:'Entwurf',form:'Aufmarsch',hold:'Front halten',move:'Vormarsch',battle:'Im Gefecht',wait:'Wartet',paused:'Angehalten',done:'Ziel erreicht'}
 function newPlan(lead){
- let free=s.armies.filter(a=>a.men&&!a.route&&!a.fight&&!assignment(a))
+ let free=s.armies.filter(a=>a.men&&!a.route&&!a.fight&&!assignment(a)&&!onDuty(a))
  const p={id:++s.planNumber,units:(free.includes(lead)?[lead]:free).map(a=>a.uid),line:[],arrow:[],stages:[],step:0,status:'draft',active:false,formed:false,note:''}
  s.plans.push(p);return p
 }
@@ -107,6 +107,7 @@ function armySlots(p,units){
 function startPlan(p){
  const units=planUnits(p)
  if(!p.line.length||!units.length)return 'Zeichne eine Front und weise mindestens eine Armee zu.'
+ if(units.some(onDuty))return 'Einheit ist mit einem Kampfverband im Einsatz.'
  if(units.some(a=>assignment(a)&&assignment(a)!==p))return 'Ein Verband gehört bereits zu einem anderen Plan.'
  if(units.some(a=>a.fight||a.route))return 'Ein Verband hat noch einen laufenden Befehl.'
  if(p.line.some(i=>!friendly(i))&&!p.formed)return 'Die Front liegt nicht mehr auf zugänglichem Gebiet.'

@@ -16,6 +16,11 @@ function marketView(){
 }
 function go(k){
  if(!k)return
+ if(k.startsWith('task-view-')){openForce(taskById(+k.slice(10)));return}
+ if(k==='task-open'){openForce(taskById(forceDesk.watch));return}
+ if(k==='task-cancel'){chooseMissionTarget(forceDesk.goal);return}
+ if(k==='task-hide'){forceDesk.watch=0;render();return}
+ if(k.startsWith('plan:')||['command','map','focus','supply-overlay'].includes(k)){forceDesk.pick=false;forceDesk.watch=0}
  if(k==='air-cancel'){cancelAirPick();return}
  if(k==='air-target'){confirmAirTarget();return}
  if(k==='airforce'&&airPick){airPick=false;airZone='';show('airforce');return}
@@ -54,8 +59,13 @@ document.addEventListener('change',e=>{
 })
 document.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.isComposing)return
+ if(e.key==='Escape'&&forceDesk.pick){go('task-cancel');return}
+ if(e.key==='Escape'&&forceDesk.watch){go('task-hide');return}
+ if(e.key==='Enter'&&e.target.id==='forceName'){submitDraft();return}
  if(e.key==='Escape'&&airPick){cancelAirPick();return}
  if(!e.repeat&&routeKey(e))return
+ if(!s.result&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.toLowerCase()==='k'){show('fleet',5);return}
+ if(forceDesk.pick&&e.key.toLowerCase()==='g')forceDesk.pick=false
  if(!e.repeat&&plannerKeys(e))return
  if(e.key==='Escape'){if(!page&&commandMode){handleOrders('standdown');return}if(s.result&&page==='save')show('end');else if(!s.result)show(page?'':'menu');return}
  if(e.code==='Space'&&!e.repeat&&!['INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();toggleTime();return}

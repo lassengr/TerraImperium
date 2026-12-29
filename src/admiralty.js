@@ -40,6 +40,7 @@ function seaOrder(f,n){
  f.order=n;s.played=true;commit(f.name+' · '+fleets[n])
 }
 function seaControls(f,i){
+ if(onDuty(f))return dutyLink(f)
  let active=!!fleetStrength(f),repair=refitTask(f)
  return '<div class="fleetTypes">'+fleets.map((name,n)=>button(icon(['shield','coins','offensive'][n],15)+name,()=>seaOrder(f,n),'btn '+(active&&n===f.order?'active':''),name,!active||!!repair)).join('')+'</div>'+
  '<p>'+(repair?'In Überholung · '+(repair.due-s.days)+' Tage verbleiben.':active?['Schützt eine nahe Küste und repariert Schäden in Heimatnähe.','Bringt Handelserträge und versorgt nahe Truppen.','Unterstützt den Angriff deiner Truppen an nahen Küsten.'][f.order]:'Baue ein Schiff oder versetze eines aus einer anderen Flotte.')+'</p>'+
@@ -99,6 +100,7 @@ function jointList(){
 }
 function jointOrders(entry){
  let {i,u,branch,name}=entry
+ if(onDuty(u))return '<div class="seaPanel"><h3>'+name+'</h3>'+note(forceLock(u))+dutyLink(u)+'</div>'
  if(branch===3){
   if(wingId!==u.id){wingId=u.id;airZone='';airRepeat=false;airKind=aircraft[u.type][3][0]}
   if(!airMissions(u).includes(airKind))airKind=aircraft[u.type][3][0]
@@ -117,24 +119,25 @@ function jointOrders(entry){
  button('Schlachtplan',()=>{let plan=assignment(u);if(plan)openEditor(plan);else {unitIndex=i;plannerAction('plan:new')}},'btn full','',!!(u.route||u.fight)&&!assignment(u))+'</div>'
 }
 function collectiveOrders(){
- let land=s.armies.filter(a=>a.men),sea=s.fleets.filter(f=>fleetStrength(f)&&!refitTask(f))
- let flying=s.air.wings.filter(w=>w.order&&(w.order.phase!=='back'||w.order.repeat))
+ let land=s.armies.filter(a=>a.men&&!onDuty(a)),sea=s.fleets.filter(f=>fleetStrength(f)&&!refitTask(f)&&!onDuty(f))
+ let flying=s.air.wings.filter(w=>!onDuty(w)&&w.order&&(w.order.phase!=='back'||w.order.repeat))
  let orders=(group,list,key,names)=>'<div class="fleetTypes">'+names.map((label,j)=>button(label,()=>{
   list.forEach(u=>u[key]=j);s.played=true;commit(group+' · '+label+' für '+list.length+' Verbände.')
  },'btn '+(list.length&&list.every(u=>u[key]===j)?'active':''),'Für alle verfügbaren Verbände übernehmen',!list.length)).join('')+'</div>'
- return '<div class="groupOrders">'+
+ return (s.taskForces.some(g=>g.op)?note('Einheiten im gemeinsamen Einsatz folgen ihrem Kampfverband.'):'')+'<div class="groupOrders">'+
   '<section>'+flex('military','Heer · '+land.length)+'<p>Ändere die Haltung aller Armeen. Laufende Märsche und Schlachtpläne bleiben erhalten.</p>'+orders('Heer',land,'posture',postures.map(v=>v.name))+'</section>'+
   '<section>'+flex('anchor','Marine · '+sea.length)+'<p>Weise allen besetzten Flotten denselben Auftrag zu. Verbände in Überholung bleiben in der Werft.</p>'+orders('Marine',sea,'order',fleets)+'</section>'+
   '<section>'+flex('jet','Luftwaffe · '+flying.length+' mit Auftrag')+'<p>Beende alle Flugaufträge einschließlich automatischer Wiederholungen und Verlegungen.</p>'+
   button(icon('undo',16)+' Alle Staffeln zurückrufen',()=>{flying.forEach(recallWing);commit('Staffeln zurückgerufen.')},'btn full','',!flying.length)+'</section></div>'
 }
 function jointView(){
- const bar='<div class="jointTabs">'+tabs(['Alle Verbände','Heer','Marine','Luftwaffe','Sammelbefehle'],tab,changeTab)+button(icon('news',16)+' Berichte','archive','btn')+'</div>'
+ const bar='<div class="jointTabs">'+tabs(['Alle Verbände','Heer','Marine','Luftwaffe','Sammelbefehle','Kampfverbände'],tab,i=>{if(i===5)forceDesk.reports=false;changeTab(i)})+button(icon('news',16)+' Berichte','archive','btn')+'</div>'
+ if(tab===5)return bar+forceView()
  if(tab===4)return bar+collectiveOrders()
  let rows=jointList(),item=rows.find(r=>r.key===jointKey)||rows[0]
  if(!item)return bar+note('Keine einsatzfähigen Verbände.')+button('Heer aufstellen','army')
  jointKey=item.key
- let list=rows.map(r=>button(icon(['','military','ship','jet'][r.branch],20)+'<span class="grow"><b>'+r.name+'</b><small>'+r.desc+'</small></span><strong>'+r.value+'</strong>',()=>{jointKey=r.key;render()},'jointRow branch'+r.branch+(item===r?' picked':''),r.branch===3?'Bereitschaft':r.branch===2?'Flottenstärke':'Truppen')).join('')
+ let list=rows.map(r=>button(icon(['','military','ship','jet'][r.branch],20)+'<span class="grow"><b>'+r.name+'</b><small>'+(forceOwner(r.key)?forceOwner(r.key).name+' · ':'')+r.desc+'</small></span><strong>'+r.value+'</strong>',()=>{jointKey=r.key;render()},'jointRow branch'+r.branch+(item===r?' picked':''),r.branch===3?'Bereitschaft':r.branch===2?'Flottenstärke':'Truppen')).join('')
  return bar+
  '<div class="jointDesk"><div class="jointRows">'+list+'</div><div>'+jointOrders(item)+'</div></div>'
 }

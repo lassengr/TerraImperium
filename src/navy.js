@@ -24,6 +24,7 @@ function carriesDamage(f,type){
 function shipTransferProblem(from,to,type){
  let a=s.fleets[from],b=s.fleets[to]
  if(![from,to,type].every(Number.isInteger)||!a||!b||from===to||!shipTypes[type])return 'Eine andere Flotte und einen Schiffstyp wählen.'
+ if(onDuty(a)||onDuty(b))return forceLock(a)||forceLock(b)
  if(!a.ships[type])return 'Kein Schiff dieses Typs verfügbar.'
  if(a.route||b.route)return 'Beide Flotten müssen stillliegen.'
  if(refitTask(a)||refitTask(b))return 'Überholung läuft.'
@@ -47,6 +48,7 @@ function transferShip(from,to,type){
 }
 function refitProblem(f){
  if(!f||!fleetStrength(f))return 'Keine Schiffe im Verband.'
+ if(onDuty(f))return forceLock(f)
  if(fleetInBattle(f))return 'Seegefecht im Gange.'
  if(f.route||f.order!==0)return 'Heimatschutz wählen und Fahrt beenden.'
  if(!inRange(f,s.home)&&f.pos!==portAt(centerCell(s.home)))return 'Zum Heimathafen zurückkehren.'

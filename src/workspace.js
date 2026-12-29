@@ -32,7 +32,7 @@ function navigateHistory(forward){
  render()
 }
 function mountWorkspace(){
- if(page)airPick=false
+ if(page){airPick=false;forceDesk.pick=false;forceDesk.watch=0}
  const open=!!page&&!s.result
  document.body.classList.toggle('workspace',open)
  document.body.classList.toggle('wideWorkspace',['industry','arsenal','log','programs'].includes(page))
@@ -80,6 +80,7 @@ const normalizeJump=t=>t.toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\
 function quickItems(search){
  let list=[]
  const add=(glyph,title,detail,cmd,words='')=>list.push({glyph,title,detail,cmd,words})
+ for(let g of s.taskForces)if(search.trim()||g.op)add('joint',g.name,g.op?C[g.op.goal].n+' · '+missionPhase(g.op):'Kampfverband öffnen',()=>openForce(g),'Kampfverband Flotte')
  if(!search.trim()){
   let grounded=s.air.wings.filter(w=>w.order?.phase==='ready'&&s.stock.oil<flightFuel(w,w.order.id))
   if(grounded.length)add('jet','Ölmangel bei der Luftwaffe',grounded.length+' Staffeln warten auf Treibstoff','airforce')
@@ -107,7 +108,7 @@ function quickItems(search){
   if(!['quick','start','end','restart','profile'].includes(key))add(glyph,name,'Bereich öffnen',key)
  }
  for(let [key,names] of Object.entries({
-  fleet:['Alle Verbände','Heer','Seestreitkräfte','Fliegerstaffeln','Sammelbefehle'],navy:['Einsatz','Werft','Umgruppieren'],treasury:['Haushalt','Programme','Verlauf'],airforce:['Staffeln','Flugplätze','Beschaffung'],industry:['Fertigung','Lager & Handel','Ausbau','Bilanz','Standorte'],
+  fleet:['Alle Verbände','Heer','Seestreitkräfte','Fliegerstaffeln','Sammelbefehle','Kampfverbände'],navy:['Einsatz','Werft','Umgruppieren'],treasury:['Haushalt','Programme','Verlauf'],airforce:['Staffeln','Flugplätze','Beschaffung'],industry:['Fertigung','Lager & Handel','Ausbau','Bilanz','Standorte'],
   market:['Börse','Förderung','Lieferländer'],government:['Staatsform','Kabinett','Gesetze','Territorien'],
   diplo:['Gespräche','Verträge','Bündnisse & Kriege'],army:['Streitkräfte','Kriegsführung','Stützpunkte'],
   log:['Berichte','Rangliste','Kriege','Bündnisse','Handel','Reaktionen'],arsenal:armsGroups.map(row=>row[0])

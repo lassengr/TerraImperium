@@ -95,7 +95,7 @@ function airView(){
  }).join('')+button(icon('plus',15)+' Staffel aufstellen',()=>changeTab(2),'btn full')+'</div><div class="airDesk">'+flightPanel(w)+'</div></div>':tab===1?airFields():airProcurement())
 }
 function wingReport(w){
- let o=w.order,kind=o?.kind||airKind
+ let o=w.order,kind=o?.kind||onDuty(w)?.op.orders.find(step=>step.key===forceKey(w))?.role||airKind
  let effect=kind==='supply'?'+'+wingPower(w)+' Nachschub und +2 Moral pro Tag':kind==='patrol'?'+'+wingPower(w)+' Schutz gegen Gegenangriffe':kind==='support'?'+'+wingPower(w)+' Angriff an der Front':kind==='recon'?'15 Tage Aufklärung ab dem letzten Überflug':'Neuer Ausgangspunkt für künftige Einsätze'
  return '<div class="airStrip"><div><small>Flugplatz · '+C[w.base].n+' · Stufe '+s.air.fields[w.base]+'</small><b>'+wingName(w)+'</b><small>'+fmt(airRange(w))+' km Radius &nbsp; / &nbsp; '+w.sorties+(w.sorties===1?' Einsatz':' Einsätze')+'</small></div>'+wingGlyph(w,65)+'</div><p>'+airOrders[kind][2]+' <b>'+effect+'.</b></p>'
 }
@@ -112,6 +112,7 @@ function flightProgress(w){
  return '<div class="flightProgress">'+progress+'</div><small>'+status+'</small>'
 }
 function flightPanel(w){
+ if(onDuty(w))return wingReport(w)+(w.order?flightProgress(w):note('Wartet auf den gemeinsamen Start.'))+dutyLink(w)
  let o=w.order
  if(o){
   return wingReport(w)+'<div class="airRoute">'+flag(o.id)+'<div><b>'+airOrders[o.kind][0]+'</b><small>'+wingStatus(w)+'</small></div></div>'+

@@ -57,15 +57,21 @@ function airProblem(w,kind,id){
  if(flightKm(w,id)>airRange(w))return 'Außer Reichweite.'
  return ''
 }
-function launchWing(w,kind,id,repeat=false){
+function launchWing(w,kind,id,repeat=false,taskId=0,prepaid=false){
+ let group=onDuty(w)
+ if(group&&group.id!==taskId)return forceLock(w)
  if(!s.air.wings.includes(w)||w.order)return 'Staffel ist gebunden.'
  let why=airProblem(w,kind,id)
  if(why)return why
  if(w.readiness<60)return 'Wartung läuft. 60 % Bereitschaft erforderlich.'
  let fuel=flightFuel(w,id)
- if(s.stock.oil<fuel)return 'Zu wenig Erdöl.'
- s.stock.oil-=fuel
- w.order={kind,id,repeat:repeat&&kind!=='move',phase:'out',days:0,leg:airLeg(w,id)}
+ if(!prepaid&&s.stock.oil<fuel)return 'Zu wenig Erdöl.'
+ if(!prepaid)s.stock.oil-=fuel
+ if(group){
+  group.op.sorties++
+  if(!prepaid)group.op.extraOil=(group.op.extraOil||0)+fuel
+ }
+ w.order={kind,id,taskId,repeat:repeat&&kind!=='move',phase:'out',days:0,leg:airLeg(w,id)}
  w.sorties++;s.air.sorties++;s.played=true
  return ''
 }
@@ -109,7 +115,7 @@ function airDay(){
    if(!o)continue
    if(airProblem(w,o.kind,o.id)){w.order=null;continue}
    if(w.readiness>=90&&s.stock.oil>=flightFuel(w,o.id)){
-    w.order=null;launchWing(w,o.kind,o.id,true)
+    w.order=null;launchWing(w,o.kind,o.id,true,o.taskId)
    }
    continue
   }

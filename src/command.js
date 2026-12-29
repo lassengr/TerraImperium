@@ -38,6 +38,8 @@ function strategicRibbon(){
  let tension=button(icon('council',16)+s.heat+' %','un','situation'+(s.heat>=60?' alert':''),'Weltspannung')
  let supply=button(icon('rail',17)+'Nachschub','supply-overlay','situation'+(supplyOverlay?' lit':''),'Verbindungen einblenden · L')
  let battle=button(icon('news',17)+'Berichte','archive','situation','Deine letzten Gefechte')
+ let brief=missionBrief()
+ if(brief&&!commandMode){$('#briefing').innerHTML=brief;return}
  if(airPick){$('#briefing').innerHTML=airPickBar();return}
  $('#briefing').innerHTML=commandMode?supply+battle+threat+tension:agenda+button(stock,'market','inventory','Weltmarkt und Lager')+tension
 }
@@ -93,7 +95,7 @@ function commandHud(){
  let summary='<div class="hqSummary">'+detail('tank','Landstärke',s.force)+detail('ship','Flottenstärke',s.fleets.reduce((n,f)=>n+fleetStrength(f),0))+detail('rail','Versorgungsengpässe',low)+detail('shield','Stützpunkte',bases().length)+'</div>'
  let stop=u&&(u.route||u.fight)?button(icon('close',15)+(u.fight?'Zurückziehen':'Anhalten'),'stop-unit','btn full abort','',u.route?.air):''
  let assigned=u&&!u.navy&&assignment(u)
- let content=u?fieldDetail(u,network)+stop+(assigned?button(planTitle(assigned),'plan:pick:'+assigned.id,'btn full'):''):summary
+ let content=u?onDuty(u)?note(forceLock(u))+dutyLink(u):fieldDetail(u,network)+stop+(assigned?button(planTitle(assigned),'plan:pick:'+assigned.id,'btn full'):''):summary
  let info=u?(u.navy?'Ziel auf See anklicken.':u.fight?'Schicke Verstärkung oder ziehe dich zurück.':'Ziel an Land anklicken. Angriff ab 35 Gold.'):'Wähle links eine Armee oder Flotte. Ziehe ihr Symbol auf der Karte zum Ziel.'
  let sidebar=$('nav'),box=$('#dossier')
  sidebar.innerHTML=formationPanel(network)

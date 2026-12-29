@@ -1,4 +1,4 @@
-# Terra Imperium 3.2 · Windows
+# Terra Imperium 3.3 · Windows
 
 ## Start
 
@@ -22,6 +22,7 @@ Ein Spieltag dauert bei normalem Tempo eine Sekunde. Einnahmen, Forschung und Ei
 | --- | --- |
 | Leertaste | Pause oder weiter |
 | 1 / 2 / 3 / 4 | Tempo 1× / 2× / 4× / 8× |
+| K | Kampfverbände erstellen und Einsätze koordinieren |
 | N | Flotten mit allen Armeen, Seeverbänden und Staffeln |
 | V | Luftwaffe, Flugplätze und Beschaffung |
 | Strg+K | Schnellzugriff und Suche |
@@ -47,6 +48,35 @@ Ein Spieltag dauert bei normalem Tempo eine Sekunde. Einnahmen, Forschung und Ei
 | Esc | Fenster oder Befehlsansicht schließen, sonst Menü öffnen |
 | Diskette | Speichern und laden |
 
+## Gemeinsame Einsätze von Heer, Marine und Luftwaffe
+
+Mit **K** oder **Flotten → Kampfverbände** stellst du einen eigenen Verband auf. Häkchen zeigen die ausgewählten Einheiten. Die farbigen Balken zeigen Nachschub beim Heer, Rumpfzustand bei der Marine und Flugbereitschaft bei Staffeln. Klicke eine Zeile an, um eine Einheit hinzuzufügen oder abzuwählen. Mit **Auswahl leeren** beginnst du mit einer leeren Liste.
+
+Trage einen Namen ein und wähle den Oberbefehl. Klicke auf **Verband aufstellen**. Du kannst einen Verband später bearbeiten, weitere Verbände aufstellen oder eine Gruppe ohne Verlust ihrer Einheiten auflösen. Eine Einheit kann jeweils zu einem Kampfverband gehören. Zwischen Einsätzen sind Einzelbefehle möglich.
+
+| Oberbefehl | Wirkung |
+| --- | --- |
+| Gen. Adler | Die Einheiten brechen zeitversetzt auf und treffen möglichst gleichzeitig ein. |
+| Adm. Falk | Die Marine erreicht die Küste mindestens zwei Tage vor dem geplanten gemeinsamen Eintreffen der übrigen Kräfte. |
+| Gen. Wolf | Die Einheiten rücken sofort mit ihrer eigenen Geschwindigkeit aus. |
+
+### Ziel und Einsatzregeln
+
+1. Wähle das Gebiet über die Liste oder **Karte**. Auf dem Globus klickst du das Land an. **Esc** bricht die Zielwahl ab.
+2. Prüfe Zeitplan, Gold und Erdöl für die ersten Flüge. Eine Einheit ohne passenden Auftrag bleibt in Reserve, etwa die Marine bei einem Binnenziel. Ein blockierter Weg, fehlende Ressourcen oder eine zu geringe Flugreichweite verhindern den gemeinsamen Start. Du kannst die Zusammenstellung über **Bearbeiten** anpassen.
+3. In eigenen Gebieten wählst du eine Sicherung für 7 Tage, 30 Tage oder dauerhaft. Die Frist läuft ab der geplanten Ankunft. Für einen Angriff brauchst du mindestens eine Armee und einen bestehenden Krieg. Für Überseetransporte gelten die üblichen Technologie- und Kostenregeln.
+4. Bei einem Angriff kannst du den automatischen Rückzug einschalten. Sobald eine beteiligte Armee die gewählte Moralgrenze von 20 oder 40 Prozent erreicht oder unterschreitet, endet der gemeinsame Einsatz. Die Einstellung **Aus** überlässt den Rückzug den normalen Gefechtsregeln.
+5. Mit **Flüge nach Wartung wiederholen** starten Staffeln erneut, wenn ihre Bereitschaft und das Erdöl reichen. Weitere Flüge kosten jeweils wieder Erdöl. Transportflugzeuge warten bei einem Angriff auf eine aktive Front.
+6. **Gebiet sichern** oder **Angriff starten** setzt den Befehl für die ganze Gruppe um. Das Spiel erklärt dabei keinem Land den Krieg.
+
+### Laufenden Einsatz führen
+
+Unter **Lage** springst du direkt zum Ziel auf dem Globus. Die Anzeige rechts öffnet den laufenden Auftrag. Auch der Schnellzugriff über **Strg+K** findet Verbände nach Namen. Mehrere Gruppen können unabhängig voneinander im Einsatz sein.
+
+Ein **Nachschubkonvoi** verbraucht ein Fahrzeug aus der Industrie und liefert jeder Armee im Verband zehn Tage lang täglich sechs zusätzliche Nachschubpunkte. Ein zweiter Konvoi kann nach Ablauf des ersten starten.
+
+Während des gemeinsamen Auftrags sind die beteiligten Einheiten für Einzelbefehle und Schlachtpläne gesperrt. **Einsatz beenden** stoppt ihre Bewegung, zieht kämpfende Armeen zurück und ruft die Staffeln heim. Reserviertes Gold und Flugöl für noch nicht gestartete Bewegungen werden erstattet. Verbrauchte Fahrzeuge bleiben verbraucht. Nach einem Sieg bleibt die Flotte zum Schutz an der Küste. Die letzten 24 Einsätze mit Verlusten, Flügen, Konvois und Kosten stehen unter **Einsätze**.
+
 ## Flotten und Sammelbefehle
 
 Öffne **Flotten** mit **N**. Unter **Alle Verbände** stehen deine Armeen, Flotten und Staffeln zusammen. Die Zahl rechts zeigt die Truppenstärke, die Flottenstärke oder die Flugbereitschaft in Prozent. Klicke einen Verband an, um ihm rechts einen Auftrag zu erteilen. Mit den Reitern **Heer**, **Marine** und **Luftwaffe** schränkst du die Liste ein.
@@ -54,7 +84,7 @@ Ein Spieltag dauert bei normalem Tempo eine Sekunde. Einnahmen, Forschung und Ei
 - **Heer** zeigt Moral, Stellung und Nachschub. Ändere die Haltung, richte eine Luftbrücke ein oder öffne den Schlachtplan.
 - **Marine** zeigt Schiffe und Rumpfzustand. Wähle Heimatschutz, Handelsgeleit oder Einsatzgruppe. Über **Auf dem Globus befehligen** kannst du einen Kurs setzen.
 - **Luftwaffe** zeigt Bereitschaft, Reichweite und mögliche Aufträge der Staffel. Wähle das Ziel in der Liste oder auf der Karte. **Esc** bricht die Zielwahl ab.
-- **Sammelbefehle** ändern die Haltung aller Armeen oder den Auftrag aller besetzten Flotten außerhalb der Werft. Marschrouten und Schlachtpläne bleiben dabei erhalten. Der Rückruf aller Staffeln beendet auch automatische Wiederholungen und Verlegungen.
+- **Sammelbefehle** lassen Einheiten im gemeinsamen Einsatz aus. Sie ändern die Haltung der übrigen Armeen oder den Auftrag aller besetzten Flotten außerhalb der Werft. Marschrouten und Schlachtpläne bleiben dabei erhalten. Der Rückruf aller Staffeln beendet auch automatische Wiederholungen und Verlegungen.
 
 ### Marine und Werft
 
