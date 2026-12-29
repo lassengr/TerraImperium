@@ -23,7 +23,7 @@ function operationOrder(k){
  }else if(k==='combine'){
   if(combineArmy(a)){unitIndex=s.armies.indexOf(a);commit('Verbände zusammengeführt.')}
  }else if(k==='recenter'){chooseUnit(unitIndex)}
- else if(k==='unit-yard'){fleetNo=s.fleets.indexOf(a);show('fleet')}
+ else if(k==='unit-yard'){fleetNo=s.fleets.indexOf(a);show('navy',1)}
  else if(k==='base-here'){
   selected=regionAt(a.pos);show('army');changeTab(2)
  }else return false
@@ -38,6 +38,7 @@ function strategicRibbon(){
  let tension=button(icon('council',16)+s.heat+' %','un','situation'+(s.heat>=60?' alert':''),'Weltspannung')
  let supply=button(icon('rail',17)+'Nachschub','supply-overlay','situation'+(supplyOverlay?' lit':''),'Verbindungen einblenden · L')
  let battle=button(icon('news',17)+'Berichte','archive','situation','Deine letzten Gefechte')
+ if(airPick){$('#briefing').innerHTML=airPickBar();return}
  $('#briefing').innerHTML=commandMode?supply+battle+threat+tension:agenda+button(stock,'market','inventory','Weltmarkt und Lager')+tension
 }
 function miniature(k,pct,tag,col=levelColor(pct)){
@@ -62,7 +63,7 @@ function battleCard(f){
  let progress=Math.floor(f.progress)
  return button('<div class="between"><span class="flex">'+flag(f.goal)+'<b>'+C[f.goal].n+'</b></span><strong>'+progress+' %</strong></div>'+
  '<div class="duel"><i style="width:'+Math.floor(100*friendly/total)+'%"></i></div><div class="between"><small>'+(defense?'Abwehr':'Angriff')+' '+friendly+'</small><small class="bad">Gegner '+enemy+'</small></div>'+
- (defense?'':'<div class="combatFoot">Tag '+f.days+' · Verluste '+f.loss+' / '+f.kills+(f.reserves?' · Reserve +'+f.reserves:'')+'</div>')+meter(progress),'front-'+f.goal,'combatCard'+(defense?' enemy':''),'Front anzeigen')
+ (f.air?'<small class="good">Luftwaffe +'+f.air+'</small>':'')+(defense?'':'<div class="combatFoot">Tag '+f.days+' · Verluste '+f.loss+' / '+f.kills+(f.reserves?' · Reserve +'+f.reserves:'')+'</div>')+meter(progress),'front-'+f.goal,'combatCard'+(defense?' enemy':''),'Front anzeigen')
 }
 function fieldDetail(u,network){
  if(u.navy){

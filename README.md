@@ -1,12 +1,28 @@
-# Terra Imperium 3.1
+# Terra Imperium 3.2
 
 Ein deutschsprachiges Echtzeit-Strategiespiel für Windows x64. Wähle dein Startland, entwickle dein Reich und bewege Armeen und Flotten über einen drehbaren Globus mit 197 Gebieten. Die Kampagne läuft offline.
 
 ## Spielen
 
-Lade das [Windows-Paket](downloads/Terra-Imperium-3.1-Windows-x64.zip) herunter, entpacke es vollständig und starte **Terra Imperium.exe**. Du brauchst die Microsoft Edge WebView2 Runtime. Mit **B** öffnest du die Verbände. Ziehe einen Verband auf sein Ziel oder klicke erst seine Markierung und dann das Ziel an. Die Leertaste pausiert die Simulation. Unter **Weltlage** stehen Angebote und Berichte. Die [Spielanleitung](Liesmich.md) enthält Steuerung, Regeln und Quellen.
+Lade das [Windows-Paket](downloads/Terra-Imperium-3.2-Windows-x64.zip) herunter, entpacke es vollständig und starte **Terra Imperium.exe**. Du brauchst die Microsoft Edge WebView2 Runtime. Mit **N** öffnest du die gemeinsame Flottenansicht, mit **B** gibst du Bewegungsbefehle auf dem Globus. Ziehe einen Verband auf sein Ziel oder klicke erst seine Markierung und dann das Ziel an. Die Leertaste pausiert die Simulation. Unter **Weltlage** stehen Angebote und Berichte. Die [Spielanleitung](Liesmich.md) enthält Steuerung, Regeln und Quellen.
 
 ![Weltkarte und Strategiezentrale](docs/weltkarte.png)
+
+## Alle Verbände unter Flotten
+
+**N** öffnet die gemeinsame Liste von Heer, Marine und Luftwaffe. Wähle eine Armee, um ihre Haltung zu ändern, schicke eine Flotte zum Handelsgeleit oder starte eine Staffel. Unter **Sammelbefehle** kannst du allen Armeen dieselbe Haltung zuweisen, den Auftrag aller verfügbaren Flotten wechseln oder alle Staffeln zurückrufen.
+
+![Armeen, Schiffe und Staffeln unter Flotten](docs/flotten.png)
+
+Die **Marine** hat eine eigene Werft zum Schiffbau und zur Überholung. Unter **Umgruppieren** wechselst du einzelne Schiffe zwischen Flotten. **V** öffnet die Luftwaffe. Wähle eine Staffel und einen Auftrag. Mit **Auf Karte wählen** prüfst du die Reichweite auf dem Globus. Erst **Starten** erteilt den Flugauftrag.
+
+![Luftwaffe mit Heimatstaffel und Transportstaffel](docs/luftwaffe.png)
+
+## Fenster, Forschung und Finanzen
+
+- Ein Klick in die Seitenleiste oder Kopfzeile wechselt das offene Fenster. Mit **Alt+←** und **Alt+→** blätterst du zurück und vor. **Strg+K** findet unter anderem Länder, Produkte und Technologien.
+- Unter **Forschung** kannst du eine Technologie als Ziel setzen. Der Forschungsplan startet fehlende Vorstufen, sobald genügend Punkte und ein Projektplatz frei sind.
+- Die **Staatskasse** zeigt Monatsabschlüsse, Förderprogramme und die Kosten einer Staatsanleihe.
 
 ## Industrie und Handel
 
@@ -42,18 +58,23 @@ Das Repository enthält alle vorbereiteten Karten, Ortsdaten und Grafiken. Mit N
 ```sh
 node build.cjs
 node industry-test.cjs
+node air-test.cjs
+node navy-test.cjs
+node treasury-test.cjs
 node front-test.cjs
 node plans-simulation.cjs
 node simulation.cjs
 ```
 
+- `src/admiralty.js` enthält die gemeinsame Befehlsansicht und die Marine. `src/navy.js` prüft Schiffsübergaben und Überholungen. `src/air.js` simuliert Staffeln, `src/airview.js` zeigt sie auf dem Globus und in der Luftwaffe.
+- `src/workspace.js` steuert den Fensterwechsel, die Suche und die Forschungsansicht. `src/treasury.js` verwaltet Haushalt, Programme und Anleihen.
 - `src/industry.js` berechnet Fertigung, Strom, Standorte und Warenhandel. `src/workshop.js` und `src/industry.css` gestalten die Industriezentrale.
 - `src/navigation.js` berechnet Routen und Frontgeometrie auf dem Raster aus `data/routes.js`. Mit `node terrain.cjs` lässt es sich bei geänderten Grenzen neu erstellen.
 - `src/plans.js` koordiniert Armeen und Marschziele, `src/planner.js` verbindet die Zeichnungen mit dem Globus. `src/interface.js` und `src/interface.css` gestalten die Strategiezentrale.
 - `src/operations.js` verwaltet Verbände, Gefechte und Rückzug. `src/tactical.js` zeichnet die Fronten und verarbeitet Befehle auf dem Globus.
 - `src/logistics.js` berechnet die Versorgung, `src/programs.js` verwaltet Staatsziele und `src/command.js` enthält die Befehlsansicht.
 - `src/time.js` steuert die Echtzeitsimulation. `src/world.js` enthält die KI für andere Reiche. Die Dateien in `src` werden von `build.cjs` in definierter Reihenfolge eingebunden.
-- `node industry-ui-test.cjs`, `node test.cjs`, `node campaign-test.cjs`, `node command-test.cjs`, `node planner-test.cjs` und `node orders-test.cjs` sind optionale Oberflächentests mit Playwright und Edge unter Windows.
+- `node workspace-test.cjs`, `node industry-ui-test.cjs`, `node test.cjs`, `node campaign-test.cjs`, `node command-test.cjs`, `node planner-test.cjs` und `node orders-test.cjs` sind optionale Oberflächentests mit Playwright und Edge unter Windows.
 
 ## Windows-App bauen
 

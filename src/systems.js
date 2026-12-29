@@ -76,5 +76,5 @@ function economy(y){
  y.mood+=[1,-1,0,0][s.gov]+(s.law==1?3:0)+Number(has('housing'))+(has('utopia')?3:0)
  y.science=Math.round(y.science*(s.gov==2?1.3:1))+(has('orbit')?25:0)+(has('schools')?20:0)+(s.law==2?20:0)
  y.influence+=(has('media')?8:0)-(s.gov==2?3:0)
- return y
+ return budgetYields(y)
 }

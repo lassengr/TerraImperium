@@ -136,7 +136,7 @@ function millDeliver(id){
  log('market','Lieferung an '+C[id].n+' · +'+o.value+' Einnahmen')
  return true
 }
-const millProjects={build:'blocks',district:'blocks',base:'blocks',mine:'blocks',weapon:'tools',ship:'steel'}
+const millProjects={build:'blocks',airfield:'blocks',airlift:'tools',district:'blocks',base:'blocks',mine:'blocks',weapon:'tools',ship:'steel'}
 function expedite(t){
  let k=millProjects[t.kind]
  if(!k||!s.tasks.includes(t)||t.due<=s.days+1||s.factory.stock[k]<2)return false

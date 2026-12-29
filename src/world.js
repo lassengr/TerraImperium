@@ -11,7 +11,7 @@ const relations=()=>Object.values(s.world.links)
 const ties=(id,field)=>relations().filter(e=>e[field]&&(e.a===id||e.b===id)).map(e=>e.a===id?e.b:e.a)
 const commonBorder=(a,b)=>byDistance[a].slice(0,10).includes(b)||byDistance[b].slice(0,10).includes(a)
 function initWorld(g){
- initTime(g);initForces(g);initCommand(g);initIndustry(g)
+ initTime(g);initForces(g);initCommand(g);initIndustry(g);initAir(g);initTreasury(g)
  if(g.world)return g
  g.arms={}
  g.world={links:{},offers:[],history:[],alarm:[],since:g.turn,conquests:0,volume:0}
@@ -44,6 +44,7 @@ function release(i,owner){
   s.world.offers=s.world.offers.filter(o=>o.id!==i)
   if(s.request?.id===i)s.request=null
  }
+ if(w.owned&&owner!==s.home)loseField(i)
  Object.assign(w,{owner,owned:owner===s.home,base:0,trade:false,ally:false,war:false,red:0,spy:0,pressure:0,alert:0})
  for(let e of relations())if(e.war?.goal===i)e.war.goal=borderlands(e.war.from,e.war.to)[0]
 }

@@ -102,7 +102,7 @@ function checkEnd(){
  else if(s.mood<=0)s.result='Regierungssturz'
 }
 function monthTick(){
- let y=yields();worldTick();industrialMonth();s.turn++
+ let y=yields();worldTick();industrialMonth();treasuryMonth();s.turn++
  gain({mood:y.mood,heat:(wars().length?1:-4)-(has('culture')?3:0)})
  for(let k in s.timers)s.timers[k]=Math.max(0,s.timers[k]-1)
  foreignPolicy()

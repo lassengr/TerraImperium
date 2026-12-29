@@ -1,0 +1,59 @@
+/* Air command */
+.airHero{position:relative;display:flex;align-items:center;gap:1.04rem;min-height:clamp(74px,11vh,120px);padding:0 1.48rem;background:#0b1c2b;border-bottom:1px solid #6f96a457;overflow:hidden}
+.airHero>.airSky,.airHero>.airJet{position:absolute;height:100%;top:0;pointer-events:none}
+.airSky{width:100%;left:0}
+.airJet{width:46%;right:5.7%}
+.airHero>div{position:relative}
+.airHero .moduleGlyph{height:3.34rem;width:3.34rem;border:1px solid #b099cd87;background:#292948cc;color:#d0baff}
+.airHero .moduleGlyph svg{transform:rotate(38deg)}
+#dialog .airHero .caps{color:#d5c9ff;letter-spacing:.11em}
+.airStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#102334;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.airStats>div{display:flex;align-items:center;gap:.56rem;padding:.8rem .95rem;color:#bacfdf;font-size:.87rem}
+.airStats>div+div{border-left:1px solid var(--line)}
+.airStats svg,.airDesk .airTerms svg{color:#cdb4ff}
+.airStats b{margin-left:auto;color:#f0f7ff;font:600 1rem var(--mono)}
+.airDeck{display:grid;grid-template-columns:minmax(0, .86fr) minmax(0,1.3fr);gap:1rem;align-items:start}
+.wingRow{width:100%;display:flex;align-items:center;justify-content:start;padding:.8rem .86rem;gap:.82rem;background:#122536;border:1px solid var(--line);margin-bottom:.49rem;border-radius:6px}
+.wingRow>span{flex:1}
+.wingRow svg{color:#cab9fc;transform:rotate(35deg)}
+.wingRow b{font-size:.96rem}
+.wingRow small{padding-top:.18rem}
+.wingRow strong{color:var(--teal);font:.87rem var(--mono)}
+.wingRow.flying svg{color:#7ef4dc}
+.wingRow:hover,.wingRow.selected{background:#203349;border-color:#9388c0}
+.wingRow.selected{box-shadow:inset 3px 0 #c6adff}
+.airDesk{padding:1.04rem 1.16rem;background:#102131;border:1px solid var(--line);border-radius:8px}
+.airStrip{position:relative;display:flex;align-items:center;justify-content:space-between;overflow:hidden;padding:.88rem 1.2rem;border-bottom:1px solid #6f96a457;background:repeating-radial-gradient(circle at 86% 50%,transparent 0 15px,#baaaff23 16px,transparent 17px),linear-gradient(105deg,#132739 35%,#2b3259);margin:-1.04rem -1.16rem 1rem}
+.airStrip>svg{transform:rotate(51deg);color:#cabdff;fill:#9d89ff2e;stroke-width:1;margin-right:.65rem}
+.airStrip b{font-size:1.16rem;line-height:1.72}
+.airStrip small{color:#b4cde0}
+.airDesk p{color:#bbcedc;font-size:.92rem;line-height:1.42}
+.airDesk p b{color:#f1d29e}
+.airTypes,.airActions,.airRoute,.airTerms,.pickWing{display:flex;align-items:center;gap:.53rem}
+.airTypes{flex-wrap:wrap}
+.content .airTypes .btn,.content .airDesk .btn{font-size:.88rem;padding:.54rem .63rem}
+.airRoute{padding:.75rem 0}
+.airRoute select{flex:1;min-width:0}
+.airRoute .flag{height:1.75rem;width:2.55rem}
+.airTerms{justify-content:space-between;padding:0 0 .76rem;color:#bed3e5;font-size:.88rem}
+.airTerms .flex{gap:.42rem}
+.airActions{margin-top:.65rem}
+.airActions button{flex:1}
+.airHint{padding-top:.8rem}
+#briefing .pickWing{background:#112236;border:1px solid #9682be;border-radius:8px;gap:.87rem;color:#f7ecff;padding:.55rem .77rem}
+#briefing .pickWing>svg{color:#c0afff;transform:rotate(35deg)}
+#briefing .pickWing .active{color:#132833;background:#6be0d1}
+#briefing .pickWing small{color:#abd2e3}
+#briefing .pickWing .square{padding:0 .4rem;min-width:2rem}
+@media(max-width:1130px){
+ .airStats>div{padding:.67rem}
+ .airDeck{gap:.62rem}
+ .airStats>div{gap:.45rem}
+}
+@media(max-height:790px){
+ .airStrip{padding:.63rem 1rem;margin-bottom:.6rem}
+ .airStrip>svg{width:44px;height:44px}
+ .airStats>div{padding:.55rem .73rem}
+ .airDesk p{margin-bottom:.55rem}
+ .content .airTypes .btn,.content .airDesk .btn{padding:.44rem .6rem}
+}

@@ -12,7 +12,7 @@ function examine(i){
 }
 const profileLink=i=>button(flag(i)+C[i].n,()=>examine(i),'countryLink')
 function profileView(){
- const i=target,w=s.w[i],lands=territoryOf(i),known=w.spy||has('scan'),stock=kit(i)
+ const i=target,w=s.w[i],lands=territoryOf(i),known=w.spy||has('scan')||airIntel(i),stock=kit(i)
  const namesOf=k=>ties(i,k).map(profileLink).join('')||'<small>Keine</small>'
  return '<div class="row">'+flag(i)+'<div class="grow"><b>'+C[i].n+' · '+styles[w.style]+'</b><small>'+C[i].cap+' · '+lands.length+' Gebiete · '+w.rel+' Vertrauen</small></div>'+button('Diplomatie','diplo')+button('Auf Karte','pick-'+i)+'</div>'+
  incomingOffer(i)+ribbon('Industrie '+w.industry.toLocaleString('de-DE'),'Forschung '+w.research,'Handelsertrag +'+w.turnover,'Importe '+w.imports,'Exporte '+w.exports)+

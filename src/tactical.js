@@ -98,6 +98,11 @@ function orderName(u){
  return 'Bereit · '+regionAt(u.pos)
 }
 function tacticalHud(){
+ if(page){
+  $('#missions').hidden=false;$('#dossier').classList.remove('command')
+  document.body.classList.remove('commanding','planning')
+  return
+ }
  $('#tools .panel').insertAdjacentHTML('beforeend',button(icon('military',20),commandMode?'standdown':'command','square battleToggle'+(commandMode?' active':''),'Verbände befehligen · B'))
  $('#missions').hidden=commandMode
  $('#dossier').classList.toggle('command',commandMode)
@@ -162,7 +167,7 @@ function drawRoute(u,col){
 }
 function drawForces(){
  ink.setTransform(ratio,0,0,ratio,0,0);ink.clearRect(0,0,W,H)
- unitBoxes=[];counterRects=[]
+ unitBoxes=[];counterRects=[];airMarkers=[]
  if(!s||layer===4&&!commandMode)return
  drawLogistics();drawPlans()
  let units=formations(),placed=counterRects
@@ -209,6 +214,7 @@ function drawForces(){
   if(t?.hp>0)marker(t.pos,String(t.hp),'#ff8777',true,-1,t.battle)
   if(f)marker(linePosition(f,centerCell(id)),id+' '+s.w[id].force,'#ff8673',false,-1,f.progress>0)
  }
+ drawAirTraffic()
  if(drag?.plan)drawRoute({pos:drag.plan.path[0],route:drag.plan},drag.plan.enemy?'#ff785f':'#80ecc9')
  else if(drag?.end){
   ink.beginPath();ink.moveTo(drag.x,drag.y);ink.lineTo(...drag.end);ink.strokeStyle='#ffdc78';ink.setLineDash([5,4]);ink.stroke();ink.setLineDash([])

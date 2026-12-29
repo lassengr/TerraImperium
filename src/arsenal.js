@@ -49,9 +49,11 @@ function kit(id,enemy=null){
 function issue(id,code){
  let units=equipment(id)
  units[code]=(units[code]||0)+1
+ if(id===s.home&&weaponList[code].group===3)addWing(s,+code)
 }
 function retire(id,code){
  let units=equipment(id)
+ if(id===s.home&&weaponList[code].group===3)retireWing(code)
  if(--units[code]<=0)delete units[code]
 }
 function armLoss(id){
@@ -101,5 +103,5 @@ function arsenalView(){
  '<div class="armDesc"><b>'+group[0]+'</b> · +35 % gegen '+group[3]+'<small>'+
  (tab===11?'Senkt das Angriffsrisiko. Ab 15 Abschreckung je Kauf +10 Spannung.':tab===6?'Ab 5 Abschreckung je Kauf +4 Spannung.':'Nach Fertigstellung automatisch im Dienst.')+'</small></div>')+
  '<div class="armGrid">'+items.map(i=>armCard(i,inv)).join('')+'</div>'+(items.length?'':note('Keine Waffensysteme im Dienst. Wähle eine Kategorie.'))+'</div></div>'+
- '<div class="tabs">'+button('Zum Weltmarkt','market')+button('Flotten','fleet')+button('Forschung','tech')+'</div>'
+ '<div class="tabs">'+button('Zum Weltmarkt','market')+button('Flotten','fleet')+button('Luftwaffe','airforce')+button('Forschung','tech')+'</div>'
 }

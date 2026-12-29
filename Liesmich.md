@@ -1,4 +1,4 @@
-# Terra Imperium 3.1 · Windows
+# Terra Imperium 3.2 · Windows
 
 ## Start
 
@@ -8,7 +8,7 @@ Die App speichert automatisch und bietet drei manuelle Spielstände über das Di
 
 ## Echtzeit
 
-Ein Spieltag dauert bei normalem Tempo eine Sekunde. Einnahmen, Forschung und Einfluss fließen tagweise. Rohstofflieferungen, Marktpreise, Stimmung und laufende Effekte werden am Monatswechsel abgerechnet. Die Zeit läuft auch in den Ministerien weiter. Spielmenü, Ländersuche, Startlandwahl, Hilfe, Speicherverwaltung und Minimieren halten die Zeit an.
+Ein Spieltag dauert bei normalem Tempo eine Sekunde. Einnahmen, Forschung und Einfluss fließen tagweise. Rohstofflieferungen, Marktpreise, Stimmung und laufende Effekte werden am Monatswechsel abgerechnet. Die Zeit läuft auch in den Ministerien weiter. Spielmenü, Schnellzugriff, Ländersuche, Startlandwahl, Hilfe, Speicherverwaltung und Minimieren halten die Zeit an.
 
 1. Deutschland ist vorausgewählt. Über **Startland wechseln** wählst du Land und Schwierigkeitsgrad vor dem ersten Auftrag.
 2. Plane einen Industriepark und erforsche die Vorfertigung. In **Projekte** siehst du die verbleibenden Tage. Vier Plätze sind anfangs frei. Weitere erhältst du durch Expansion und digitale Verwaltung. Die Kosten fallen bei Auftragserteilung an.
@@ -22,6 +22,10 @@ Ein Spieltag dauert bei normalem Tempo eine Sekunde. Einnahmen, Forschung und Ei
 | --- | --- |
 | Leertaste | Pause oder weiter |
 | 1 / 2 / 3 / 4 | Tempo 1× / 2× / 4× / 8× |
+| N | Flotten mit allen Armeen, Seeverbänden und Staffeln |
+| V | Luftwaffe, Flugplätze und Beschaffung |
+| Strg+K | Schnellzugriff und Suche |
+| Alt+← / Alt+→ | Vorheriges oder nächstes Fenster |
 | I | Industriezentrale und Standorte |
 | P | Parallele Projekte, Beschleunigung und Abbruch |
 | W | Weltlage, Posteingang, Rangliste, Kriege, Bündnisse, Handel und Reaktionen |
@@ -42,6 +46,33 @@ Ein Spieltag dauert bei normalem Tempo eine Sekunde. Einnahmen, Forschung und Ei
 | M / F / H | Missionen, Forschung, Hilfe |
 | Esc | Fenster oder Befehlsansicht schließen, sonst Menü öffnen |
 | Diskette | Speichern und laden |
+
+## Flotten und Sammelbefehle
+
+Öffne **Flotten** mit **N**. Unter **Alle Verbände** stehen deine Armeen, Flotten und Staffeln zusammen. Die Zahl rechts zeigt die Truppenstärke, die Flottenstärke oder die Flugbereitschaft in Prozent. Klicke einen Verband an, um ihm rechts einen Auftrag zu erteilen. Mit den Reitern **Heer**, **Marine** und **Luftwaffe** schränkst du die Liste ein.
+
+- **Heer** zeigt Moral, Stellung und Nachschub. Ändere die Haltung, richte eine Luftbrücke ein oder öffne den Schlachtplan.
+- **Marine** zeigt Schiffe und Rumpfzustand. Wähle Heimatschutz, Handelsgeleit oder Einsatzgruppe. Über **Auf dem Globus befehligen** kannst du einen Kurs setzen.
+- **Luftwaffe** zeigt Bereitschaft, Reichweite und mögliche Aufträge der Staffel. Wähle das Ziel in der Liste oder auf der Karte. **Esc** bricht die Zielwahl ab.
+- **Sammelbefehle** ändern die Haltung aller Armeen oder den Auftrag aller besetzten Flotten außerhalb der Werft. Marschrouten und Schlachtpläne bleiben dabei erhalten. Der Rückruf aller Staffeln beendet auch automatische Wiederholungen und Verlegungen.
+
+### Marine und Werft
+
+Öffne **Marine** über die linke Leiste und wähle oben eine Flotte. In der **Werft** gibst du Schiffe für diese Flotte in Auftrag. Für eine Überholung muss die Flotte in Heimatnähe im Heimatschutz stillliegen und außerhalb eines Gefechts sein.
+
+Unter **Umgruppieren** ist die oben gewählte Flotte der Absender. Eine leere Zielflotte übernimmt die Position des abgegebenen Schiffs. Zwei besetzte Flotten dürfen höchstens 220 km Seeweg voneinander entfernt sein. Während einer Fahrt, einer Überholung oder eines Gefechts ist keine Übergabe möglich.
+
+### Luftwaffe
+
+Du beginnst mit einem Flugplatz und einer Heimatstaffel. Auch vorhandene Flugzeuge aus älteren Spielständen werden als Staffeln übernommen. Unter **Luftwaffe → Beschaffung** kannst du weitere Staffeln aufstellen. Baue Flugplätze aus und verlege Staffeln, um entfernte Gebiete zu erreichen.
+
+Je nach Flugzeugtyp kannst du eigene Gebiete schützen, im Krieg die Front unterstützen, Gegner aufklären oder Truppen versorgen. Violette Symbole zeigen die Flugplätze und Einsätze. Die Zielwahl zeigt Reichweite, Anflugzeit und Ölbedarf. Erst der Start verbraucht Erdöl. Bei aktivierter Wiederholung wartet die Staffel nach der Rückkehr auf genügend Bereitschaft und Treibstoff.
+
+## Fenster, Forschung und Staatskasse
+
+Klicke in der linken Leiste, der Kopfzeile oder über dem offenen Fenster direkt auf dein nächstes Ziel. **Strg+K** öffnet die Suche. Gib zum Beispiel „Kernfusion“ ein und drücke die Eingabetaste. Mit **Plan** setzt du ein Forschungsziel. Ab dem nächsten Spieltag starten die fehlenden Vorstufen automatisch, wenn genug Forschungspunkte und ein Projektplatz frei sind. Das Entfernen des Ziels lässt laufende Projekte bestehen.
+
+Ein Klick auf **Staatskasse** öffnet den Haushalt. Forschungsstipendien und Auslandsvertretungen kosten laufend Gold und erhöhen Forschung oder Einfluss. Eine Staatsanleihe bringt sofort 360 Gold. Ab dem Folgemonat zahlst du zehn Monatsraten zu je 42 Gold. Der Verlauf zeigt laufende Einnahmen und Ausgaben sowie Sonderbuchungen.
 
 ## Industriezentrale
 

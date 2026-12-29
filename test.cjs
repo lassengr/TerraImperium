@@ -29,7 +29,7 @@ await p.mouse.down();await p.mouse.move(510,410,{steps:5});await p.mouse.up()
 assert(await p.evaluate(()=>zoom>4&&lon>C.DEU.x+1))
 await p.evaluate(()=>{resetUI();toggleTime()})
 if(process.argv.includes('quick'))return
-for(let k of ['government','society','economy','infra','market','tech','diplo','army','fleet','spy','un','missions','log','countries','start','menu','save','help','layers']){
+for(let k of ['government','society','economy','infra','market','tech','diplo','army','fleet','navy','airforce','treasury','spy','un','missions','log','countries','start','menu','save','help','layers']){
  await p.evaluate(k=>go(k),k)
  let tabs=await p.locator('.content .tabs').first().count()
  if(tabs&&['government','market','tech','diplo','army'].includes(k)){
@@ -79,7 +79,7 @@ let result=await p.evaluate(()=>{
  let q=s.request;s.stock[q.k]=10;show('missions');click('Auftrag erfüllen');check(!s.request&&s.w[q.id].trade,'Contract')
  s.influence=100;s.w.SAU.rel=100;target='SAU';show('diplo');click('Verträge aushandeln');click('Vereinen');check(own().length===2&&production('oil')>=7,'Federation')
  start('DEU');selectCountry('LUX',false);show('army');click('Kriegsführung');click('Erklären');check(s.w.LUX.war,'War');click('Vorrücken');for(let j=0;j<35&&!s.w.LUX.owned;j++)dayTick();check(s.w.LUX.owned&&s.tally.win===1,'Invasion')
- show('fleet');click('Bauen');for(let j=0;j<10;j++)dayTick();render();click('Einsatzgruppe');check(fuel()===1&&fleetBonus(2)===24,'Fleet')
+ show('navy',1);click('Bauen');for(let j=0;j<10;j++)dayTick();changeTab(0);click('Einsatzgruppe');check(fuel()===1&&fleetBonus(2)===24,'Fleet')
  start('FRA');show('market');let money=s.gold;click('Kaufen');check(s.stock.oil===20&&s.gold<money,'Purchase');click('Verkaufen');check(s.stock.oil===15,'Sale')
  s.tech.push('signals');show('spy');click('Einsetzen');check(s.tally.spies===1,'Spy')
  show('un');click('Abstimmen');check(s.council===3,'UN')

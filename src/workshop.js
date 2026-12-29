@@ -30,8 +30,9 @@ const millSky=(()=>{
  '<path fill="url(#fade)" d="M0 0h1100v104H0z"/></svg>'
 })()
 function openIndustry(i,k){
+ visit('industry',i)
  if(k)millFocus=k
- page='industry';changeTab(i)
+ render()
 }
 function millHeader(){
  return '<div class="millHero">'+millSky+'<div class="stamp">'+icon('factory',29)+'</div><div><div class="caps">'+C[s.home].n+' &nbsp; / &nbsp; '+date(s.turn)+'</div><h1>Industriezentrale</h1></div>'+button(icon('close'),'close','square close','Schließen')+'</div>'+

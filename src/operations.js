@@ -139,7 +139,8 @@ function fightFront(f){
  }
  enemyReserve(f)
  let share=units.reduce((n,a)=>n+a.men*unitFactor(a,true),0)/Math.max(1,s.force)
- f.power=Math.round(attack(enemy,goal)*share)
+ f.air=airSupport(goal,'support')
+ f.power=Math.round(attack(enemy,goal)*share)+f.air
  f.guard=defense(enemy)
  let ratio=f.power/Math.max(1,f.guard),w=s.w[enemy]
  f.days++
@@ -173,6 +174,7 @@ function counterAdvance(id){
  let f=s.defenses[id],local=s.armies.filter(a=>!a.fight&&!a.route?.air&&regionAt(a.pos)===goal)
  let share=local.reduce((n,a)=>n+a.men*unitFactor(a,false)*sectorBonus(a,f),0)/Math.max(1,s.force)
  f.guard=Math.round((power()+kit(s.home,id).def)*(.28+.72*share)+(enacted('bastion')?20:8)*s.w[goal].base+fleetSupport(goal,0)*(enacted('bastion')?1.1:1))
+ f.air=airSupport(goal,'patrol');f.guard+=f.air
  f.power=Math.round(incoming(id)*(Object.values(s.fronts).some(t=>t.enemy===id)?.25:1))
  f.progress=clamp(f.progress+clamp((f.power/Math.max(1,f.guard)-1.04)*6,-4,4))
  if(f.progress&&s.days%6===0){
@@ -218,14 +220,14 @@ function navalBattle(id){
  }
 }
 function advanceForces(){
- syncArmies();planDay();supplyDay(supplyGraph())
+ syncArmies();planDay();supplyDay(supplyGraph());airDay()
  for(let u of formations()){
   if(!strengthOf(u)){if(u.route||u.fight)retreat(u);continue}
   if(u.route)movement(u)
   else if(!u.navy&&!u.fight){
    if(!friendly(u.pos))retreat(u)
    u.morale=clamp(u.morale+(u.supply>45?3:u.supply>0?1:0))
-  }else if(u.navy&&u.hull<100&&u.order===0&&inRange(u,s.home))u.hull=clamp(u.hull+3)
+  }else if(u.navy&&u.hull<100&&u.order===0&&!refitTask(u)&&!fleetInBattle(u)&&inRange(u,s.home))u.hull=clamp(u.hull+3)
  }
  for(let f of Object.values(s.fronts))fightFront(f)
  for(let i of wars()){navalBattle(i);counterAdvance(i);if(s.result)break}

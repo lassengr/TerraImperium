@@ -266,7 +266,7 @@ function hit(x,y){
 }
 function magnify(k){zoom=clamp(zoom*k,.69,15);schedule()}
 map.onwheel=e=>{e.preventDefault();if(stroke)return;magnify(Math.exp(-e.deltaY*.0015))}
-map.onpointerdown=e=>{spinToken++;map.setPointerCapture(e.pointerId);$('#tip').hidden=true;if(beginStroke(e))return;drag={x:e.clientX,y:e.clientY,a:lon,b:lat,unit:e.button===0&&!editPlan?hitUnit(e.clientX,e.clientY):-1,button:e.button};$('#tip').hidden=true}
+map.onpointerdown=e=>{spinToken++;map.setPointerCapture(e.pointerId);$('#tip').hidden=true;if(beginStroke(e))return;drag={x:e.clientX,y:e.clientY,a:lon,b:lat,unit:e.button===0&&!editPlan&&!airPick?hitUnit(e.clientX,e.clientY):-1,button:e.button};$('#tip').hidden=true}
 map.onpointermove=e=>{
  let x=e.clientX,y=e.clientY
  if(extendStroke(e)){drawForces();return}
@@ -278,6 +278,7 @@ map.onpointermove=e=>{
  if(Math.hypot(dx,dy)>3||drag.moved){drag.moved=true;coarse=true;hover='';lon=drag.a-dx*66/R;lat=clamp(drag.b+dy*66/R,-89,89);schedule()}
  }else{
  let ui=hitUnit(x,y),i=hit(x,y),t=$('#tip');t.hidden=!i
+ if(airHover(x,y,i,ui,t))return
  if(ui>=0){t.hidden=false;t.textContent=formations()[ui].name+' · Ziehen oder anklicken';t.style.left=Math.min(x+15,W-215)+'px';t.style.top=(y+17)+'px';map.style.cursor='pointer';return}
  if(unitIndex>=0){map.style.cursor='crosshair';t.hidden=true;previewOrder(x,y);return}
  if(i){t.textContent=C[i].n+' · '+(ruler(i)!==i?C[ruler(i)].n+' · ':'')+(layer===5?'Industriestufe '+industrialLevel(i)+(s.w[i].owned&&s.factory.sites[i]?' · '+districtTypes[s.factory.sites[i]].name:''):layer===4?resources[mode][0]+' +'+deposit(i,mode):C[i].cap);t.style.left=Math.min(x+15,W-215)+'px';t.style.top=(y+17)+'px'}
@@ -293,6 +294,7 @@ map.onpointerup=e=>{
   chooseUnit(drag.unit,false)
   if(drag.moved)issueAt(e.clientX,e.clientY)
  }else if(drag&&!drag.moved){
+  if(airClick(e.clientX,e.clientY)){drag=null;return}
   if(unitIndex>=0)issueAt(e.clientX,e.clientY)
   else {let id=hit(e.clientX,e.clientY);if(id){if(commandMode)handleOrders('standdown');selectCountry(id,false)}}
  }

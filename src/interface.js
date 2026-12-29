@@ -1,9 +1,9 @@
 const consoleLogo='<svg viewBox="0 0 52 52" width="48" height="48" fill="none" aria-hidden="true"><circle cx="26" cy="26" r="20" stroke="#77e2e4" stroke-width="1.5" stroke-dasharray="85 7 28 6"/><path d="M6 38 26 6l20 32-20-10Z" fill="#6ef4ed"/><path d="M26 6v22L6 38Z" fill="#32959f"/><path d="m13 38 13-6 13 6-13 6Z" fill="#f3bc75"/><path d="M1 26h6m38 0h6M26 1v6m0 38v6" stroke="#fff" stroke-width="1.7"/></svg>'
-const shortcuts=['map','log','government','society','economy','industry','infra','market','tech','diplo','army','arsenal','fleet','spy','un']
+const shortcuts=['map','log','government','society','economy','industry','infra','market','tech','diplo','army','arsenal','fleet','navy','airforce','spy','un']
 function drawNavigation(){
  let html=shortcuts.map((k,j)=>{
   let [text,g]=sections[k],badge=k==='log'?s.world.offers.length:k==='army'?wars().length:0
-  return ([2,4,9,10,13].includes(j)?'<hr>':'')+button(icon(g,21)+'<span class="dockText">'+({spy:'Spionage',infra:'Infrastruktur'}[k]||text)+'</span>'+(badge?'<i>'+badge+'</i>':''),k,'dockItem'+(k===(page||'map')?' current':k==='industry'?' industryShortcut':''),k==='industry'?'Industrie · I':text)
+  return ([2,4,9,10,15].includes(j)?'<hr>':'')+button(icon(g,21)+'<span class="dockText">'+({spy:'Spionage',infra:'Infrastruktur'}[k]||text)+'</span>'+(badge?'<i>'+badge+'</i>':''),k,'dockItem'+(k===(page||'map')?' current':k==='industry'?' industryShortcut':''),({industry:'Industrie · I',airforce:'Luftwaffe · V',fleet:'Alle Verbände · N',navy:'Marine & Werft'})[k]||text)
  }).join('')
  let dock=$('nav')
  if(dock.innerHTML!==html)dock.innerHTML=html
@@ -19,7 +19,7 @@ function countryCard(){
  ]:[
  ['people','Einwohner',pop(c.pop),'countries'],
  ['peace','Vertrauen',w.owned?'Eigen':w.rel+' <i>/ 100</i>',w.owned?'government':'diplo'],
- ['shield','Verteidigung',w.owned?s.w[id].base?'Basis':'–':w.spy||has('scan')?defense(id):'≈ '+Math.round(defense(id)/10)*10,'army'],
+ ['shield','Verteidigung',w.owned?s.w[id].base?'Basis':'–':w.spy||has('scan')||airIntel(ruler(id))?defense(id):'≈ '+Math.round(defense(id)/10)*10,'army'],
  ['gem','Vorkommen',deposits(id).map(k=>'<span style="color:'+resources[k][3]+'">'+icon(resources[k][1],16)+'</span>').join('')||'–','market']
  ]
  let cmd=home?s.played?'government':'start':w.owned?'army':'diplo'
@@ -42,17 +42,17 @@ function missionCards(){
 }
 function topBar(y){
  return button(consoleLogo+'<div>TERRA<span>IMPERIUM</span></div>','menu','brand','Spielmenü')+
- '<div class="stats">'+stat('Staatskasse',fmt(s.gold),y.gold,'coins','#ffcc7b','economy')+
+ '<div class="stats">'+stat('Staatskasse',fmt(s.gold),y.gold,'coins','#ffcc7b','treasury')+
  stat('Einfluss',fmt(s.influence),y.influence,'peace','#c3a9ff','diplo')+
  stat('Forschung',fmt(s.science),y.science,'science','#65ddfd','tech')+
  stat('Bevölkerung',pop(own().reduce((n,i)=>n+C[i].pop,0)),null,'people','#a4bded','society')+
  stat('Zufriedenheit',s.mood+' %',y.mood,'smile','#68e8bb','society')+'</div>'+
- '<div class="flex options">'+sq('help','help','Spielanleitung · H')+sq('save','save','Speichern & Laden')+sq('menu','menu','Spielmenü')+'</div>'
+ '<div class="flex options">'+sq('search','quick','Schnellzugriff · Strg + K')+sq('help','help','Spielanleitung · H')+sq('save','save','Speichern & Laden')+sq('menu','menu','Spielmenü')+'</div>'
 }
 function renderDashboard(){
  let box=$('#dossier'),dock=$('nav'),scroll=box.scrollTop,ns=dock.scrollTop
  $('header').innerHTML=topBar(yields())
- if(!commandMode){
+ if(!commandMode||page){
   drawNavigation()
   box.innerHTML=countryCard()
   $('#missions').innerHTML=missionCards()
@@ -60,7 +60,7 @@ function renderDashboard(){
  $('#reports').innerHTML=(commandMode?'':factoryMonitor())+panelTitle('radio',s.world.offers.length?'Weltlage · '+s.world.offers.length+' neu':'Weltlage','log')+s.log.slice(0,3).map(([t,k,msg])=>'<div class="report" title="'+msg.replaceAll('"','&quot;')+'">'+icon(k,14)+'<span>'+msg+'</span></div>').join('')
  $('#tools').innerHTML='<div class="panel">'+sq('search','countries','Land suchen')+button(icon('layers',18)+'<span>'+(layer===4?resources[mode][0]:layers[layer])+'</span>','layers','btn','Kartenmodus')+'</div><div class="panel">'+sq('minus','out','Verkleinern')+sq('focus','focus','Eigenes Land zentrieren')+sq('plus','in','Vergrößern')+'</div>'
  tacticalHud()
- if(commandMode){box.scrollTop=scroll;dock.scrollTop=ns}
+ if(commandMode&&!page){box.scrollTop=scroll;dock.scrollTop=ns}
  $('#round').innerHTML=clockControls()
 }
 function mapReadout(){
